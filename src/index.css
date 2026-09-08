@@ -3,30 +3,39 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --color-accent: #ff4d00;
-  --color-accent-alt: #e11d48;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", "Segoe UI Mono", Consolas, "Courier New", monospace;
+  --color-accent: #0067b8;
+  --color-accent-alt: #005da6;
   --color-bg: #ffffff;
-  --color-surface: #f9f9fb;
-  --color-ink: #0a0a0c;
-  --color-muted: #71717a;
+  --color-surface: #f4f4f5;
+  --color-ink: #111111;
+  --color-muted: #505050;
   --color-border: #e4e4e7;
 }
 
 .dark {
-  --color-bg: #09090b;
-  --color-surface: #121215;
-  --color-ink: #fafafa;
-  --color-muted: #a1a1aa;
-  --color-border: #27272a;
+  --color-bg: #111111;
+  --color-surface: #1c1c1c;
+  --color-ink: #ffffff;
+  --color-muted: #9e9e9e;
+  --color-border: #2e2e2e;
 }
 
 @layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
   body {
     @apply text-ink selection:bg-accent selection:text-white font-sans antialiased bg-bg;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
@@ -34,9 +43,44 @@
     @apply bg-bg;
   }
 
+  /* Microsoft-inspired clean headings system with precise optical metrics */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight text-ink;
-    line-height: 1.08;
+    @apply font-display text-ink;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1 {
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+
+  h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+  }
+
+  button, input, select, textarea {
+    font-family: var(--font-sans);
   }
 }
 
@@ -91,4 +135,3 @@ html {
   width: 0;
   height: 0;
 }
-

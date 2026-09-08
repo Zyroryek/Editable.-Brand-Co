@@ -200,90 +200,90 @@ export default function AddRecordModal({
 
         {/* Modal Dialog */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 15 }}
+          initial={{ opacity: 0, scale: 0.98, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 15 }}
+          exit={{ opacity: 0, scale: 0.98, y: 10 }}
           transition={{ type: "spring", stiffness: 350, damping: 25 }}
-          className="w-full max-w-xl bg-bg dark:bg-zinc-900 border border-ink/10 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative z-10 max-h-[90vh] flex flex-col overflow-hidden"
+          className="w-full max-w-xl bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-[2px] p-6 shadow-2xl relative z-10 max-h-[90vh] flex flex-col overflow-hidden text-neutral-900 dark:text-white"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-ink/10 dark:border-white/10 mb-5 relative z-10 shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
-                <Sparkles size={16} />
+          <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-700 mb-4 relative z-10 shrink-0">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-[2px] bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                <Sparkles size={15} />
               </div>
-              <h3 className="font-display font-bold text-base sm:text-lg text-ink dark:text-white uppercase tracking-tight">
+              <h3 className="font-semibold text-base text-neutral-900 dark:text-white">
                 Add New Company Record
               </h3>
             </div>
             <button
               onClick={onClose}
               disabled={isLoading}
-              className="w-8 h-8 rounded-full border border-ink/10 dark:border-white/10 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-[2px] border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center justify-center transition-colors cursor-pointer text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-white"
             >
               <X size={14} />
             </button>
           </div>
 
           {/* Category Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 bg-ink/5 dark:bg-white/5 rounded-2xl mb-5 text-[10px] font-mono font-bold uppercase tracking-wider relative z-10 shrink-0">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 rounded-[2px] mb-4 text-xs font-semibold relative z-10 shrink-0">
             <button
               type="button"
               onClick={() => { setRecordCategory("booking"); setErrorMsg(""); setSuccessMsg(""); }}
-              className={`py-2 px-1 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`py-1.5 px-2 rounded-[2px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 recordCategory === "booking" 
-                  ? "bg-accent text-white shadow-sm" 
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs" 
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
-              <Layers size={11} />
+              <Layers size={13} />
               <span>Package Deal</span>
             </button>
             <button
               type="button"
               onClick={() => { setRecordCategory("inquiry"); setErrorMsg(""); setSuccessMsg(""); }}
-              className={`py-2 px-1 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`py-1.5 px-2 rounded-[2px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 recordCategory === "inquiry" 
-                  ? "bg-amber-500 text-white shadow-sm" 
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs" 
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
-              <Mail size={11} />
+              <Mail size={13} />
               <span>General Lead</span>
             </button>
             <button
               type="button"
               onClick={() => { setRecordCategory("internship"); setErrorMsg(""); setSuccessMsg(""); }}
-              className={`py-2 px-1 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`py-1.5 px-2 rounded-[2px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 recordCategory === "internship" 
-                  ? "bg-emerald-500 text-white shadow-sm" 
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs" 
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
-              <Briefcase size={11} />
+              <Briefcase size={13} />
               <span>Applicant</span>
             </button>
             <button
               type="button"
               onClick={() => { setRecordCategory("employee"); setErrorMsg(""); setSuccessMsg(""); }}
-              className={`py-2 px-1 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1 ${
+              className={`py-1.5 px-2 rounded-[2px] transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 recordCategory === "employee" 
-                  ? "bg-cyan-500 text-white shadow-sm" 
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs" 
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
-              <User size={11} />
+              <User size={13} />
               <span>Team Officer</span>
             </button>
           </div>
 
           {/* Scrollable Form Body */}
-          <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto pr-1 relative z-10 flex-grow">
+          <form onSubmit={handleSubmit} className="space-y-3 overflow-y-auto pr-1 relative z-10 flex-grow">
             
             {/* Common Inputs: Name, Email, Phone */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                   {recordCategory === "employee" ? "Officer Full Name *" : recordCategory === "internship" ? "Candidate Full Name *" : "Client / Contact Name *"}
                 </label>
                 <input
@@ -292,12 +292,12 @@ export default function AddRecordModal({
                   placeholder="e.g. Rahul Sharma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                  className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                   Email Address *
                 </label>
                 <input
@@ -306,14 +306,14 @@ export default function AddRecordModal({
                   placeholder="rahul@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                  className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                   Phone / WhatsApp Number
                 </label>
                 <input
@@ -321,33 +321,33 @@ export default function AddRecordModal({
                   placeholder="+91 98765 43210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                  className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                   Record Status
                 </label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono font-bold uppercase cursor-pointer"
+                  className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white font-medium cursor-pointer"
                 >
-                  <option value="pending" className="dark:bg-zinc-900">Pending</option>
-                  <option value="contacted" className="dark:bg-zinc-900">Contacted / Shortlisted</option>
-                  <option value="project_started" className="dark:bg-zinc-900">Project Started</option>
-                  <option value="closed" className="dark:bg-zinc-900">Closed / Completed</option>
+                  <option value="pending">Pending</option>
+                  <option value="contacted">Contacted / Shortlisted</option>
+                  <option value="project_started">Project Started</option>
+                  <option value="closed">Closed / Completed</option>
                 </select>
               </div>
             </div>
 
             {/* Category Specific Fields */}
             {recordCategory === "booking" && (
-              <div className="space-y-4 pt-2 border-t border-ink/10 dark:border-white/10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Brand / Company Name
                     </label>
                     <input
@@ -355,30 +355,30 @@ export default function AddRecordModal({
                       placeholder="e.g. Zenith Fashion Ltd"
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Selected Service Package Tier
                     </label>
                     <select
                       value={packageName}
                       onChange={(e) => setPackageName(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono font-bold cursor-pointer"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white font-medium cursor-pointer"
                     >
-                      <option value="Brand Foundation" className="dark:bg-zinc-900">Brand Foundation (₹2,000 – ₹15,000)</option>
-                      <option value="UI/UX & Website" className="dark:bg-zinc-900">UI/UX & Website (₹5,000 – ₹20,000)</option>
-                      <option value="Content & Video" className="dark:bg-zinc-900">Content & Video (₹3,000 – ₹12,000)</option>
-                      <option value="Growth Combo" className="dark:bg-zinc-900">Growth Combo (₹5,000 – ₹25,000)</option>
-                      <option value="Monthly Retainer" className="dark:bg-zinc-900">Monthly Retainer (Custom)</option>
+                      <option value="Brand Foundation">Brand Foundation (₹2,000 – ₹15,000)</option>
+                      <option value="UI/UX & Website">UI/UX & Website (₹5,000 – ₹20,000)</option>
+                      <option value="Content & Video">Content & Video (₹3,000 – ₹12,000)</option>
+                      <option value="Growth Combo">Growth Combo (₹5,000 – ₹25,000)</option>
+                      <option value="Monthly Retainer">Monthly Retainer (Custom)</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                  <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                     Project Brief & Contract Notes
                   </label>
                   <textarea
@@ -386,15 +386,15 @@ export default function AddRecordModal({
                     placeholder="Enter project deliverables, scope, timeline, or notes..."
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
-                    className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono resize-none"
+                    className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white resize-none"
                   />
                 </div>
               </div>
             )}
 
             {recordCategory === "inquiry" && (
-              <div className="space-y-2 pt-2 border-t border-ink/10 dark:border-white/10">
-                <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+              <div className="space-y-2 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                   Inquiry Message / Request
                 </label>
                 <textarea
@@ -402,47 +402,47 @@ export default function AddRecordModal({
                   placeholder="Enter details of client lead or inquiry..."
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono resize-none"
+                  className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white resize-none"
                 />
               </div>
             )}
 
             {recordCategory === "internship" && (
-              <div className="space-y-4 pt-2 border-t border-ink/10 dark:border-white/10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Target Role
                     </label>
                     <select
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono cursor-pointer"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white cursor-pointer"
                     >
-                      <option value="Graphic/UI UX Designer" className="dark:bg-zinc-900">Graphic/UI UX Designer</option>
-                      <option value="Social Media Manager" className="dark:bg-zinc-900">Social Media Manager</option>
+                      <option value="Graphic/UI UX Designer">Graphic/UI UX Designer</option>
+                      <option value="Social Media Manager">Social Media Manager</option>
                     </select>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Commitment Mode
                     </label>
                     <select
                       value={commitmentType}
                       onChange={(e) => setCommitmentType(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono cursor-pointer"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white cursor-pointer"
                     >
-                      <option value="remote" className="dark:bg-zinc-900">Remote</option>
-                      <option value="onsite" className="dark:bg-zinc-900">On-site (Chennai)</option>
-                      <option value="hybrid" className="dark:bg-zinc-900">Hybrid</option>
+                      <option value="remote">Remote</option>
+                      <option value="onsite">On-site (Chennai)</option>
+                      <option value="hybrid">Hybrid</option>
                     </select>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Portfolio / Behance / Drive Link
                     </label>
                     <input
@@ -450,29 +450,29 @@ export default function AddRecordModal({
                       placeholder="https://behance.net/candidate"
                       value={portfolioUrl}
                       onChange={(e) => setPortfolioUrl(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Canva Experience Level
                     </label>
                     <select
                       value={canvaExperience}
                       onChange={(e) => setCanvaExperience(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono cursor-pointer"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white cursor-pointer"
                     >
-                      <option value="Beginner" className="dark:bg-zinc-900">Beginner</option>
-                      <option value="Intermediate" className="dark:bg-zinc-900">Intermediate</option>
-                      <option value="Advanced" className="dark:bg-zinc-900">Advanced</option>
-                      <option value="Expert" className="dark:bg-zinc-900">Expert</option>
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                      <option value="Expert">Expert</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                  <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                     Candidate Statement / Background
                   </label>
                   <textarea
@@ -480,17 +480,17 @@ export default function AddRecordModal({
                     placeholder="Candidate motivation, skills, or experience..."
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
-                    className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono resize-none"
+                    className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white resize-none"
                   />
                 </div>
               </div>
             )}
 
             {recordCategory === "employee" && (
-              <div className="space-y-4 pt-2 border-t border-ink/10 dark:border-white/10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-3 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Role / Designation
                     </label>
                     <input
@@ -498,12 +498,12 @@ export default function AddRecordModal({
                       placeholder="e.g. Lead Brand Strategist"
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] uppercase font-mono font-bold tracking-widest opacity-60 block">
+                    <label className="text-[10px] uppercase font-semibold tracking-wider text-neutral-500 dark:text-neutral-400 block">
                       Department
                     </label>
                     <input
@@ -511,7 +511,7 @@ export default function AddRecordModal({
                       placeholder="e.g. Creative Direction"
                       value={department}
                       onChange={(e) => setDepartment(e.target.value)}
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors text-ink dark:text-white font-mono"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                     />
                   </div>
                 </div>
@@ -520,33 +520,33 @@ export default function AddRecordModal({
 
             {/* Error / Success Feedback Banners */}
             {errorMsg && (
-              <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-2 text-xs text-red-500 font-mono">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/20 rounded-[2px] flex items-center gap-2 text-xs text-rose-600 dark:text-rose-400">
                 <ShieldAlert size={14} className="shrink-0" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {successMsg && (
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+              <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-[2px] flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
                 <CheckCircle size={14} className="shrink-0" />
                 <span>{successMsg}</span>
               </div>
             )}
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-ink/10 dark:border-white/10 shrink-0">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-neutral-200 dark:border-neutral-700 shrink-0">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isLoading}
-                className="px-4 py-2 rounded-full border border-ink/10 dark:border-white/10 hover:bg-ink/5 dark:hover:bg-white/5 text-xs uppercase font-mono font-bold transition-all cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[2px] border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="px-6 py-2 rounded-full bg-ink text-bg dark:bg-white dark:text-ink hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white text-xs uppercase font-mono font-bold tracking-wider transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                className="px-4 py-1.5 rounded-[2px] bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 text-xs font-semibold transition-opacity flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isLoading ? (
                   <>

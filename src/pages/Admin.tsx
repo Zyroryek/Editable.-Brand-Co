@@ -27,6 +27,7 @@ import {
   ArrowUpRight, 
   Layers, 
   ChevronRight, 
+  ArrowRight,
   ShieldAlert,
   Menu,
   X,
@@ -42,8 +43,8 @@ import {
   BarChart3
 } from "lucide-react";
 
-// Admin credentials matching specified requirements
-const ADMIN_CREDENTIALS: Record<string, { passkey: string; passkeys?: string[]; name: string; age: number; phone: string; address: string; joiningYear: number; role: string }> = {
+// Admin credentials matching specified requirements - strictly restricted to designated studio admins
+const ADMIN_CREDENTIALS: Record<string, { passkey: string; name: string; age: number; phone: string; address: string; joiningYear: number; role: string }> = {
   "bharanidharan@editablecompany.co.in": {
     passkey: "ceo@bharani",
     name: "Bharani dharan T",
@@ -52,6 +53,15 @@ const ADMIN_CREDENTIALS: Record<string, { passkey: string; passkeys?: string[]; 
     address: "Editable Co. Headquarters, Chennai",
     joiningYear: 2026,
     role: "Founder, CEO & Creative Director, UI/UX & Visual Designer"
+  },
+  "dharani@editablecompany.co.in": {
+    passkey: "admin@dharani",
+    name: "M.dharani",
+    age: 19,
+    phone: "7639364266",
+    address: "2/217, vairam nagar, pudukkottai road, Aranthangi",
+    joiningYear: 2026,
+    role: "Video Editor / Motion Designer"
   },
   "chitharth@editablecompany.co.in": {
     passkey: "admin@chitharth",
@@ -70,25 +80,6 @@ const ADMIN_CREDENTIALS: Record<string, { passkey: string; passkeys?: string[]; 
     address: "Not Provided",
     joiningYear: 2026,
     role: "Generalist"
-  },
-  "dharani@editablecompany.co.in": {
-    passkey: "admin@dharani",
-    name: "M.dharani",
-    age: 19,
-    phone: "7639364266",
-    address: "2/217, vairam nagar, pudukkottai road, Aranthangi",
-    joiningYear: 2026,
-    role: "Video Editor / Motion Designer"
-  },
-  "editablecreativestudio@gmail.com": {
-    passkey: "admin@editable",
-    passkeys: ["admin@editable", "ceo@bharani", "admin@dharani", "admin@chitharth", "admin@roshini"],
-    name: "Bharani dharan T",
-    age: 20,
-    phone: "+91 76049 69891",
-    address: "Editable Co. Headquarters, Chennai",
-    joiningYear: 2026,
-    role: "Founder, CEO & Creative Director, UI/UX & Visual Designer"
   }
 };
 
@@ -304,9 +295,7 @@ export default function Admin() {
     const savedPasskey = sessionStorage.getItem("admin_passkey");
     if (savedEmail && savedPasskey) {
       const adminAccount = ADMIN_CREDENTIALS[savedEmail];
-      const isSavedPasskeyValid = adminAccount && (adminAccount.passkeys 
-        ? adminAccount.passkeys.includes(savedPasskey) 
-        : adminAccount.passkey === savedPasskey);
+      const isSavedPasskeyValid = adminAccount && adminAccount.passkey === savedPasskey;
 
       if (isSavedPasskeyValid) {
         setCurrentUser({
@@ -425,9 +414,7 @@ export default function Admin() {
       return;
     }
 
-    const isPasskeyValid = adminAccount.passkeys 
-      ? adminAccount.passkeys.includes(passkey) 
-      : adminAccount.passkey === passkey;
+    const isPasskeyValid = adminAccount.passkey === passkey;
 
     if (!isPasskeyValid) {
       setAuthError("Incorrect access passkey. Please verify your credentials and try again.");
@@ -768,200 +755,216 @@ export default function Admin() {
     <PageTransition>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen pt-8 md:pt-12 pb-24">
         {!currentUser || !adminDetails ? (
-          /* Swiss Editorial Admin Login Card */
-          <div className="max-w-lg mx-auto relative z-10 pt-4 sm:pt-8 md:pt-12">
+          /* Microsoft-Inspired Admin Login Center */
+          <div className="max-w-md mx-auto relative z-10 pt-4 sm:pt-8 md:pt-12">
             <motion.div 
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 sm:p-12 space-y-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/60 dark:bg-surface/30 shadow-xl relative overflow-hidden backdrop-blur-xl"
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="p-8 sm:p-10 space-y-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] shadow-sm relative overflow-hidden"
               id="admin-login-card"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                    [ RESTRICTED ACCESS ]
-                  </span>
-                  <div className="w-8 h-8 rounded-full border border-ink/10 dark:border-white/10 flex items-center justify-center text-ink/70 dark:text-white/70">
-                    <Lock size={14} />
-                  </div>
+              {/* Top Brand Identity */}
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-[2px] overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 shrink-0">
+                  <img
+                    src="/logo.jpg"
+                    alt="Editable Studio"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                
-                <h1 className="text-3xl sm:text-4xl font-display font-bold uppercase tracking-tight text-ink">
-                  Admin Cabinet
+                <div>
+                  <span className="font-display font-semibold text-sm tracking-tight text-neutral-900 dark:text-white block">
+                    Editable Studio
+                  </span>
+                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block">
+                    Admin Center
+                  </span>
+                </div>
+              </div>
+
+              {/* Header Title */}
+              <div className="space-y-1.5 pt-2">
+                <h1 className="text-2xl font-display font-semibold tracking-tight text-neutral-900 dark:text-white">
+                  Sign in
                 </h1>
-                <p className="text-xs text-ink/60 dark:text-white/60 font-light leading-relaxed">
-                  Access reserved for authorized studio officers and core team members.
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  to access the studio management console, pipeline data, and submissions.
                 </p>
               </div>
 
               {authError && (
-                <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-start gap-3" id="login-error-alert">
-                  <ShieldAlert className="text-red-500 shrink-0 mt-0.5" size={16} />
-                  <span className="text-xs text-red-500 dark:text-red-400 font-mono leading-relaxed">{authError}</span>
+                <div className="bg-red-500/10 border border-red-500/20 p-3 rounded-[2px] flex items-start gap-2.5" id="login-error-alert">
+                  <ShieldAlert className="text-red-500 shrink-0 mt-0.5" size={15} />
+                  <span className="text-xs text-red-600 dark:text-red-400 leading-relaxed font-normal">{authError}</span>
                 </div>
               )}
 
-              <form onSubmit={handleLogin} className="space-y-5">
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase font-mono font-bold tracking-widest text-ink/50 dark:text-white/50 block">
-                    Administrator Email
+              <form onSubmit={handleLogin} className="space-y-4 pt-1">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block">
+                    Officer Email address
                   </label>
-                  <div className="relative">
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@editablecompany.co.in"
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-4 py-3.5 text-sm text-ink dark:text-white placeholder:text-ink/30 dark:placeholder:text-white/30 focus:outline-none focus:border-ink dark:focus:border-white transition-all font-mono"
-                    />
-                  </div>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@editablecompany.co.in"
+                    className="w-full bg-white dark:bg-[#1f1f1f] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3.5 py-2.5 text-xs text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                  />
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-[10px] uppercase font-mono font-bold tracking-widest text-ink/50 dark:text-white/50 block">
-                    Secret Passkey
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block">
+                    Security Passkey
                   </label>
-                  <div className="relative">
-                    <input
-                      type="password"
-                      required
-                      value={passkey}
-                      onChange={(e) => setPasskey(e.target.value)}
-                      placeholder="••••••••••••••"
-                      className="w-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 rounded-xl px-4 py-3.5 text-sm text-ink dark:text-white placeholder:text-ink/30 dark:placeholder:text-white/30 focus:outline-none focus:border-ink dark:focus:border-white transition-all font-mono"
-                    />
-                  </div>
+                  <input
+                    type="password"
+                    required
+                    value={passkey}
+                    onChange={(e) => setPasskey(e.target.value)}
+                    placeholder="Enter passkey"
+                    className="w-full bg-white dark:bg-[#1f1f1f] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3.5 py-2.5 text-xs text-neutral-900 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+                  />
                 </div>
 
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full mt-2 h-12 flex items-center justify-center gap-2 rounded-full bg-ink text-bg dark:bg-white dark:text-ink hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white font-mono font-bold text-xs uppercase tracking-[0.2em] transition-all shadow-md focus:outline-none cursor-pointer disabled:opacity-50"
+                  className="w-full mt-3 h-10 flex items-center justify-center gap-2 rounded-[2px] bg-accent hover:bg-accent-alt text-white font-semibold text-xs tracking-normal transition-colors shadow-xs focus:outline-none cursor-pointer disabled:opacity-60"
                 >
-                  <span>{isLoading ? "Validating Credentials..." : "Authenticate Session"}</span>
-                  <ArrowUpRight size={14} />
+                  <span>{isLoading ? "Signing in..." : "Next"}</span>
+                  <ArrowRight size={14} />
                 </button>
               </form>
 
-              <div className="pt-4 border-t border-ink/10 dark:border-white/10 flex items-center justify-between text-[10px] font-mono text-ink/40 dark:text-white/40 uppercase tracking-widest">
-                <span>Editable Studio</span>
-                <span>Encrypted 256-Bit</span>
+              <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400">
+                <span className="flex items-center gap-1">
+                  <Lock size={12} className="text-neutral-400" />
+                  <span>Encrypted Administration</span>
+                </span>
+                <span>Editable Co. v2.6</span>
               </div>
             </motion.div>
           </div>
         ) : (
-          /* Swiss Editorial Admin Control Station */
-          <div className="w-full space-y-10">
-            {/* 1. Header Bar with log-out and context information */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-ink/10 dark:border-white/10 pb-8" id="admin-top-panel">
+          /* Microsoft-Inspired Fluent Admin Station */
+          <div className="w-full space-y-6">
+            {/* 1. Microsoft Fluent Command Bar & Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-5" id="admin-top-panel">
               <div className="space-y-1">
-                <div className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-[10px] font-mono uppercase font-bold tracking-[0.2em] text-ink/40 dark:text-white/40">
-                    [ EXECUTIVE CONTROL ]
+                <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span>Editable Studio</span>
+                  <span>/</span>
+                  <span>Management</span>
+                  <span>/</span>
+                  <span className="text-neutral-900 dark:text-white font-semibold">Admin Center</span>
+                  <span className="inline-flex items-center gap-1.5 ml-2 px-2 py-0.5 rounded-[2px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Synchronized</span>
                   </span>
                 </div>
-                <div className="flex items-baseline gap-3">
-                  <span className="text-xl sm:text-2xl font-display text-ink/40 font-light">(01)</span>
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight uppercase leading-none text-ink">
-                    Admin Cabinet
-                  </h1>
-                </div>
+                <h1 className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-neutral-900 dark:text-white">
+                  Admin Center
+                </h1>
               </div>
 
-              {/* Logged in admin meta summary */}
-              <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+              {/* Fluent Command Ribbon Actions */}
+              <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
                 {/* Add Record Primary Action */}
                 <button
                   onClick={() => setIsAddModalOpen(true)}
-                  className="px-4 py-2 bg-accent hover:bg-accent/85 text-white rounded-full text-[10px] font-mono uppercase tracking-widest font-black flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+                  className="px-3.5 py-2 bg-accent hover:bg-accent-alt text-white rounded-[2px] text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
                 >
-                  <Plus size={13} />
-                  <span>Add Record</span>
+                  <Plus size={14} />
+                  <span>Add record</span>
                 </button>
 
                 {/* Manual Datastore Refresh */}
                 <button
                   onClick={handleManualRefresh}
                   disabled={isRefreshing}
-                  className="p-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink rounded-full text-ink transition-all cursor-pointer"
+                  className="px-3 py-2 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1f1f1f] hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-[2px] text-xs font-semibold text-neutral-700 dark:text-neutral-200 flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Refresh Datastore"
                 >
                   <RefreshCw size={13} className={isRefreshing ? "animate-spin text-accent" : ""} />
+                  <span className="hidden sm:inline">Refresh</span>
                 </button>
 
                 {activeTab !== "overview" && (
                   <button
                     onClick={() => { setActiveTab("overview"); setSelectedItem(null); }}
-                    className="px-4 py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink rounded-full text-[10px] font-mono uppercase tracking-widest font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                    className="px-3 py-2 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-[#1f1f1f] hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-[2px] text-xs font-semibold text-neutral-700 dark:text-neutral-200 flex items-center gap-1 transition-colors cursor-pointer"
                   >
-                    <span>← Back</span>
+                    <span>← Overview</span>
                   </button>
                 )}
 
-                <div className="text-right pl-1">
-                  <p className="text-xs sm:text-sm font-bold font-display text-ink">{adminDetails.name}</p>
-                  <p className="text-[10px] text-accent font-mono font-bold uppercase tracking-widest">{adminDetails.role.split(',')[0]}</p>
-                </div>
-                
-                <div className="w-9 h-9 rounded-full border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 flex items-center justify-center font-mono font-bold text-xs text-ink">
-                  {adminDetails.name.split(" ").map(n => n[0]).join("")}
+                {/* Officer Profile Badge */}
+                <div className="flex items-center gap-2.5 pl-2 border-l border-neutral-200 dark:border-neutral-800">
+                  <div className="w-8 h-8 rounded-[2px] bg-accent/15 text-accent border border-accent/30 flex items-center justify-center font-semibold text-xs shrink-0">
+                    {adminDetails.name.split(" ").map(n => n[0]).join("").slice(0, 2)}
+                  </div>
+                  <div className="text-left hidden lg:block">
+                    <p className="text-xs font-semibold text-neutral-900 dark:text-white leading-tight">{adminDetails.name}</p>
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-tight">{adminDetails.role.split(',')[0]}</p>
+                  </div>
                 </div>
 
                 <button
                   onClick={handleLogout}
-                  className="w-9 h-9 rounded-full border border-ink/15 dark:border-white/15 hover:border-red-500 hover:bg-red-500 hover:text-white text-ink/70 flex items-center justify-center transition-all focus:outline-none cursor-pointer"
+                  className="px-2.5 py-2 border border-neutral-200 dark:border-neutral-700 hover:border-red-500 hover:text-red-500 rounded-[2px] text-xs font-semibold text-neutral-600 dark:text-neutral-300 flex items-center gap-1.5 transition-colors cursor-pointer"
                   title="Logout Session"
                 >
-                  <LogOut size={14} />
+                  <LogOut size={13} />
+                  <span className="hidden sm:inline">Sign out</span>
                 </button>
               </div>
             </div>
 
-            {/* 2. Logged-in Admin Corporate Details Profile Panel */}
+            {/* 2. Microsoft 365 Officer Identity Card */}
             <motion.div 
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 relative overflow-hidden backdrop-blur-md"
+              className="p-5 sm:p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] shadow-xs"
               id="admin-profile-card"
             >
-              <div className="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-4 mb-6">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                  [ 01 / OFFICER CREDENTIAL CARD ]
+              <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3 mb-4">
+                <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
+                  Officer Credentials &amp; Station
                 </span>
-                <span className="text-[10px] font-mono text-accent font-bold uppercase tracking-widest">
-                  EST. 2026 • CHENNAI
+                <span className="text-[11px] font-semibold text-accent">
+                  Editable Co. • HQ Chennai
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 dark:text-white/40 block font-bold">Official Officer</span>
-                  <span className="text-sm sm:text-base font-bold text-ink font-display">{adminDetails.name}</span>
+              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <div className="space-y-0.5">
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">Designated Officer</span>
+                  <span className="text-sm font-semibold text-neutral-900 dark:text-white">{adminDetails.name}</span>
                 </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 dark:text-white/40 block font-bold">Age</span>
-                  <span className="text-sm sm:text-base font-bold text-ink font-mono">{adminDetails.age} Yrs</span>
+                <div className="space-y-0.5">
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">Role &amp; Title</span>
+                  <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">{adminDetails.role.split(',')[0]}</span>
                 </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 dark:text-white/40 block font-bold">Direct Line</span>
-                  <span className="text-sm sm:text-base font-bold text-ink font-mono">{adminDetails.phone}</span>
+                <div className="space-y-0.5">
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">Direct Line</span>
+                  <span className="text-sm font-semibold text-neutral-900 dark:text-white font-mono">{adminDetails.phone}</span>
                 </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 dark:text-white/40 block font-bold">Year of Joining</span>
-                  <span className="text-sm sm:text-base font-bold text-accent font-mono">{adminDetails.joiningYear}</span>
+                <div className="space-y-0.5">
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">Joining Year</span>
+                  <span className="text-sm font-semibold text-accent font-mono">{adminDetails.joiningYear}</span>
                 </div>
-                <div className="col-span-2 md:col-span-4 space-y-1 border-t border-ink/10 dark:border-white/10 pt-4">
-                  <span className="text-[10px] uppercase font-mono tracking-widest text-ink/40 dark:text-white/40 block font-bold">Registered Headquarters</span>
-                  <span className="text-xs font-mono text-ink/70 dark:text-white/70 leading-relaxed block">{adminDetails.address}</span>
+                <div className="col-span-2 md:col-span-4 space-y-0.5 border-t border-neutral-100 dark:border-neutral-800/80 pt-3">
+                  <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">Headquarters Address</span>
+                  <span className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed block">{adminDetails.address}</span>
                 </div>
               </div>
             </motion.div>
 
-            {/* 3. Swiss Editorial Navigation Tabs */}
-            <div className="flex flex-wrap gap-2 border-b border-ink/10 dark:border-white/10 pb-4 overflow-x-auto">
+            {/* 3. Microsoft Fluent Segmented Navigation Tabs */}
+            <div className="flex flex-wrap gap-1 border-b border-neutral-200 dark:border-neutral-800 pb-0 overflow-x-auto">
               {[
                 { id: "overview", label: "Overview" },
                 { id: "submissions", label: `Submissions Table (${bookings.length})` },
@@ -976,10 +979,10 @@ export default function Admin() {
                   <button
                     key={tab.id}
                     onClick={() => { setActiveTab(tab.id as any); setSelectedItem(null); }}
-                    className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`px-4 py-2.5 text-xs font-semibold rounded-t-[2px] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                       isActive
-                        ? "bg-ink text-bg dark:bg-white dark:text-ink shadow-sm"
-                        : "border border-ink/10 dark:border-white/10 text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white hover:bg-ink/5 dark:hover:bg-white/5"
+                        ? "border-b-2 border-accent text-accent bg-accent/5 font-semibold"
+                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800"
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -1001,121 +1004,122 @@ export default function Admin() {
 
                   {/* SUBPAGE OVERVIEW TAB */}
                   {activeTab === "overview" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-10">
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
                       {/* Systems Pulse Cards */}
-                      <div className="space-y-4">
-                        <div className="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-3">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                            [ 01 / STUDIO TELEMETRY & CHANNELS ]
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-2.5">
+                          <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                            Studio Telemetry &amp; Channels
                           </span>
-                          <span className="text-[10px] font-mono text-ink/40 dark:text-white/40 font-bold uppercase tracking-widest">
-                            REAL-TIME SYNC
+                          <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            Live Synced
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
                           {/* CARD 1: Internship Applications */}
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between min-h-[175px] shadow-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(01)</span>
-                                <span className="text-[9px] uppercase font-mono tracking-widest text-accent font-bold px-2 py-0.5 rounded-full border border-accent/30 bg-accent/10">
-                                  TALENT
+                                <span className="text-xs font-medium text-neutral-400">01</span>
+                                <span className="text-[10px] uppercase font-semibold text-accent px-2 py-0.5 rounded-[2px] border border-accent/20 bg-accent/10">
+                                  Talent
                                 </span>
                               </div>
-                              <h3 className="text-3xl font-display font-bold text-ink leading-none mt-4">{internships.length}</h3>
-                              <p className="text-[10px] uppercase font-mono tracking-wider font-bold opacity-45 mt-2">Applicants</p>
+                              <h3 className="text-3xl font-semibold text-neutral-900 dark:text-white leading-none mt-3.5 tracking-tight">{internships.length}</h3>
+                              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1.5">Applicants</p>
                             </div>
                             <button
                               onClick={() => { setActiveTab("internships"); setSelectedItem(null); }}
-                              className="mt-5 w-full py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[9px] uppercase font-mono tracking-widest font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 text-ink/70 dark:text-white/70 cursor-pointer"
+                              className="mt-4 w-full py-1.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#1a1a1a] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold rounded-[2px] transition-colors text-center flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer"
                             >
                               <span>Inspect Pool</span>
-                              <ChevronRight size={10} />
+                              <ChevronRight size={12} />
                             </button>
                           </div>
 
                           {/* CARD 2: Active Package Bookings */}
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between min-h-[175px] shadow-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(02)</span>
-                                <span className="text-[9px] uppercase font-mono tracking-widest text-emerald-500 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10">
-                                  PACKAGES
+                                <span className="text-xs font-medium text-neutral-400">02</span>
+                                <span className="text-[10px] uppercase font-semibold text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-[2px] border border-emerald-500/20 bg-emerald-500/10">
+                                  Packages
                                 </span>
                               </div>
-                              <h3 className="text-3xl font-display font-bold text-ink leading-none mt-4">{bookings.filter(b => b.package).length}</h3>
-                              <p className="text-[10px] uppercase font-mono tracking-wider font-bold opacity-45 mt-2">Active Packages</p>
+                              <h3 className="text-3xl font-semibold text-neutral-900 dark:text-white leading-none mt-3.5 tracking-tight">{bookings.filter(b => b.package).length}</h3>
+                              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1.5">Active Packages</p>
                             </div>
                             <button
                               onClick={() => { setActiveTab("bookings"); setSelectedItem(null); }}
-                              className="mt-5 w-full py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[9px] uppercase font-mono tracking-widest font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 text-ink/70 dark:text-white/70 cursor-pointer"
+                              className="mt-4 w-full py-1.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#1a1a1a] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold rounded-[2px] transition-colors text-center flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer"
                             >
                               <span>Inspect Deals</span>
-                              <ChevronRight size={10} />
+                              <ChevronRight size={12} />
                             </button>
                           </div>
 
                           {/* CARD 3: General Inquiries */}
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between min-h-[175px] shadow-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(03)</span>
-                                <span className="text-[9px] uppercase font-mono tracking-widest text-amber-500 font-bold px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10">
-                                  INBOUND
+                                <span className="text-xs font-medium text-neutral-400">03</span>
+                                <span className="text-[10px] uppercase font-semibold text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-[2px] border border-amber-500/20 bg-amber-500/10">
+                                  Inbound
                                 </span>
                               </div>
-                              <h3 className="text-3xl font-display font-bold text-ink leading-none mt-4">{bookings.filter(b => !b.package).length}</h3>
-                              <p className="text-[10px] uppercase font-mono tracking-wider font-bold opacity-45 mt-2">Inquiries</p>
+                              <h3 className="text-3xl font-semibold text-neutral-900 dark:text-white leading-none mt-3.5 tracking-tight">{bookings.filter(b => !b.package).length}</h3>
+                              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1.5">Inquiries</p>
                             </div>
                             <button
                               onClick={() => { setActiveTab("contacts"); setSelectedItem(null); }}
-                              className="mt-5 w-full py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[9px] uppercase font-mono tracking-widest font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 text-ink/70 dark:text-white/70 cursor-pointer"
+                              className="mt-4 w-full py-1.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#1a1a1a] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold rounded-[2px] transition-colors text-center flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer"
                             >
                               <span>Inspect Leads</span>
-                              <ChevronRight size={10} />
+                              <ChevronRight size={12} />
                             </button>
                           </div>
 
                           {/* CARD 4: Active Team Officers */}
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between min-h-[175px] shadow-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(04)</span>
-                                <span className="text-[9px] uppercase font-mono tracking-widest text-cyan-500 font-bold px-2 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-500/10">
-                                  STAFF
+                                <span className="text-xs font-medium text-neutral-400">04</span>
+                                <span className="text-[10px] uppercase font-semibold text-cyan-600 dark:text-cyan-400 px-2 py-0.5 rounded-[2px] border border-cyan-500/20 bg-cyan-500/10">
+                                  Staff
                                 </span>
                               </div>
-                              <h3 className="text-3xl font-display font-bold text-ink leading-none mt-4">{EMPLOYEES.length}</h3>
-                              <p className="text-[10px] uppercase font-mono tracking-wider font-bold opacity-45 mt-2">Directory</p>
+                              <h3 className="text-3xl font-semibold text-neutral-900 dark:text-white leading-none mt-3.5 tracking-tight">{EMPLOYEES.length}</h3>
+                              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1.5">Directory</p>
                             </div>
                             <button
                               onClick={() => { setActiveTab("employees"); setSelectedItem(null); }}
-                              className="mt-5 w-full py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[9px] uppercase font-mono tracking-widest font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 text-ink/70 dark:text-white/70 cursor-pointer"
+                              className="mt-4 w-full py-1.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#1a1a1a] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold rounded-[2px] transition-colors text-center flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer"
                             >
                               <span>Inspect Team</span>
-                              <ChevronRight size={10} />
+                              <ChevronRight size={12} />
                             </button>
                           </div>
 
                           {/* CARD 5: Studio Analytics */}
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between min-h-[175px] shadow-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(05)</span>
-                                <span className="text-[9px] uppercase font-mono tracking-widest text-fuchsia-500 font-bold px-2 py-0.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10">
-                                  ANALYTICS
+                                <span className="text-xs font-medium text-neutral-400">05</span>
+                                <span className="text-[10px] uppercase font-semibold text-purple-600 dark:text-purple-400 px-2 py-0.5 rounded-[2px] border border-purple-500/20 bg-purple-500/10">
+                                  Analytics
                                 </span>
                               </div>
-                              <h3 className="text-2xl font-display font-bold text-ink leading-none mt-4">FINANCE</h3>
-                              <p className="text-[10px] uppercase font-mono tracking-wider font-bold opacity-45 mt-2">Valuation Index</p>
+                              <h3 className="text-xl font-semibold text-neutral-900 dark:text-white leading-none mt-4 tracking-tight">Finance</h3>
+                              <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-1.5">Valuation Index</p>
                             </div>
                             <button
                               onClick={() => { setActiveTab("analytics"); setSelectedItem(null); }}
-                              className="mt-5 w-full py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[9px] uppercase font-mono tracking-widest font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 text-ink/70 dark:text-white/70 cursor-pointer"
+                              className="mt-4 w-full py-1.5 border border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-[#1a1a1a] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-xs font-semibold rounded-[2px] transition-colors text-center flex items-center justify-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer"
                             >
                               <span>View Metrics</span>
-                              <ChevronRight size={10} />
+                              <ChevronRight size={12} />
                             </button>
                           </div>
                         </div>
@@ -1125,33 +1129,33 @@ export default function Admin() {
                       <MonthlyBookingChart bookings={bookings} />
 
                       {/* Studio updates announcement segment */}
-                      <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-6">
-                        <div className="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-4">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                            [ 03 / STUDIO EXECUTIVE DIRECTIVES ]
+                      <div className="p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-5 shadow-xs">
+                        <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800/80 pb-3">
+                          <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
+                            Executive Directives &amp; Operational Notes
                           </span>
-                          <span className="text-[10px] font-mono text-accent font-bold uppercase tracking-widest">
-                            2026 ROADMAP
+                          <span className="text-[11px] font-semibold text-accent uppercase">
+                            2026 Roadmap
                           </span>
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-6">
-                          <div className="border border-ink/10 dark:border-white/10 p-5 rounded-2xl space-y-2 bg-ink/[0.02] dark:bg-white/[0.02]">
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div className="border border-neutral-200 dark:border-neutral-800 p-4 rounded-[2px] space-y-1.5 bg-neutral-50/50 dark:bg-neutral-900/30">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-mono font-bold text-accent">01.</span>
-                              <p className="text-xs font-mono font-bold text-ink uppercase tracking-wider">Digital Agency Growth Plan</p>
+                              <span className="text-xs font-semibold text-accent">01.</span>
+                              <p className="text-xs font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">Digital Agency Growth Plan</p>
                             </div>
-                            <p className="text-xs text-ink/70 dark:text-white/70 leading-relaxed font-light">
-                              All coordinators, review package inquiries within 24 hours. The new <strong className="text-accent font-semibold">Secure Internship Registry</strong> is fully operational to segment job canditatures without public trace.
+                            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                              All coordinators, review package inquiries within 24 hours. The <strong className="text-accent font-semibold">Secure Internship Registry</strong> is fully operational to segment job candidatures efficiently.
                             </p>
                           </div>
 
-                          <div className="border border-ink/10 dark:border-white/10 p-5 rounded-2xl space-y-2 bg-ink/[0.02] dark:bg-white/[0.02]">
+                          <div className="border border-neutral-200 dark:border-neutral-800 p-4 rounded-[2px] space-y-1.5 bg-neutral-50/50 dark:bg-neutral-900/30">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">02.</span>
-                              <p className="text-xs font-mono font-bold text-ink uppercase tracking-wider">Quality Control & Canva Guidelines</p>
+                              <span className="text-xs font-semibold text-neutral-400">02.</span>
+                              <p className="text-xs font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">Quality Control &amp; Canva Guidelines</p>
                             </div>
-                            <p className="text-xs text-ink/70 dark:text-white/70 leading-relaxed font-light">
+                            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
                               For incoming designers, prioritize applicants declaring "Experienced" in Canva parameters. Review portfolios prior to contacting applicant addresses.
                             </p>
                           </div>
@@ -1314,64 +1318,65 @@ export default function Admin() {
                         className="space-y-10"
                       >
                         {/* Summary Header */}
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ink/10 dark:border-white/10 pb-4">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-200 dark:border-neutral-800 pb-3.5">
                           <div>
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                              [ 01 / CORPORATE VALUATION & PIPELINE INTELLIGENCE ]
+                            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                              Corporate Valuation &amp; Pipeline Intelligence
                             </span>
-                            <h2 className="text-2xl font-display font-bold text-ink mt-1">Valuation & Growth Metrics</h2>
+                            <h2 className="text-xl font-semibold text-neutral-900 dark:text-white mt-1 tracking-tight">Valuation &amp; Growth Metrics</h2>
                           </div>
-                          <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-2.5">
                             <button
                               onClick={exportCompanyAnalysis}
-                              className="px-3.5 py-1.5 rounded-full border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[10px] font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                              className="px-3.5 py-1.5 rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#1e1e1e] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-300 transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
                             >
-                              <Download size={12} />
+                              <Download size={13} />
                               <span>Export Analysis (JSON)</span>
                             </button>
-                            <div className="text-[10px] font-mono text-accent font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-accent/20 bg-accent/5">
-                              LIVE DATASTORE SYNC
+                            <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 px-3 py-1.5 rounded-[2px] border border-emerald-500/20 bg-emerald-500/10 flex items-center gap-1.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              Datastore Synced
                             </div>
                           </div>
                         </div>
 
                         {/* Top Financial / Business KPIs */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between">
-                            <span className="text-[9px] uppercase tracking-widest font-mono font-bold text-ink/40 dark:text-white/40">Total Pipeline Value</span>
-                            <h4 className="text-2xl sm:text-3xl font-display font-bold text-ink mt-3">{formatCurrency(totalPipeline)}</h4>
-                            <p className="text-[10px] font-mono text-ink/50 dark:text-white/50 mt-3 font-semibold">{bookings.length} Registered Deal Leads</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between shadow-xs">
+                            <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Total Pipeline Value</span>
+                            <h4 className="text-2xl sm:text-3xl font-semibold text-neutral-900 dark:text-white mt-2.5 tracking-tight">{formatCurrency(totalPipeline)}</h4>
+                            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-2.5">{bookings.length} Registered Deal Leads</p>
                           </div>
 
-                          <div className="p-6 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.03] flex flex-col justify-between">
-                            <span className="text-[9px] uppercase tracking-widest font-mono font-bold text-emerald-600 dark:text-emerald-400">Realized Project Revenue</span>
-                            <h4 className="text-2xl sm:text-3xl font-display font-bold text-emerald-600 dark:text-emerald-400 mt-3">{formatCurrency(realizedRevenue)}</h4>
-                            <p className="text-[10px] font-mono text-emerald-600/70 dark:text-emerald-400/70 mt-3 font-semibold">
+                          <div className="p-5 rounded-[2px] border border-emerald-500/30 bg-emerald-500/[0.04] dark:bg-emerald-950/10 flex flex-col justify-between shadow-xs">
+                            <span className="text-xs font-medium text-emerald-700 dark:text-emerald-400">Realized Project Revenue</span>
+                            <h4 className="text-2xl sm:text-3xl font-semibold text-emerald-700 dark:text-emerald-400 mt-2.5 tracking-tight">{formatCurrency(realizedRevenue)}</h4>
+                            <p className="text-xs font-medium text-emerald-600/80 dark:text-emerald-400/80 mt-2.5">
                               {bookings.filter(b => b.status === "project_started" || b.status === "closed").length} Started Tiers
                             </p>
                           </div>
 
-                          <div className="p-6 rounded-2xl border border-amber-500/20 bg-amber-500/[0.03] flex flex-col justify-between">
-                            <span className="text-[9px] uppercase tracking-widest font-mono font-bold text-amber-600 dark:text-amber-400">Active Negotiations</span>
-                            <h4 className="text-2xl sm:text-3xl font-display font-bold text-amber-600 dark:text-amber-400 mt-3">{formatCurrency(pendingPipeline)}</h4>
-                            <p className="text-[10px] font-mono text-amber-600/70 dark:text-amber-400/70 mt-3 font-semibold">
+                          <div className="p-5 rounded-[2px] border border-amber-500/30 bg-amber-500/[0.04] dark:bg-amber-950/10 flex flex-col justify-between shadow-xs">
+                            <span className="text-xs font-medium text-amber-700 dark:text-amber-400">Active Negotiations</span>
+                            <h4 className="text-2xl sm:text-3xl font-semibold text-amber-700 dark:text-amber-400 mt-2.5 tracking-tight">{formatCurrency(pendingPipeline)}</h4>
+                            <p className="text-xs font-medium text-amber-600/80 dark:text-amber-400/80 mt-2.5">
                               {bookings.filter(b => b.status === "pending" || b.status === "contacted" || !b.status).length} Pending Actions
                             </p>
                           </div>
 
-                          <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between">
-                            <span className="text-[9px] uppercase tracking-widest font-mono font-bold text-ink/40 dark:text-white/40">Lead Conversion Rate</span>
-                            <h4 className="text-2xl sm:text-3xl font-display font-bold text-accent mt-3">
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] flex flex-col justify-between shadow-xs">
+                            <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Lead Conversion Rate</span>
+                            <h4 className="text-2xl sm:text-3xl font-semibold text-accent mt-2.5 tracking-tight">
                               {bookings.length > 0 
                                 ? Math.round((bookings.filter(b => ["project_started", "closed"].includes(b.status)).length / bookings.length) * 100)
                                 : 0}%
                             </h4>
-                            <p className="text-[10px] font-mono text-ink/50 dark:text-white/50 mt-3 font-semibold">Pipeline Transition Index</p>
+                            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-2.5">Pipeline Transition Index</p>
                           </div>
                         </div>
 
                         {/* Interactive Graph Row */}
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                           
                           {/* Business Trend Bar Chart */}
                           <div className="lg:col-span-2">
@@ -1379,12 +1384,12 @@ export default function Admin() {
                           </div>
 
                           {/* Service Package Distribution */}
-                          <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-6">
-                            <div className="border-b border-ink/10 dark:border-white/10 pb-4">
-                              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                                [ 03 / TIER ALLOCATION ]
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-5 shadow-xs">
+                            <div className="border-b border-neutral-100 dark:border-neutral-800 pb-3">
+                              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                                Tier Allocation
                               </span>
-                              <h3 className="text-base font-display font-bold text-ink mt-0.5">Service Tier Demand</h3>
+                              <h3 className="text-base font-semibold text-neutral-900 dark:text-white mt-0.5">Service Tier Demand</h3>
                             </div>
 
                             {/* Responsive horizontal bars */}
@@ -1397,15 +1402,15 @@ export default function Admin() {
                                 return (
                                   <div key={pkg} className="space-y-1.5">
                                     <div className="flex items-center justify-between text-xs">
-                                      <span className="font-mono text-ink/70 dark:text-white/70 font-medium">{pkg}</span>
-                                      <span className="font-mono text-ink dark:text-white font-bold text-xs">{count} ({percentage}%)</span>
+                                      <span className="text-neutral-700 dark:text-neutral-300 font-medium">{pkg}</span>
+                                      <span className="text-neutral-900 dark:text-white font-semibold">{count} ({percentage}%)</span>
                                     </div>
-                                    <div className="w-full h-1.5 bg-ink/10 dark:bg-white/10 rounded-full overflow-hidden">
+                                    <div className="w-full h-1.5 bg-neutral-100 dark:bg-neutral-800 rounded-[1px] overflow-hidden">
                                       <motion.div 
                                         initial={{ width: 0 }}
                                         animate={{ width: `${percentage}%` }}
-                                        transition={{ duration: 1, ease: "easeOut" }}
-                                        className="h-full bg-accent rounded-full"
+                                        transition={{ duration: 0.6, ease: "easeOut" }}
+                                        className="h-full bg-accent rounded-[1px]"
                                       />
                                     </div>
                                   </div>
@@ -1417,37 +1422,37 @@ export default function Admin() {
                         </div>
 
                         {/* Recruitment & Applicant Registry Intelligence */}
-                        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
 
                           {/* Applicant Demography */}
-                          <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 lg:col-span-3 space-y-6">
-                            <div className="border-b border-ink/10 dark:border-white/10 pb-4">
-                              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                                [ 04 / TALENT ALLOCATION ]
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] lg:col-span-3 space-y-5 shadow-xs">
+                            <div className="border-b border-neutral-100 dark:border-neutral-800 pb-3">
+                              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                                Talent Allocation
                               </span>
-                              <h3 className="text-base font-display font-bold text-ink mt-0.5">Internship Role Demand</h3>
+                              <h3 className="text-base font-semibold text-neutral-900 dark:text-white mt-0.5">Internship Role Demand</h3>
                             </div>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                               {Object.entries(roleCounts).map(([role, count]) => {
                                 const pctOfTotal = totalInterns > 0 ? Math.round((count / totalInterns) * 100) : 0;
                                 return (
-                                  <div key={role} className="p-4 rounded-2xl border border-ink/10 dark:border-white/10 text-center space-y-1 bg-ink/[0.02] dark:bg-white/[0.02]">
-                                    <p className="text-[8px] uppercase tracking-widest font-mono text-ink/40 dark:text-white/40 font-bold line-clamp-1">{role.replace("Designer", "").replace("Editor", "").replace("Developer", "")}</p>
-                                    <h5 className="text-2xl font-display font-bold text-ink">{count}</h5>
-                                    <p className="text-[10px] font-mono text-accent font-bold">{pctOfTotal}%</p>
+                                  <div key={role} className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 text-center space-y-1 bg-neutral-50/60 dark:bg-neutral-900/30">
+                                    <p className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 line-clamp-1">{role.replace("Designer", "").replace("Editor", "").replace("Developer", "")}</p>
+                                    <h5 className="text-2xl font-semibold text-neutral-900 dark:text-white">{count}</h5>
+                                    <p className="text-xs font-semibold text-accent">{pctOfTotal}%</p>
                                   </div>
                                 );
                               })}
                             </div>
 
                             {/* Detailed horizontal progressive distribution */}
-                            <div className="space-y-3 p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-ink/[0.02] dark:bg-white/[0.02]">
-                              <div className="flex justify-between items-center text-[10px] uppercase tracking-wider font-mono text-ink/50 dark:text-white/50 font-bold">
+                            <div className="space-y-2.5 p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/30">
+                              <div className="flex justify-between items-center text-xs text-neutral-600 dark:text-neutral-400 font-semibold">
                                 <span>Recruitment Velocity Index</span>
                                 <span>{totalInterns} Total Candidates</span>
                               </div>
-                              <div className="w-full h-2.5 bg-ink/10 dark:bg-white/10 rounded-full overflow-hidden flex">
+                              <div className="w-full h-2 bg-neutral-200 dark:bg-neutral-800 rounded-[1px] overflow-hidden flex">
                                 {Object.entries(roleCounts).map(([role, count], idx) => {
                                   const colors = ["bg-accent", "bg-emerald-500", "bg-cyan-500", "bg-amber-500"];
                                   const pct = totalInterns > 0 ? (count / totalInterns) * 100 : 25;
@@ -1466,41 +1471,41 @@ export default function Admin() {
                           </div>
 
                           {/* Applicant Conversion Stats */}
-                          <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 lg:col-span-2 space-y-6">
-                            <div className="border-b border-ink/10 dark:border-white/10 pb-4">
-                              <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                                [ 05 / FUNNEL METRICS ]
+                          <div className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] lg:col-span-2 space-y-5 shadow-xs">
+                            <div className="border-b border-neutral-100 dark:border-neutral-800 pb-3">
+                              <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
+                                Funnel Metrics
                               </span>
-                              <h3 className="text-base font-display font-bold text-ink mt-0.5">Shortlisting Conversion</h3>
+                              <h3 className="text-base font-semibold text-neutral-900 dark:text-white mt-0.5">Shortlisting Conversion</h3>
                             </div>
 
-                            <div className="space-y-4 font-mono text-xs">
-                              <div className="flex items-center justify-between p-3 rounded-xl border border-ink/10 dark:border-white/10">
+                            <div className="space-y-3 text-xs">
+                              <div className="flex items-center justify-between p-3 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20">
                                 <div className="flex items-center gap-2">
                                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                                  <span className="text-ink/80 dark:text-white/80 font-medium">Shortlisted</span>
+                                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">Shortlisted</span>
                                 </div>
-                                <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                                <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                                   {statusCounts.shortlisted} ({totalInterns > 0 ? Math.round((statusCounts.shortlisted / totalInterns) * 100) : 0}%)
                                 </span>
                               </div>
 
-                              <div className="flex items-center justify-between p-3 rounded-xl border border-ink/10 dark:border-white/10">
+                              <div className="flex items-center justify-between p-3 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20">
                                 <div className="flex items-center gap-2">
                                   <span className="w-2 h-2 rounded-full bg-amber-500" />
-                                  <span className="text-ink/80 dark:text-white/80 font-medium">Under Review</span>
+                                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">Under Review</span>
                                 </div>
-                                <span className="font-bold text-amber-600 dark:text-amber-400">
+                                <span className="font-semibold text-amber-600 dark:text-amber-400">
                                   {statusCounts.pending} ({totalInterns > 0 ? Math.round((statusCounts.pending / totalInterns) * 100) : 0}%)
                                 </span>
                               </div>
 
-                              <div className="flex items-center justify-between p-3 rounded-xl border border-ink/10 dark:border-white/10">
+                              <div className="flex items-center justify-between p-3 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/40 dark:bg-neutral-900/20">
                                 <div className="flex items-center gap-2">
                                   <span className="w-2 h-2 rounded-full bg-rose-500" />
-                                  <span className="text-ink/80 dark:text-white/80 font-medium">Archived</span>
+                                  <span className="text-neutral-700 dark:text-neutral-300 font-medium">Archived</span>
                                 </div>
-                                <span className="font-bold text-rose-600 dark:text-rose-400">
+                                <span className="font-semibold text-rose-600 dark:text-rose-400">
                                   {statusCounts.rejected} ({totalInterns > 0 ? Math.round((statusCounts.rejected / totalInterns) * 100) : 0}%)
                                 </span>
                               </div>
@@ -1520,29 +1525,29 @@ export default function Admin() {
                           <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 text-ink" />
                           <input
                             type="text"
-                            placeholder="Search applicants..."
+                            placeholder="Search applicants by name, email, or role..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-transparent border border-ink/10 dark:border-white/10 rounded-full pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors font-mono text-ink"
+                            className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] pl-10 pr-4 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                           />
                         </div>
                         <div className="flex gap-2 w-full md:w-auto">
                           <select
                             value={roleFilter}
                             onChange={(e) => setRoleFilter(e.target.value)}
-                            className="bg-transparent border border-ink/10 dark:border-white/10 rounded-full px-4 py-2.5 text-[10px] uppercase font-mono tracking-wider font-bold focus:outline-none text-ink cursor-pointer"
+                            className="bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3.5 py-2 text-xs font-medium focus:outline-none focus:border-accent text-neutral-800 dark:text-neutral-200 cursor-pointer"
                           >
-                            <option value="all">ALL ROLES</option>
-                            <option value="Graphic/UI UX Designer">GRAPHIC/UI UX DESIGNER</option>
-                            <option value="Social Media Manager">SOCIAL MEDIA MANAGER</option>
+                            <option value="all">All Roles</option>
+                            <option value="Graphic/UI UX Designer">Graphic / UI UX Designer</option>
+                            <option value="Social Media Manager">Social Media Manager</option>
                           </select>
                         </div>
                       </div>
 
                       {/* Internships candidate cards list */}
-                      <div className="space-y-3" id="internship-candidates-list">
+                      <div className="space-y-2.5" id="internship-candidates-list">
                         {internships.length === 0 ? (
-                          <div className="p-12 text-center text-xs opacity-50 font-mono font-bold uppercase tracking-wider rounded-2xl border border-dashed border-ink/10 dark:border-white/10">
+                          <div className="p-12 text-center text-xs text-neutral-500 font-medium rounded-[2px] border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616]">
                             No candidates submitted yet
                           </div>
                         ) : internships
@@ -1558,59 +1563,59 @@ export default function Admin() {
                                 key={candidate.id}
                                 layoutId={`card-${candidate.id}`}
                                 onClick={() => { setSelectedItem(candidate); setSelectedType("internship"); }}
-                                className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                className={`p-4 rounded-[2px] border transition-all cursor-pointer flex items-center justify-between shadow-xs ${
                                   selectedItem?.id === candidate.id 
                                     ? "border-accent bg-accent/[0.04]" 
-                                    : "border-ink/10 dark:border-white/10 bg-surface/40 hover:border-ink/30 dark:hover:border-white/30"
+                                    : "border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] hover:border-neutral-400 dark:hover:border-neutral-600"
                                 }`}
                               >
                                 <div className="space-y-2 flex-grow pr-4">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <h4 className="text-base font-bold font-display text-ink">
+                                    <h4 className="text-sm font-semibold text-neutral-900 dark:text-white">
                                       {candidate.fullName}
                                     </h4>
-                                    <span className="text-[9px] px-2.5 py-0.5 rounded-full bg-accent/10 text-accent font-mono font-bold uppercase tracking-wider border border-accent/20">
+                                    <span className="text-[10px] px-2 py-0.5 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-semibold uppercase tracking-wider border border-neutral-200 dark:border-neutral-700">
                                       {candidate.role || "N/A"}
                                     </span>
                                   </div>
-                                  <div className="flex items-center gap-4 text-xs opacity-50 font-mono flex-wrap">
+                                  <div className="flex items-center gap-4 text-xs text-neutral-500 dark:text-neutral-400 flex-wrap">
                                     <span className="flex items-center gap-1"><Mail size={12} /> {candidate.email}</span>
                                     <span className="flex items-center gap-1"><Calendar size={12} /> {candidate.createdAt?.seconds ? new Date(candidate.createdAt.seconds * 1000).toLocaleDateString() : "Pending"}</span>
                                   </div>
 
-                                  {/* Quick SMTP Email Buttons next to applicant in list */}
-                                  <div className="flex items-center gap-2 pt-2 border-t border-ink/5 dark:border-white/5 flex-wrap" onClick={(e) => e.stopPropagation()}>
+                                  {/* Quick Action Buttons next to applicant in list */}
+                                  <div className="flex items-center gap-1.5 pt-2 border-t border-neutral-100 dark:border-neutral-800/80 flex-wrap" onClick={(e) => e.stopPropagation()}>
                                     <button
                                       onClick={() => openEmailComposer(candidate, "accept")}
-                                      className="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/20 rounded-full text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer"
+                                      className="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-400 hover:text-white border border-emerald-500/30 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                     >
                                       Accept
                                     </button>
                                     <button
                                       onClick={() => openEmailComposer(candidate, "reject")}
-                                      className="px-2.5 py-1 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/20 rounded-full text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer"
+                                      className="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-500/30 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                     >
                                       Reject
                                     </button>
                                     <button
                                       onClick={() => openEmailComposer(candidate, "reminder")}
-                                      className="px-2.5 py-1 bg-blue-500/10 hover:bg-blue-500 text-blue-500 hover:text-white border border-blue-500/20 rounded-full text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer"
+                                      className="px-2.5 py-1 bg-blue-500/10 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white border border-blue-500/30 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                     >
                                       Remind
                                     </button>
 
                                     {deletingId === candidate.id ? (
-                                      <div className="flex items-center gap-1 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/20 ml-auto">
-                                        <span className="text-[9px] uppercase font-mono font-bold text-red-500">Delete?</span>
+                                      <div className="flex items-center gap-1 bg-rose-500/10 px-2 py-1 rounded-[2px] border border-rose-500/20 ml-auto">
+                                        <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">Delete?</span>
                                         <button
                                           onClick={() => deleteInternshipApplication(candidate.id)}
-                                          className="px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded-full text-[8px] uppercase font-mono font-bold transition-all cursor-pointer"
+                                          className="px-2 py-0.5 bg-rose-600 hover:bg-rose-700 text-white rounded-[2px] text-[10px] font-semibold transition-colors cursor-pointer"
                                         >
                                           Yes
                                         </button>
                                         <button
                                           onClick={() => setDeletingId(null)}
-                                          className="px-2 py-0.5 bg-ink/10 text-ink dark:text-white rounded-full text-[8px] uppercase font-mono font-bold transition-all cursor-pointer"
+                                          className="px-2 py-0.5 bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-[2px] text-[10px] font-semibold transition-colors cursor-pointer"
                                         >
                                           No
                                         </button>
@@ -1618,16 +1623,16 @@ export default function Admin() {
                                     ) : (
                                       <button
                                         onClick={() => setDeletingId(candidate.id)}
-                                        className="px-2.5 py-1 text-red-500 hover:bg-red-500/10 rounded-full text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer flex items-center gap-1 ml-auto"
+                                        className="px-2.5 py-1 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer flex items-center gap-1 ml-auto"
                                         title="Delete Application"
                                       >
-                                        <Trash2 size={10} />
+                                        <Trash2 size={11} />
                                         Delete
                                       </button>
                                     )}
                                   </div>
                                 </div>
-                                <ChevronRight size={16} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all flex-shrink-0" />
+                                <ChevronRight size={16} className="text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-white transition-colors flex-shrink-0" />
                               </motion.div>
                             ))
                         }
@@ -1638,9 +1643,9 @@ export default function Admin() {
                   {/* SUBPAGE PACKAGE BOOKINGS TAB */}
                   {activeTab === "bookings" && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
-                      <div className="space-y-3" id="package-bookings-list">
+                      <div className="space-y-2.5" id="package-bookings-list">
                         {bookings.filter(b => b.package).length === 0 ? (
-                          <div className="p-12 text-center text-xs opacity-50 font-mono font-bold uppercase tracking-wider rounded-2xl border border-dashed border-ink/10 dark:border-white/10">
+                          <div className="p-12 text-center text-xs text-neutral-500 font-medium rounded-[2px] border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616]">
                             No active package reservations found
                           </div>
                         ) : bookings
@@ -1650,28 +1655,28 @@ export default function Admin() {
                                 key={booking.id}
                                 layoutId={`card-${booking.id}`}
                                 onClick={() => { setSelectedItem(booking); setSelectedType("booking"); }}
-                                className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                className={`p-4 rounded-[2px] border transition-all cursor-pointer flex items-center justify-between shadow-xs ${
                                   selectedItem?.id === booking.id 
                                     ? "border-accent bg-accent/[0.04]" 
-                                    : "border-ink/10 dark:border-white/10 bg-surface/40 hover:border-ink/30 dark:hover:border-white/30"
+                                    : "border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] hover:border-neutral-400 dark:hover:border-neutral-600"
                                 }`}
                               >
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <h4 className="text-base font-bold font-display text-ink">
+                                    <h4 className="text-sm font-semibold text-neutral-900 dark:text-white">
                                       {booking.name}
                                     </h4>
-                                    <span className="text-[9px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold uppercase tracking-wider border border-emerald-500/20">
+                                    <span className="text-[10px] px-2 py-0.5 rounded-[2px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold uppercase tracking-wider border border-emerald-500/20">
                                       {booking.package}
                                     </span>
                                   </div>
-                                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs opacity-50 font-mono">
+                                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
                                     <span className="flex items-center gap-1"><Mail size={12} /> {booking.email}</span>
                                     {booking.phone && <span className="flex items-center gap-1"><Phone size={12} /> {booking.phone}</span>}
                                     <span className="flex items-center gap-1"><Calendar size={12} /> {booking.createdAt?.seconds ? new Date(booking.createdAt.seconds * 1000).toLocaleDateString() : "Pending"}</span>
                                   </div>
                                 </div>
-                                <ChevronRight size={16} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                                <ChevronRight size={16} className="text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-white transition-colors" />
                               </motion.div>
                             ))
                         }
@@ -1682,9 +1687,9 @@ export default function Admin() {
                   {/* SUBPAGE CONTACTS TAB */}
                   {activeTab === "contacts" && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
-                      <div className="space-y-3" id="contacts-list">
+                      <div className="space-y-2.5" id="contacts-list">
                         {bookings.filter(b => !b.package).length === 0 ? (
-                          <div className="p-12 text-center text-xs opacity-50 font-mono font-bold uppercase tracking-wider rounded-2xl border border-dashed border-ink/10 dark:border-white/10">
+                          <div className="p-12 text-center text-xs text-neutral-500 font-medium rounded-[2px] border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616]">
                             No general business inquiries yet
                           </div>
                         ) : bookings
@@ -1694,27 +1699,27 @@ export default function Admin() {
                                 key={contact.id}
                                 layoutId={`card-${contact.id}`}
                                 onClick={() => { setSelectedItem(contact); setSelectedType("booking"); }}
-                                className={`p-5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
+                                className={`p-4 rounded-[2px] border transition-all cursor-pointer flex items-center justify-between shadow-xs ${
                                   selectedItem?.id === contact.id 
                                     ? "border-accent bg-accent/[0.04]" 
-                                    : "border-ink/10 dark:border-white/10 bg-surface/40 hover:border-ink/30 dark:hover:border-white/30"
+                                    : "border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] hover:border-neutral-400 dark:hover:border-neutral-600"
                                 }`}
                               >
                                 <div className="space-y-2">
                                   <div className="flex items-center gap-2">
-                                    <h4 className="text-base font-bold font-display text-ink">
+                                    <h4 className="text-sm font-semibold text-neutral-900 dark:text-white">
                                       {contact.name}
                                     </h4>
-                                    <span className="text-[9px] px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-mono font-bold uppercase tracking-wider border border-cyan-500/20">
+                                    <span className="text-[10px] px-2 py-0.5 rounded-[2px] bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 font-semibold uppercase tracking-wider border border-cyan-500/20">
                                       Inquiry
                                     </span>
                                   </div>
-                                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs opacity-50 font-mono">
+                                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
                                     <span className="flex items-center gap-1"><Mail size={12} /> {contact.email}</span>
                                     {contact.phone && <span className="flex items-center gap-1"><Phone size={12} /> {contact.phone}</span>}
                                   </div>
                                 </div>
-                                <ChevronRight size={16} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+                                <ChevronRight size={16} className="text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-white transition-colors" />
                               </motion.div>
                             ))
                         }
@@ -1724,23 +1729,23 @@ export default function Admin() {
 
                   {/* SUBPAGE EMPLOYEES TAB */}
                   {activeTab === "employees" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-4" id="corporate-team-grid">
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-3.5" id="corporate-team-grid">
                       {employees.map((emp) => (
                         <div 
                           key={emp.email}
-                          className="p-6 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-4 transition-all hover:border-ink dark:hover:border-white"
+                          className="p-5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-3.5 shadow-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
                         >
                           <div className="flex items-start justify-between">
                             <div>
-                              <h4 className="text-base font-bold font-display text-ink">{emp.name}</h4>
-                              <p className="text-xs font-mono text-ink/60 dark:text-white/60 mt-1">{emp.role}</p>
+                              <h4 className="text-sm font-semibold text-neutral-900 dark:text-white">{emp.name}</h4>
+                              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">{emp.role}</p>
                             </div>
-                            <span className="text-[8px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                            <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-[2px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
                               {emp.status}
                             </span>
                           </div>
 
-                          <div className="border-t border-ink/10 dark:border-white/10 pt-4 space-y-2 text-xs font-mono opacity-60">
+                          <div className="border-t border-neutral-100 dark:border-neutral-800/80 pt-3 space-y-1.5 text-xs text-neutral-600 dark:text-neutral-400">
                             <p className="flex items-center gap-2"><Mail size={12} /> {emp.email}</p>
                             <p className="flex items-center gap-2"><Briefcase size={12} /> {emp.department}</p>
                             <p className="flex items-center gap-2"><Calendar size={12} /> Active Officer since {emp.since}</p>
@@ -1759,18 +1764,18 @@ export default function Admin() {
                     <motion.div 
                       initial={{ opacity: 0, x: 20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className="p-6 md:p-7 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-6 relative overflow-hidden sticky top-28"
+                      className="p-5 md:p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-5 relative overflow-hidden sticky top-28 shadow-xs"
                     >
-                      <div className="flex items-start justify-between border-b border-ink/10 dark:border-white/10 pb-4">
+                      <div className="flex items-start justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3.5">
                         <div>
-                          <span className="text-[9px] uppercase font-mono tracking-[0.2em] font-bold text-ink/40 dark:text-white/40 block">
-                            [ ACTIVE INSPECTION ]
+                          <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">
+                            Active Inspection
                           </span>
-                          <h3 className="text-lg font-display font-bold text-ink mt-1">{selectedItem.fullName || selectedItem.name}</h3>
+                          <h3 className="text-base font-semibold text-neutral-900 dark:text-white mt-1">{selectedItem.fullName || selectedItem.name}</h3>
                         </div>
                         <button 
                           onClick={() => { setSelectedItem(null); setSelectedType(null); }}
-                          className="w-8 h-8 rounded-full border border-ink/10 dark:border-white/10 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+                          className="w-7 h-7 rounded-[2px] border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                         >
                           <X size={14} />
                         </button>
@@ -1778,21 +1783,21 @@ export default function Admin() {
 
                       {/* Internship Details Drawer */}
                       {selectedType === "internship" && (
-                        <div className="space-y-5 text-sm">
+                        <div className="space-y-4 text-xs">
                           <div className="space-y-1">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Candidate Email</span>
-                            <a href={`mailto:${selectedItem.email}`} className="text-accent underline font-mono break-all font-semibold text-xs">{selectedItem.email}</a>
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Candidate Email</span>
+                            <a href={`mailto:${selectedItem.email}`} className="text-accent hover:underline break-all font-medium">{selectedItem.email}</a>
                           </div>
 
                           <div className="space-y-1">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Selected Role</span>
-                            <span className="text-ink font-bold block">{selectedItem.role || "N/A"}</span>
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Selected Role</span>
+                            <span className="text-neutral-900 dark:text-white font-medium block">{selectedItem.role || "N/A"}</span>
                           </div>
 
                           {selectedItem.type && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Commitment type</span>
-                              <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-mono font-bold uppercase inline-block">
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Commitment Type</span>
+                              <span className="text-[11px] px-2 py-0.5 rounded-[2px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold inline-block">
                                 {selectedItem.type}
                               </span>
                             </div>
@@ -1800,15 +1805,15 @@ export default function Admin() {
 
                           {selectedItem.degree && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Education / Degree</span>
-                              <span className="text-ink font-medium block bg-ink/5 dark:bg-white/5 px-3 py-2 rounded-xl text-xs font-mono">{selectedItem.degree}</span>
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Education / Degree</span>
+                              <span className="text-neutral-900 dark:text-white font-medium block bg-neutral-50 dark:bg-neutral-900 px-3 py-2 rounded-[2px] text-xs border border-neutral-200 dark:border-neutral-800">{selectedItem.degree}</span>
                             </div>
                           )}
 
                           {selectedItem.portfolioUrl && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Creative Portfolio</span>
-                              <a href={selectedItem.portfolioUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline flex items-center gap-1 font-mono text-xs break-all font-bold">
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Creative Portfolio</span>
+                              <a href={selectedItem.portfolioUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline flex items-center gap-1 font-medium break-all">
                                 {selectedItem.portfolioUrl} <ArrowUpRight size={12} />
                               </a>
                             </div>
@@ -1816,81 +1821,81 @@ export default function Admin() {
 
                           {selectedItem.canvaExperience && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Canva Experience</span>
-                              <span className="text-xs px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-accent font-mono font-bold uppercase inline-block">{selectedItem.canvaExperience}</span>
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Canva Experience</span>
+                              <span className="text-[11px] px-2 py-0.5 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 font-medium inline-block">{selectedItem.canvaExperience}</span>
                             </div>
                           )}
 
                           {selectedItem.interest && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Candidate Statement</span>
-                              <div className="bg-ink/5 dark:bg-white/5 p-4 rounded-xl text-xs text-ink/85 dark:text-white/85 leading-relaxed font-light font-sans max-h-48 overflow-y-auto whitespace-pre-wrap border border-ink/5 dark:border-white/5">
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Candidate Statement</span>
+                              <div className="bg-neutral-50 dark:bg-neutral-900/80 p-3 rounded-[2px] text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed font-normal max-h-48 overflow-y-auto whitespace-pre-wrap border border-neutral-200 dark:border-neutral-800">
                                 {selectedItem.interest}
                               </div>
                             </div>
                           )}
 
-                          {/* SMTP Email Outreach Section */}
-                          <div className="space-y-2 pt-4 border-t border-ink/10 dark:border-white/10">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Email Outreach</span>
-                            <div className="grid grid-cols-3 gap-2">
+                          {/* Email Outreach Section */}
+                          <div className="space-y-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Email Outreach</span>
+                            <div className="grid grid-cols-3 gap-1.5">
                               <button
                                 onClick={() => openEmailComposer(selectedItem, "accept")}
-                                className="px-2 py-2 bg-emerald-500/10 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-white border border-emerald-500/20 rounded-xl text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer text-center"
+                                className="px-2 py-1.5 bg-emerald-500/10 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-400 hover:text-white border border-emerald-500/30 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer text-center"
                               >
                                 Accept
                               </button>
                               <button
                                 onClick={() => openEmailComposer(selectedItem, "reject")}
-                                className="px-2 py-2 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/20 rounded-xl text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer text-center"
+                                className="px-2 py-1.5 bg-rose-500/10 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-500/30 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer text-center"
                               >
                                 Reject
                               </button>
                               <button
                                 onClick={() => openEmailComposer(selectedItem, "reminder")}
-                                className="px-2 py-2 bg-blue-500/10 hover:bg-blue-500 text-blue-500 hover:text-white border border-blue-500/20 rounded-xl text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer text-center"
+                                className="px-2 py-1.5 bg-blue-500/10 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white border border-blue-500/30 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer text-center"
                               >
                                 Remind
                               </button>
                             </div>
                           </div>
 
-                          <div className="space-y-1 pt-4 border-t border-ink/10 dark:border-white/10">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block mb-2">Disposition Status</span>
+                          <div className="space-y-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1.5">Disposition Status</span>
                             <div className="flex gap-2">
                               <button
                                 onClick={() => updateItemStatus(selectedItem.id, "internship_applications", "shortlisted")}
-                                className={`px-4 py-2 rounded-full text-[9px] uppercase font-mono tracking-widest font-bold border transition-all cursor-pointer ${
-                                  selectedItem.status === "shortlisted" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30" : "border-ink/10 dark:border-white/10 text-ink/70 dark:text-white/70 hover:bg-ink/5 dark:hover:bg-white/5"
+                                className={`px-3 py-1 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
+                                  selectedItem.status === "shortlisted" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30" : "border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                                 }`}
                               >
-                                shortlist
+                                Shortlist
                               </button>
                               <button
                                 onClick={() => updateItemStatus(selectedItem.id, "internship_applications", "rejected")}
-                                className={`px-4 py-2 rounded-full text-[9px] uppercase font-mono tracking-widest font-bold border transition-all cursor-pointer ${
-                                  selectedItem.status === "rejected" ? "bg-red-500/10 text-red-500 border-red-500/30" : "border-ink/10 dark:border-white/10 text-ink/70 dark:text-white/70 hover:bg-ink/5 dark:hover:bg-white/5"
+                                className={`px-3 py-1 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
+                                  selectedItem.status === "rejected" ? "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30" : "border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                                 }`}
                               >
-                                skip
+                                Skip
                               </button>
                             </div>
                           </div>
 
-                          <div className="space-y-1 pt-4 border-t border-ink/10 dark:border-white/10">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block mb-2">Administrative Control</span>
+                          <div className="space-y-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1.5">Administrative Control</span>
                             {deletingId === selectedItem.id ? (
-                              <div className="flex items-center gap-2 bg-red-500/5 p-2.5 rounded-2xl border border-red-500/10">
-                                <span className="text-xs text-red-500 font-bold">Confirm Delete?</span>
+                              <div className="flex items-center gap-2 bg-rose-500/10 p-2.5 rounded-[2px] border border-rose-500/20">
+                                <span className="text-xs text-rose-600 dark:text-rose-400 font-semibold">Confirm Delete?</span>
                                 <button
                                   onClick={() => deleteInternshipApplication(selectedItem.id)}
-                                  className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-full text-[10px] uppercase font-mono font-bold transition-all cursor-pointer"
+                                  className="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                 >
                                   Yes, Delete
                                 </button>
                                 <button
                                   onClick={() => setDeletingId(null)}
-                                  className="px-3 py-1.5 bg-ink/10 hover:bg-ink/20 text-ink/70 rounded-full text-[10px] uppercase font-mono font-bold transition-all cursor-pointer"
+                                  className="px-2.5 py-1 bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                 >
                                   No
                                 </button>
@@ -1898,7 +1903,7 @@ export default function Admin() {
                             ) : (
                               <button
                                 onClick={() => setDeletingId(selectedItem.id)}
-                                className="px-4 py-2 text-red-500 border border-red-500/20 hover:bg-red-500/10 rounded-full text-[9px] uppercase font-mono tracking-widest font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                                className="px-3 py-1.5 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/10 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
                               >
                                 <Trash2 size={12} />
                                 Delete Application
@@ -1910,21 +1915,21 @@ export default function Admin() {
 
                       {/* Package Booking & Inquiries Details Drawer */}
                       {selectedType === "booking" && (
-                        <div className="space-y-5 text-sm">
+                        <div className="space-y-4 text-xs">
                           <div className="space-y-1">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Client Contact</span>
-                            <div className="font-bold text-ink">{selectedItem.name}</div>
-                            <a href={`mailto:${selectedItem.email}`} className="text-accent underline font-mono block mb-1 break-all text-xs">{selectedItem.email}</a>
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Client Contact</span>
+                            <div className="font-semibold text-neutral-900 dark:text-white">{selectedItem.name}</div>
+                            <a href={`mailto:${selectedItem.email}`} className="text-accent hover:underline block mb-1 break-all font-medium">{selectedItem.email}</a>
                             {selectedItem.phone && (
                               <div className="flex items-center gap-2 mt-1">
-                                <a href={`tel:${selectedItem.phone}`} className="text-xs opacity-75 font-mono flex items-center gap-1 hover:text-accent">
+                                <a href={`tel:${selectedItem.phone}`} className="text-xs text-neutral-600 dark:text-neutral-400 flex items-center gap-1 hover:text-accent font-medium">
                                   <Phone size={12} /> {selectedItem.phone}
                                 </a>
                                 <a 
                                   href={`https://wa.me/${selectedItem.phone.replace(/[^0-9]/g, '')}`} 
                                   target="_blank" 
                                   rel="noopener noreferrer" 
-                                  className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold flex items-center gap-1"
+                                  className="text-[10px] px-2 py-0.5 rounded-[2px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1 border border-emerald-500/20"
                                 >
                                   <MessageSquare size={10} /> WA
                                 </a>
@@ -1934,29 +1939,29 @@ export default function Admin() {
 
                           {(selectedItem.projectType || selectedItem.package) && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Project Classification</span>
-                              <span className="text-ink font-mono font-bold text-accent">{selectedItem.projectType || selectedItem.package}</span>
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Project Classification</span>
+                              <span className="text-neutral-900 dark:text-white font-semibold">{selectedItem.projectType || selectedItem.package}</span>
                             </div>
                           )}
 
                           {selectedItem.details && (
                             <div className="space-y-1">
-                              <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Project Brief & Details</span>
-                              <div className="bg-ink/5 dark:bg-white/5 p-4 rounded-xl text-xs text-ink/80 dark:text-white/80 leading-relaxed font-light font-sans max-h-40 overflow-y-auto whitespace-pre-wrap border border-ink/5 dark:border-white/5">
+                              <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block">Project Brief & Details</span>
+                              <div className="bg-neutral-50 dark:bg-neutral-900/80 p-3 rounded-[2px] text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed font-normal max-h-40 overflow-y-auto whitespace-pre-wrap border border-neutral-200 dark:border-neutral-800">
                                 {selectedItem.details}
                               </div>
                             </div>
                           )}
 
-                          <div className="space-y-1 pt-4 border-t border-ink/10 dark:border-white/10">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block mb-2">Deal Pipeline Status</span>
-                            <div className="flex flex-wrap gap-2">
+                          <div className="space-y-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1.5">Deal Pipeline Status</span>
+                            <div className="flex flex-wrap gap-1.5">
                               {["pending", "contacted", "project_started", "closed"].map((st) => (
                                 <button
                                   key={st}
                                   onClick={() => updateItemStatus(selectedItem.id, "inquiries", st)}
-                                  className={`px-3 py-1.5 rounded-full text-[8px] uppercase font-mono tracking-widest font-bold border transition-all ${
-                                    selectedItem.status === st ? "bg-accent text-white border-accent" : "border-ink/10 dark:border-white/10 text-ink/70 dark:text-white/70 hover:bg-ink/5 dark:hover:bg-white/5"
+                                  className={`px-2.5 py-1 rounded-[2px] text-[11px] font-semibold border transition-colors cursor-pointer ${
+                                    selectedItem.status === st ? "bg-accent text-white border-accent" : "border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                                   }`}
                                 >
                                   {st.replace("_", " ")}
@@ -1965,20 +1970,20 @@ export default function Admin() {
                             </div>
                           </div>
 
-                          <div className="space-y-1 pt-4 border-t border-ink/10 dark:border-white/10">
-                            <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block mb-2">Administrative Control</span>
+                          <div className="space-y-1.5 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                            <span className="text-[10px] uppercase font-semibold text-neutral-500 dark:text-neutral-400 tracking-wider block mb-1.5">Administrative Control</span>
                             {deletingId === selectedItem.id ? (
-                              <div className="flex items-center gap-2 bg-red-500/5 p-2.5 rounded-2xl border border-red-500/10">
-                                <span className="text-xs text-red-500 font-bold">Confirm Delete?</span>
+                              <div className="flex items-center gap-2 bg-rose-500/10 p-2.5 rounded-[2px] border border-rose-500/20">
+                                <span className="text-xs text-rose-600 dark:text-rose-400 font-semibold">Confirm Delete?</span>
                                 <button
                                   onClick={() => deleteInquiry(selectedItem.id)}
-                                  className="px-3 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-full text-[10px] uppercase font-mono font-bold transition-all cursor-pointer"
+                                  className="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                 >
                                   Yes, Delete
                                 </button>
                                 <button
                                   onClick={() => setDeletingId(null)}
-                                  className="px-3 py-1.5 bg-ink/10 hover:bg-ink/20 text-ink/70 rounded-full text-[10px] uppercase font-mono font-bold transition-all cursor-pointer"
+                                  className="px-2.5 py-1 bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-[2px] text-[11px] font-semibold transition-colors cursor-pointer"
                                 >
                                   No
                                 </button>
@@ -1986,7 +1991,7 @@ export default function Admin() {
                             ) : (
                               <button
                                 onClick={() => setDeletingId(selectedItem.id)}
-                                className="px-4 py-2 text-red-500 border border-red-500/20 hover:bg-red-500/10 rounded-full text-[9px] uppercase font-mono tracking-widest font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                                className="px-3 py-1.5 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/10 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
                               >
                                 <Trash2 size={12} />
                                 Delete Entry
@@ -1998,9 +2003,9 @@ export default function Admin() {
 
                     </motion.div>
                   ) : (
-                    <div className="p-8 rounded-3xl border border-dashed border-ink/10 dark:border-white/10 text-center space-y-4 h-64 flex flex-col items-center justify-center opacity-40 select-none sticky top-28">
-                      <FileText size={24} />
-                      <p className="text-[10px] uppercase font-mono tracking-widest font-bold">Select any entry card to inspect submission parameters.</p>
+                    <div className="p-8 rounded-[2px] border border-dashed border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#161616] text-center space-y-3 h-64 flex flex-col items-center justify-center text-neutral-400 select-none sticky top-28">
+                      <FileText size={24} className="text-neutral-400" />
+                      <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Select any entry card to inspect submission parameters.</p>
                     </div>
                   )}
                   </div>
@@ -2030,66 +2035,63 @@ export default function Admin() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
                 transition={{ type: "spring", duration: 0.4 }}
-                className="relative w-full max-w-2xl bg-[#0d0d10] border border-white/10 rounded-3xl p-6 md:p-8 shadow-[0_25px_60px_rgba(0,0,0,0.8)] z-10 overflow-hidden text-white"
+                className="relative w-full max-w-2xl bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-700 rounded-[2px] p-6 shadow-2xl z-10 overflow-hidden text-neutral-900 dark:text-white"
               >
-                {/* Top ambient aesthetic light gradient */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-32 bg-accent/20 rounded-full blur-3xl pointer-events-none" />
-
                 {/* Header */}
-                <div className="flex items-start justify-between border-b border-white/10 pb-4 mb-5 relative z-10">
+                <div className="flex items-start justify-between border-b border-neutral-200 dark:border-neutral-700 pb-3 mb-4 relative z-10">
                   <div>
-                    <span className="text-[9px] font-black uppercase tracking-widest text-accent mb-1 inline-block">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-accent mb-0.5 inline-block">
                       {emailMethod === "gmailWeb" 
-                        ? "Gmail Web App Redirection" 
+                        ? "Gmail Web Redirection" 
                         : emailMethod === "mailto" 
-                        ? "Native Mail Client Launcher" 
+                        ? "Native Mail Client" 
                         : emailMethod === "gmail" 
                         ? "Gmail Workspace API" 
                         : "SMTP Server Gateway"}
                     </span>
-                    <h3 className="text-xl font-bold font-display text-white flex items-center gap-2">
+                    <h3 className="text-base font-semibold text-neutral-900 dark:text-white flex items-center gap-2">
                       Email Outreach: {emailTargetCandidate.fullName}
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                       {emailMethod === "gmailWeb" && (
-                        <span>Prepare draft and open in <strong className="text-accent">Gmail Web App</strong> to send to <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
+                        <span>Prepare draft and open in <strong className="text-neutral-900 dark:text-white">Gmail Web App</strong> for <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
                       )}
                       {emailMethod === "mailto" && (
-                        <span>Open pre-filled window in your <strong className="text-accent">Local Email Client</strong> for <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
+                        <span>Open pre-filled window in your <strong className="text-neutral-900 dark:text-white">Default Mail Client</strong> for <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
                       )}
                       {emailMethod === "gmail" && (
-                        <span>Delivering securely via Gmail API from <strong className="text-accent">{gmailUserEmail || "authorized user"}</strong> to <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
+                        <span>Sending via Gmail API from <strong className="text-neutral-900 dark:text-white">{gmailUserEmail || "authorized user"}</strong> to <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
                       )}
                       {emailMethod === "smtp" && (
-                        <span>Sending from <strong className="text-accent">editablecreativestudio@gmail.com</strong> to <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
+                        <span>Sending from <strong className="text-neutral-900 dark:text-white">editablecreativestudio@gmail.com</strong> to <strong className="text-accent">{emailTargetCandidate.email}</strong></span>
                       )}
                     </p>
                   </div>
                   <button
                     onClick={() => setIsEmailModalOpen(false)}
                     disabled={emailSending}
-                    className="w-8 h-8 rounded-full border border-white/10 hover:border-accent hover:text-accent flex items-center justify-center transition-colors focus:outline-none text-white cursor-pointer"
+                    className="w-7 h-7 rounded-[2px] border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center justify-center transition-colors focus:outline-none text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-white cursor-pointer"
                   >
                     <X size={14} />
                   </button>
                 </div>
 
                 {/* Status Indicator Bar */}
-                <div className="flex items-center justify-between gap-2 mb-4 relative z-10">
+                <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-medium text-zinc-500 uppercase tracking-wider">Campaign Type:</span>
+                    <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">Campaign Type:</span>
                     {emailType === "accept" && (
-                      <span className="text-[9px] px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold uppercase tracking-widest">
+                      <span className="text-[11px] px-2 py-0.5 rounded-[2px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-semibold uppercase tracking-wider">
                         Acceptance Letter
                       </span>
                     )}
                     {emailType === "reject" && (
-                      <span className="text-[9px] px-2.5 py-0.5 rounded bg-red-500/10 border border-red-500/20 text-red-400 font-bold uppercase tracking-widest">
+                      <span className="text-[11px] px-2 py-0.5 rounded-[2px] bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 font-semibold uppercase tracking-wider">
                         Rejection Notice
                       </span>
                     )}
                     {emailType === "reminder" && (
-                      <span className="text-[9px] px-2.5 py-0.5 rounded bg-blue-500/10 border border-blue-500/20 text-blue-400 font-bold uppercase tracking-widest">
+                      <span className="text-[11px] px-2 py-0.5 rounded-[2px] bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">
                         Outreach Reminder
                       </span>
                     )}
@@ -2097,76 +2099,76 @@ export default function Admin() {
                 </div>
 
                 {/* Delivery Channel Selector */}
-                <div className="bg-zinc-950/60 p-1 rounded-2xl border border-white/5 grid grid-cols-2 lg:grid-cols-4 gap-1 mb-5 relative z-10">
+                <div className="bg-neutral-100 dark:bg-neutral-800/80 p-1 rounded-[2px] border border-neutral-200 dark:border-neutral-700 grid grid-cols-2 sm:grid-cols-4 gap-1 mb-4 relative z-10">
                   <button
                     type="button"
                     onClick={() => { if (!emailSending && !emailSuccess) setEmailMethod("gmailWeb"); }}
                     disabled={emailSending || emailSuccess}
-                    className={`py-2 px-1 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-[2px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                       emailMethod === "gmailWeb"
-                        ? "bg-accent text-white shadow-md font-black"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                        ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs"
+                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50"
                     }`}
                   >
-                    <ArrowUpRight size={14} className={emailMethod === "gmailWeb" ? "text-white" : "text-zinc-500"} />
-                    Gmail Web App
+                    <ArrowUpRight size={13} />
+                    Gmail Web
                   </button>
                   <button
                     type="button"
                     onClick={() => { if (!emailSending && !emailSuccess) setEmailMethod("mailto"); }}
                     disabled={emailSending || emailSuccess}
-                    className={`py-2 px-1 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-[2px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                       emailMethod === "mailto"
-                        ? "bg-accent text-white shadow-md font-black"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                        ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs"
+                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50"
                     }`}
                   >
-                    <Mail size={14} className={emailMethod === "mailto" ? "text-white" : "text-zinc-500"} />
-                    Native Mail App
+                    <Mail size={13} />
+                    Native Mail
                   </button>
                   <button
                     type="button"
                     onClick={() => { if (!emailSending && !emailSuccess) setEmailMethod("smtp"); }}
                     disabled={emailSending || emailSuccess}
-                    className={`py-2 px-1 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-[2px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                       emailMethod === "smtp"
-                        ? "bg-accent text-white shadow-md font-black"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                        ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs"
+                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50"
                     }`}
                   >
-                    <Layers size={14} className={emailMethod === "smtp" ? "text-white" : "text-zinc-500"} />
+                    <Layers size={13} />
                     SMTP Relay
                   </button>
                   <button
                     type="button"
                     onClick={() => { if (!emailSending && !emailSuccess) setEmailMethod("gmail"); }}
                     disabled={emailSending || emailSuccess}
-                    className={`py-2 px-1 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-[2px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                       emailMethod === "gmail"
-                        ? "bg-accent text-white shadow-md font-black"
-                        : "text-zinc-400 hover:text-zinc-200 hover:bg-white/5"
+                        ? "bg-white dark:bg-[#161616] text-neutral-900 dark:text-white shadow-xs"
+                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-700/50"
                     }`}
                   >
-                    <Chrome size={14} className={emailMethod === "gmail" ? "text-white" : "text-zinc-500"} />
+                    <Chrome size={13} />
                     Gmail API
                   </button>
                 </div>
 
                 {/* Gmail Connection Status Section */}
                 {emailMethod === "gmail" && !emailSuccess && (
-                  <div className="mb-5 p-4 rounded-xl bg-zinc-900/60 border border-white/5 relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="mb-4 p-3.5 rounded-[2px] bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <div className={`w-2.5 h-2.5 rounded-full ${gmailToken ? "bg-emerald-500 animate-pulse" : "bg-amber-500"}`} />
+                      <div className={`w-2 h-2 rounded-full ${gmailToken ? "bg-emerald-500" : "bg-amber-500"}`} />
                       <div>
                         {gmailToken ? (
                           <>
-                            <span className="text-xs font-bold text-zinc-100 block">Connected to Gmail</span>
-                            <span className="text-[10px] text-zinc-400 block mt-0.5">{gmailUserEmail}</span>
+                            <span className="text-xs font-semibold text-neutral-900 dark:text-white block">Connected to Gmail</span>
+                            <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block">{gmailUserEmail}</span>
                           </>
                         ) : (
                           <>
-                            <span className="text-xs font-bold text-zinc-200 block">Gmail Account Required</span>
-                            <span className="text-[10px] text-zinc-400 block mt-0.5">Authorization is required to send emails directly via your Google address.</span>
+                            <span className="text-xs font-semibold text-neutral-900 dark:text-white block">Gmail Authorization Required</span>
+                            <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block">Sign in with Google to deliver messages securely.</span>
                           </>
                         )}
                       </div>
@@ -2177,7 +2179,7 @@ export default function Admin() {
                           type="button"
                           onClick={handleConnectGmail}
                           disabled={isGoogleConnecting}
-                          className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-[10px] uppercase tracking-wider font-extrabold transition-colors text-zinc-300 hover:text-white"
+                          className="px-3 py-1 bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-600 rounded-[2px] text-xs font-semibold transition-colors text-neutral-800 dark:text-neutral-200 hover:border-neutral-400"
                         >
                           Switch Account
                         </button>
@@ -2186,10 +2188,10 @@ export default function Admin() {
                           type="button"
                           onClick={handleConnectGmail}
                           disabled={isGoogleConnecting}
-                          className="px-4 py-2 bg-white text-black hover:bg-zinc-200 rounded-xl text-[10px] uppercase tracking-wider font-black transition-all flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-50"
+                          className="px-3.5 py-1.5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 rounded-[2px] text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           {isGoogleConnecting ? (
-                            <div className="w-3 h-3 rounded-full border-t border-black border-2 animate-spin" />
+                            <div className="w-3 h-3 rounded-full border-t border-current border-2 animate-spin" />
                           ) : (
                             <Chrome size={12} />
                           )}
@@ -2201,9 +2203,9 @@ export default function Admin() {
                 )}
 
                 {/* Form Area */}
-                <div className="space-y-4 relative z-10">
+                <div className="space-y-3 relative z-10">
                   <div className="space-y-1">
-                    <label className="text-[9px] uppercase tracking-widest font-black text-zinc-400 block">
+                    <label className="text-[10px] uppercase tracking-wider font-semibold text-neutral-500 dark:text-neutral-400 block">
                       Email Subject Line
                     </label>
                     <input
@@ -2211,30 +2213,30 @@ export default function Admin() {
                       value={emailSubject}
                       onChange={(e) => setEmailSubject(e.target.value)}
                       disabled={emailSending || emailSuccess}
-                      className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-accent transition-colors text-white placeholder:text-zinc-600"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-3.5 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white"
                     />
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex justify-between items-center">
-                      <label className="text-[9px] uppercase tracking-widest font-black text-zinc-400 block">
+                      <label className="text-[10px] uppercase tracking-wider font-semibold text-neutral-500 dark:text-neutral-400 block">
                         Email Body Content
                       </label>
-                      <span className="text-[8px] text-zinc-500">Full Plain-Text Editable Format</span>
+                      <span className="text-[11px] text-neutral-400">Plain-text format</span>
                     </div>
                     <textarea
-                      rows={12}
+                      rows={11}
                       value={emailBody}
                       onChange={(e) => setEmailBody(e.target.value)}
                       disabled={emailSending || emailSuccess}
-                      className="w-full bg-zinc-950 border border-white/10 rounded-xl px-4 py-3 text-xs focus:outline-none focus:border-accent transition-colors text-white font-mono leading-relaxed placeholder:text-zinc-600 resize-none"
+                      className="w-full bg-white dark:bg-[#161616] border border-neutral-300 dark:border-neutral-700 rounded-[2px] p-3 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-white font-mono leading-relaxed resize-none"
                     />
                   </div>
                 </div>
 
                 {/* Success / Error Banners */}
                 {emailSuccess ? (
-                  <div className="mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 relative z-10">
+                  <div className="mt-4 p-3 rounded-[2px] bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-2 relative z-10">
                     <CheckCircle size={14} className="flex-shrink-0" />
                     <span>
                       {emailMethod === "gmailWeb" && "Draft launched successfully! Please complete any final edits and click 'Send' in the opened Gmail Web tab."}
@@ -2244,21 +2246,21 @@ export default function Admin() {
                     </span>
                   </div>
                 ) : emailError ? (
-                  <div className="mt-5 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs flex items-start gap-2.5 relative z-10 max-h-60 overflow-y-auto">
-                    <ShieldAlert size={15} className="flex-shrink-0 mt-0.5 text-red-400" />
+                  <div className="mt-4 p-3 rounded-[2px] bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs flex items-start gap-2 relative z-10 max-h-40 overflow-y-auto">
+                    <ShieldAlert size={15} className="flex-shrink-0 mt-0.5 text-rose-500" />
                     <div className="flex-1 min-w-0">
-                      <span className="font-bold text-red-400 block mb-1">Transmission Interrupted</span>
-                      <span className="opacity-90 block text-[11.5px] leading-relaxed whitespace-pre-wrap font-sans text-zinc-200">{emailError}</span>
+                      <span className="font-semibold block mb-0.5">Transmission Interrupted</span>
+                      <span className="opacity-90 block text-[11px] leading-relaxed whitespace-pre-wrap">{emailError}</span>
                     </div>
                   </div>
                 ) : null}
 
                 {/* Footer Actions */}
-                <div className="flex justify-end gap-3 items-center mt-6 border-t border-white/10 pt-5 relative z-10">
+                <div className="flex justify-end gap-2.5 items-center mt-4 border-t border-neutral-200 dark:border-neutral-700 pt-3 relative z-10">
                   <button
                     onClick={() => setIsEmailModalOpen(false)}
                     disabled={emailSending}
-                    className="px-4 py-2 border border-white/10 hover:border-white/20 rounded-xl text-xs uppercase tracking-wider font-extrabold focus:outline-none disabled:opacity-50 text-white cursor-pointer"
+                    className="px-3.5 py-1.5 border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-[2px] text-xs font-semibold text-neutral-700 dark:text-neutral-300 transition-colors cursor-pointer"
                   >
                     {emailSuccess ? "Close" : "Cancel"}
                   </button>
@@ -2267,12 +2269,12 @@ export default function Admin() {
                     <button
                       onClick={sendEmailOutreach}
                       disabled={emailSending || (emailMethod === "gmail" && !gmailToken)}
-                      className="px-5 py-2 bg-accent hover:bg-accent/85 text-white rounded-xl text-xs uppercase tracking-widest font-black transition-opacity flex items-center gap-2 focus:outline-none disabled:opacity-80 cursor-pointer"
+                      className="px-4 py-1.5 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-90 rounded-[2px] text-xs font-semibold transition-opacity flex items-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {emailSending ? (
                         <>
-                          <div className="w-3.5 h-3.5 rounded-full border-t border-white border-2 animate-spin" />
-                          Processing...
+                          <div className="w-3 h-3 rounded-full border-t border-current border-2 animate-spin" />
+                          <span>Processing...</span>
                         </>
                       ) : emailMethod === "gmailWeb" ? (
                         "Open Gmail Web App"

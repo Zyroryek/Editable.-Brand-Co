@@ -1,6 +1,7 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, Sparkles, Image as ImageIcon, Eye } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Eye } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface Project {
   id: string;
@@ -16,43 +17,43 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     id: "solstice",
-    title: "Solstice Identity",
+    title: "Solstice Energy Identity",
     category: "logo",
-    categoryLabel: "Logo Design",
+    categoryLabel: "Brand Identity",
     image: "/solstice_logo.jpg",
-    year: "2024",
-    studio: "Strategic Branding",
-    description: "A perfect geometric sun intersected by horizon lines, celebrating elegant solar-tech minimalism."
+    year: "2025",
+    studio: "Strategic Tech Branding",
+    description: "Geometric precision and solar vectors celebrating clean-tech scalability and renewable infrastructure."
   },
   {
     id: "echo",
-    title: "ECHO Bauhaus",
+    title: "ECHO Typographic Systems",
     category: "poster",
-    categoryLabel: "Poster Design",
+    categoryLabel: "Visual Design",
     image: "/echo_poster.jpg",
-    year: "2024",
-    studio: "Swiss Typographic Study",
-    description: "Geometric harmony and overlapping high-contrast color planes, inspired by mid-century brutalism."
+    year: "2025",
+    studio: "Swiss Minimalist Study",
+    description: "Mathematical alignment and high-contrast color planes engineered for clarity and communication."
   },
   {
     id: "helix",
-    title: "Helix Geometric",
+    title: "Helix Geometric Interface",
     category: "logo",
-    categoryLabel: "Logo Design",
+    categoryLabel: "Brand Identity",
     image: "/helix_logo.jpg",
     year: "2024",
-    studio: "Digital Artifacts",
-    description: "An elegant, continuous helical spiral loop reflecting technical precision and corporate flow."
+    studio: "Digital Systems",
+    description: "Continuous helical loop reflecting algorithm precision, scalable vectors, and engineering flow."
   },
   {
     id: "serene",
-    title: "Serene Landscapes",
+    title: "Serene Spatial Horizon",
     category: "poster",
-    categoryLabel: "Poster Design",
+    categoryLabel: "Visual Design",
     image: "/serene_poster.jpg",
     year: "2025",
-    studio: "Organic Contemporary Art",
-    description: "Calming visual landscapes pairing earthy sand, sage green, and dark charcoal mineral shapes."
+    studio: "Contemporary Design",
+    description: "Balanced composition pairing natural tones and mineral forms with strict grid layouts."
   }
 ];
 
@@ -61,109 +62,51 @@ interface PortfolioCardProps {
 }
 
 const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState(false);
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setCoords({ x, y });
-  };
-
   return (
-    <motion.div
-      ref={cardRef}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onMouseMove={handleMouseMove}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col glass-card p-4 md:p-5 h-full cursor-pointer select-none transition-all duration-500 overflow-hidden"
-    >
-      {/* Interactive Canvas/Image Stage */}
-      <div className="relative w-full aspect-[4/5] sm:aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden bg-zinc-950/80">
-        <motion.img
+    <div className="group bg-white dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 rounded-[2px] overflow-hidden hover:shadow-md hover:border-neutral-300 dark:hover:border-neutral-700 transition-all flex flex-col justify-between h-full">
+      
+      {/* Image Viewport */}
+      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+        <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 ease-[0.25, 1, 0.5, 1]"
-          style={{
-            transform: hovered ? "scale(1.08)" : "scale(1)",
-            filter: "brightness(0.95)"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onError={(e) => {
+            const target = e.currentTarget;
+            target.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop";
           }}
         />
-
-        {/* Hover Grid overlay */}
-        <div 
-          className="absolute inset-0 bg-black/50 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-between p-6 pointer-events-none"
-        >
-          {/* Top Info Bar */}
-          <div className="flex justify-between items-start translate-y-[-10px] group-hover:translate-y-0 transition-transform duration-500">
-            <span className="text-[9px] uppercase tracking-[0.25em] bg-white/20 backdrop-blur-md text-white py-1.5 px-3 rounded-full border border-white/20 font-black">
-              {project.categoryLabel}
-            </span>
-            <span className="text-xs font-mono text-white/80">{project.year}</span>
-          </div>
-
-          {/* Bottom Info Bar */}
-          <div className="translate-y-[10px] group-hover:translate-y-0 transition-transform duration-500">
-            <p className="text-xs text-white/80 font-light leading-relaxed mb-1">
-              {project.studio}
-            </p>
-            <h4 className="text-xl font-display font-bold text-white uppercase tracking-tight">
-              {project.title}
-            </h4>
-          </div>
+        <div className="absolute top-2.5 left-2.5">
+          <span className="text-[11px] font-semibold bg-white/95 dark:bg-black/90 text-neutral-800 dark:text-neutral-200 px-2 py-0.5 rounded-[2px] border border-neutral-200/50 dark:border-neutral-700/50 shadow-xs">
+            {project.categoryLabel}
+          </span>
         </div>
-
-        {/* Cursor-Following View Badge (Desktop Only) */}
-        <AnimatePresence>
-          {hovered && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.5 }}
-              transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className="absolute pointer-events-none w-20 h-20 rounded-full bg-gradient-to-r from-accent to-accent-alt text-white backdrop-blur-md shadow-2xl flex flex-col items-center justify-center gap-1 overflow-hidden z-20 hidden md:flex border border-white/30"
-              style={{
-                left: coords.x - 40,
-                top: coords.y - 40,
-                willChange: "transform"
-              }}
-            >
-              <Eye className="w-4 h-4 text-white" />
-              <span className="text-[8px] uppercase tracking-widest font-black font-sans">
-                Observe
-              </span>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
-      {/* Static text underneath block for pristine mobile visual layout */}
-      <div className="mt-5 space-y-2 flex-grow flex flex-col justify-between">
+      {/* Card Content */}
+      <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
         <div>
-          <div className="flex items-center justify-between mb-1">
-            <h3 className="text-base md:text-lg font-display font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-accent transition-colors">
               {project.title}
             </h3>
-            <ArrowUpRight className="w-4 h-4 text-ink/30 group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+            <span className="text-xs text-neutral-400 font-normal">{project.year}</span>
           </div>
-          <p className="text-xs text-ink/65 font-light leading-relaxed line-clamp-2">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
             {project.description}
           </p>
         </div>
-        
-        <div className="pt-3 border-t border-ink/5 mt-2 flex justify-between items-center text-[10px] uppercase tracking-widest text-accent font-bold">
-          <span>{project.categoryLabel}</span>
-          <span className="font-mono text-ink/40">{project.year}</span>
+
+        <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-xs font-semibold text-accent">
+          <span className="hover:underline flex items-center gap-1">
+            <span>View case study</span>
+            <ChevronRight size={13} />
+          </span>
+          <span className="text-[11px] text-neutral-400 font-normal">{project.studio}</span>
         </div>
       </div>
-    </motion.div>
+
+    </div>
   );
 };
 
@@ -176,62 +119,67 @@ export default function Portfolio() {
   });
 
   return (
-    <section id="portfolio-section" className="py-20 md:py-32 max-w-[1440px] mx-auto px-6 lg:px-20 relative overflow-hidden">
-      {/* Top Section Header */}
-      <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8"
-      >
+    <section id="portfolio-section" className="py-16 md:py-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+      {/* Top Header */}
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex items-baseline gap-3">
-            <span className="text-2xl sm:text-3xl font-display text-ink/40 font-light">(17)</span>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight uppercase leading-none text-ink">
-              Selected Work
-            </h2>
-          </div>
+          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1">
+            Portfolio Showcase
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+            Selected Work &amp; Case Studies
+          </h2>
         </div>
 
-        {/* Categories Filtering Tabs */}
-        <div className="flex items-center gap-1.5 p-1.5 border border-ink/10 dark:border-white/10 rounded-full self-start md:self-auto bg-surface/50">
+        {/* Microsoft-Style Tab Switcher */}
+        <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 dark:bg-neutral-800 rounded-[2px] border border-neutral-200 dark:border-neutral-700 self-start sm:self-auto">
           {([
-            { id: "all", label: "All Cases" },
-            { id: "logo", label: "Identity" },
-            { id: "poster", label: "Posters" }
+            { id: "all", label: "All Projects" },
+            { id: "logo", label: "Brand Identity" },
+            { id: "poster", label: "Visual Design" }
           ] as const).map((tab) => (
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-5 py-2 rounded-full text-xs font-mono font-bold uppercase tracking-widest transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-[2px] text-xs font-semibold transition-all cursor-pointer ${
                 filter === tab.id
-                  ? "bg-ink text-bg dark:bg-white dark:text-ink shadow-sm"
-                  : "text-ink/60 hover:text-ink hover:bg-ink/5 dark:hover:bg-white/5"
+                  ? "bg-white dark:bg-[#1a1a1a] text-neutral-900 dark:text-white shadow-xs"
+                  : "text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-      </motion.div>
+      </div>
 
-      {/* Grid of Projects */}
+      {/* Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, idx) => (
+          {filteredProjects.map((project) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
             >
               <PortfolioCard project={project} />
             </motion.div>
           ))}
         </AnimatePresence>
+      </div>
+
+      {/* Explore More Link */}
+      <div className="mt-8 text-center sm:text-right">
+        <Link
+          to="/packages"
+          className="text-xs font-semibold text-accent hover:underline inline-flex items-center gap-1"
+        >
+          <span>Need custom work like this? Explore engagements</span>
+          <ChevronRight size={14} />
+        </Link>
       </div>
     </section>
   );

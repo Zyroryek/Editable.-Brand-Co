@@ -28,8 +28,7 @@ const ADMIN_CREDENTIALS: Record<string, string[]> = {
   "bharanidharan@editablecompany.co.in": ["ceo@bharani"],
   "dharani@editablecompany.co.in": ["admin@dharani"],
   "chitharth@editablecompany.co.in": ["admin@chitharth"],
-  "roshinisephora@editablecompany.co.in": ["admin@roshini"],
-  "editablecreativestudio@gmail.com": ["admin@editable", "ceo@bharani", "admin@dharani", "admin@chitharth", "admin@roshini"]
+  "roshinisephora@editablecompany.co.in": ["admin@roshini"]
 };
 
 function isValidAdmin(email?: string, passkey?: string): boolean {
@@ -101,7 +100,7 @@ function getSMTPOptions(): SMTPOptions {
 
 async function startServer() {
   const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
+  const PORT = 3000;
 
   // Parse JSON bodies
   app.use(express.json());
@@ -554,7 +553,7 @@ async function startServer() {
   } else {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
-    app.use((req, res) => {
+    app.get("*all", (req, res) => {
       res.sendFile(path.join(distPath, "index.html"));
     });
   }

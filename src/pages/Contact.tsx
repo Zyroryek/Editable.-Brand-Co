@@ -1,28 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import PageTransition from "../components/PageTransition";
 import {
-  ALL_PACKAGES,
-  PRODUCTIZED_SPRINTS,
-  SPECIALIZED_OFFERINGS,
-  EDITABLE_CARE_TIERS,
   getPackageByParam,
   PackageItem
 } from "../data/studioData";
 import {
-  ArrowUpRight,
   ArrowRight,
   MessageCircle,
-  Instagram,
   Mail,
   CheckCircle2,
-  Sparkles,
   Clock,
   ShieldCheck,
   Send,
   X,
-  Phone
+  Phone,
+  ChevronRight
 } from "lucide-react";
 
 export default function Contact() {
@@ -48,7 +42,6 @@ export default function Contact() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [submissionRef, setSubmissionRef] = useState<string>("");
 
-  // Sync state whenever URL query changes
   useEffect(() => {
     const pkg = getPackageByParam(packageParam);
     if (pkg) {
@@ -92,7 +85,7 @@ export default function Contact() {
         name: form.name.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        businessName: form.businessName.trim() || "Independent Brand",
+        businessName: form.businessName.trim() || "Independent Venture",
         package: selectedPkgName,
         details: `[Studio Inbound Inquiry] Package: ${selectedPkgName} | Budget Target: ${form.budget} | Preferred Timeline: ${form.timeline} | Project Brief: ${form.details.trim() || "Standard discovery requested."}`
       };
@@ -113,7 +106,7 @@ export default function Contact() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err: any) {
       console.error("Inquiry error:", err);
-      alert(err?.message || "Failed to submit your project inquiry. Please try again or chat via WhatsApp.");
+      alert(err?.message || "Failed to submit your project inquiry. Please try again or reach out on WhatsApp.");
     } finally {
       setIsSubmitting(false);
     }
@@ -121,125 +114,102 @@ export default function Contact() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-12 sm:pt-16 md:pt-20 pb-24 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col">
+      <div className="min-h-screen pt-8 sm:pt-12 md:pt-16 pb-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col">
         
         {/* Studio Inquiry Header */}
-        <header className="mb-12 sm:mb-16 text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-ink/10 dark:border-white/10 bg-surface/60 dark:bg-zinc-900/60 backdrop-blur-xl">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-ink/70 dark:text-white/70">
-              STUDIO INTAKE &amp; DISCOVERY
+        <header className="mb-10 text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span className="text-xs font-semibold tracking-normal text-neutral-800 dark:text-neutral-200">
+              Project Discovery &amp; Intake
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-black uppercase tracking-tight text-ink">
-            Initiate Engagement.
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-tight">
+            Start a project with Editable
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-ink/70 dark:text-white/70 font-light max-w-xl mx-auto leading-relaxed">
-            Tell us about your brand vision, product requirements, or upcoming launch sprint. We respond within 24 hours.
+          <p className="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
+            Tell us about your brand vision, target timeline, or desired sprint package. Our team will review and reply within 24 hours.
           </p>
         </header>
 
-        {/* Dynamic Pre-selected Package Notification Banner */}
+        {/* Selected Package Banner */}
         {selectedPackageItem && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8 max-w-4xl mx-auto w-full p-4 sm:p-5 rounded-2xl border-2 border-accent/40 bg-accent/5 backdrop-blur-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center shrink-0 shadow-md">
-                <Sparkles size={18} />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-accent">
-                    PRE-SELECTED SPRINT
-                  </span>
-                  {selectedPackageItem.badge && (
-                    <span className="text-[9px] font-mono px-2 py-0.2 rounded-full bg-accent/20 text-accent font-bold">
-                      {selectedPackageItem.badge}
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-lg sm:text-xl font-display font-bold text-ink dark:text-white">
+          <div className="mb-8 max-w-4xl mx-auto w-full p-4 rounded-[2px] border border-accent/40 bg-accent/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-semibold text-accent uppercase">
+                  Selected Sprint:
+                </span>
+                <span className="text-xs font-bold text-neutral-900 dark:text-white">
                   {selectedPackageItem.name} — {selectedPackageItem.price}{selectedPackageItem.pricePeriod || ""}
-                </h3>
-                <p className="text-xs font-mono text-ink/60 dark:text-white/60">
-                  Target Turnaround: {selectedPackageItem.turnaround} • {selectedPackageItem.target}
-                </p>
+                </span>
               </div>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                Target Turnaround: {selectedPackageItem.turnaround} • {selectedPackageItem.target}
+              </p>
             </div>
 
-            <div className="flex items-center gap-2 self-end sm:self-auto">
+            <div className="flex items-center gap-3 self-end sm:self-auto">
               <Link
                 to="/packages"
-                className="text-xs font-mono text-accent hover:underline uppercase tracking-wider"
+                className="text-xs font-semibold text-accent hover:underline"
               >
-                Compare Tiers
+                Change tier
               </Link>
               <button
                 onClick={handleClearPackage}
-                className="p-1.5 rounded-full hover:bg-ink/10 dark:hover:bg-white/10 text-ink/50 dark:text-white/50 cursor-pointer"
+                className="p-1 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
                 title="Clear selected package"
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
-          </motion.div>
+          </div>
         )}
 
-        {/* Main Grid: Form on Left (7 cols), Direct Contact & Studio SLA on Right (5 cols) */}
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Main Grid: Form on Left, Contact info on Right */}
+        <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* LEFT: INQUIRY CAPTURE FORM */}
-          <section className="lg:col-span-7 p-6 sm:p-10 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-zinc-950/70 backdrop-blur-2xl shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl pointer-events-none" />
-
+          {/* Left Column: Form */}
+          <section className="lg:col-span-7 p-6 sm:p-8 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1a1a1a] shadow-xs">
             {isSuccess ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="py-12 text-center space-y-6"
-              >
-                <div className="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 mx-auto shadow-lg">
-                  <CheckCircle2 size={40} />
+              <div className="py-8 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                  <CheckCircle2 size={24} />
                 </div>
 
-                <div className="space-y-2">
-                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-500 font-bold">
-                    INQUIRY DISPATCHED SUCCESSFULLY
-                  </span>
-                  <h2 className="text-3xl font-display font-extrabold uppercase text-ink dark:text-white">
-                    Kickoff Brief Received.
-                  </h2>
-                  <p className="text-xs sm:text-sm font-light text-ink/70 dark:text-white/70 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-ink dark:text-white">{form.name}</strong>! Our Creative Director is reviewing your requirements and will reach out to <span className="text-accent">{form.email}</span> within 24 business hours.
+                <div className="space-y-1">
+                  <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+                    Project Request Submitted
+                  </h3>
+                  <p className="text-xs text-neutral-600 dark:text-neutral-300 max-w-sm mx-auto">
+                    Thank you, {form.name}. Our lead designer will review your brief and follow up via {form.email} within 24 business hours.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 max-w-sm mx-auto text-left text-xs font-mono space-y-1.5 text-ink/70 dark:text-white/70">
+                <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-[2px] text-left text-xs max-w-xs mx-auto space-y-1 text-neutral-700 dark:text-neutral-300">
                   <div className="flex justify-between">
-                    <span className="opacity-50">Reference ID:</span>
-                    <span className="font-bold text-ink dark:text-white">{submissionRef}</span>
+                    <span className="text-neutral-500">Ref ID:</span>
+                    <span className="font-semibold">{submissionRef}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="opacity-50">Target Sprint:</span>
-                    <span className="font-bold text-accent">{form.packageId}</span>
+                    <span className="text-neutral-500">Package:</span>
+                    <span className="font-semibold text-accent">{form.packageId}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="opacity-50">SLA Response:</span>
-                    <span className="font-bold text-emerald-500">&lt; 24 Hours</span>
+                    <span className="text-neutral-500">Response SLA:</span>
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">&lt; 24 Hours</span>
                   </div>
                 </div>
 
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
                   <a
-                    href={`https://wa.me/917604969891?text=${encodeURIComponent(`Hi Editable Studio! I just submitted an inquiry for ${form.packageId} (Ref: ${submissionRef}). Looking forward to discussing.`)}`}
+                    href={`https://wa.me/917604969891?text=${encodeURIComponent(`Hi Editable Studio! I just submitted an inquiry for ${form.packageId} (Ref: ${submissionRef}).`)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full sm:w-auto px-6 py-3 bg-[#25D366] text-white rounded-full text-xs font-mono uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-md"
+                    className="w-full sm:w-auto px-4 py-2 bg-[#25D366] text-white rounded-[2px] text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95"
                   >
                     <MessageCircle size={14} />
                     <span>Fast-Track on WhatsApp</span>
@@ -259,57 +229,57 @@ export default function Contact() {
                         details: ""
                       });
                     }}
-                    className="w-full sm:w-auto px-6 py-3 border border-ink/20 dark:border-white/20 text-ink dark:text-white rounded-full text-xs font-mono uppercase tracking-wider font-bold hover:bg-ink/5 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 rounded-[2px] text-xs font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800"
                   >
-                    Submit Another Inquiry
+                    Submit another inquiry
                   </button>
                 </div>
-              </motion.div>
+              </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
-                <div className="border-b border-ink/10 dark:border-white/10 pb-4">
-                  <h2 className="text-2xl font-display font-bold text-ink dark:text-white uppercase">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <h2 className="text-lg font-semibold text-neutral-900 dark:text-white">
                     Project Intake Form
                   </h2>
-                  <p className="text-xs font-mono text-ink/50 dark:text-white/50 mt-1">
-                    Fill out the fields below. All information is held under strict confidentiality.
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                    Please provide your project context and timeline below.
                   </p>
                 </div>
 
                 {/* Name & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
-                      Your Full Name *
+                    <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
+                      Your Name *
                     </label>
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Maya Chen"
+                      placeholder="Alex Morgan"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-sm font-mono focus:border-accent outline-none transition-colors"
+                      className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
+                    <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
                       Work Email *
                     </label>
                     <input
                       type="email"
                       required
-                      placeholder="maya@company.com"
+                      placeholder="alex@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-sm font-mono focus:border-accent outline-none transition-colors"
+                      className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
 
                 {/* Phone & Company */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
+                    <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
                       Phone / WhatsApp *
                     </label>
                     <input
@@ -318,254 +288,158 @@ export default function Contact() {
                       placeholder="+91 98765 43210"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-sm font-mono focus:border-accent outline-none transition-colors"
+                      className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
-                      Company / Brand Name
+                    <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
+                      Company / Venture Name
                     </label>
                     <input
                       type="text"
-                      placeholder="Brand or website URL"
+                      placeholder="Acme Labs"
                       value={form.businessName}
                       onChange={(e) => setForm({ ...form, businessName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-sm font-mono focus:border-accent outline-none transition-colors"
+                      className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
 
-                {/* Selected Package Dropdown (Categorized) */}
-                <div>
-                  <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
-                    Select Sprint / Engagement Model *
-                  </label>
-                  <div className="relative">
+                {/* Package & Timeline */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
+                      Desired Package / Sprint
+                    </label>
                     <select
                       value={form.packageId}
                       onChange={handlePackageSelect}
-                      className="w-full px-4 py-3.5 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-sm font-mono focus:border-accent outline-none transition-colors cursor-pointer appearance-none text-ink dark:text-white"
+                      className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
                     >
-                      <optgroup label="Launch Sprints (Project-based)" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">
-                        {PRODUCTIZED_SPRINTS.map(p => (
-                          <option key={p.id} value={p.ctaParam}>
-                            {p.name} — Starting At {p.price} ({p.turnaround})
-                          </option>
-                        ))}
-                      </optgroup>
-
-                      <optgroup label="Specialized Add-ons & Audits" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">
-                        {SPECIALIZED_OFFERINGS.map(p => (
-                          <option key={p.id} value={p.ctaParam}>
-                            {p.name} — {p.price} ({p.turnaround})
-                          </option>
-                        ))}
-                      </optgroup>
-
-                      <optgroup label="Editable Care (Recurring Retainers)" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">
-                        {EDITABLE_CARE_TIERS.map(p => (
-                          <option key={p.id} value={p.ctaParam}>
-                            {p.name} — {p.price}{p.pricePeriod} ({p.turnaround})
-                          </option>
-                        ))}
-                      </optgroup>
-
-                      <optgroup label="Custom Solutions" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">
-                        <option value="custom">Custom Enterprise Scope / Discovery Discussion</option>
-                      </optgroup>
-                    </select>
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-ink/40 dark:text-white/40">
-                      <ArrowRight size={14} className="rotate-90" />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Budget & Timeline Selectors */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
-                      Estimated Budget Range
-                    </label>
-                    <select
-                      value={form.budget}
-                      onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none cursor-pointer text-ink dark:text-white"
-                    >
-                      <option value="Under ₹25,000" className="bg-bg dark:bg-zinc-900">Under ₹25,000</option>
-                      <option value="₹25,000 – ₹50,000" className="bg-bg dark:bg-zinc-900">₹25,000 – ₹50,000</option>
-                      <option value="₹50,000 – ₹1,00,000" className="bg-bg dark:bg-zinc-900">₹50,000 – ₹1,00,000</option>
-                      <option value="₹1,00,000+" className="bg-bg dark:bg-zinc-900">₹1,00,000+ (Custom Scope)</option>
+                      <option value="startup-launch-kit">Startup Launch Kit (₹75,000)</option>
+                      <option value="brand-starter">Brand Starter Sprint (₹15,000)</option>
+                      <option value="digital-web-sprint">Digital Web Launch (₹35,000)</option>
+                      <option value="saas-ui-ux-sprint">Product &amp; SaaS UI/UX (₹60,000)</option>
+                      <option value="ux-audit">48-Hour UX Audit (₹12,000)</option>
+                      <option value="editable-care">Editable Care Retainer (From ₹18,000/mo)</option>
+                      <option value="custom">Custom Enterprise Scope</option>
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
-                      Target Launch Window
+                    <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
+                      Target Timeline
                     </label>
                     <select
                       value={form.timeline}
                       onChange={(e) => setForm({ ...form, timeline: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none cursor-pointer text-ink dark:text-white"
+                      className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
                     >
-                      <option value="Immediate (1–2 Weeks)" className="bg-bg dark:bg-zinc-900">Immediate (1–2 Weeks)</option>
-                      <option value="2–4 Weeks" className="bg-bg dark:bg-zinc-900">2–4 Weeks</option>
-                      <option value="1–2 Months" className="bg-bg dark:bg-zinc-900">1–2 Months</option>
-                      <option value="Flexible Roadmap" className="bg-bg dark:bg-zinc-900">Flexible Roadmap</option>
+                      <option value="Immediate (This week)">Immediate (This week)</option>
+                      <option value="2–4 Weeks">2–4 Weeks (Standard Sprint)</option>
+                      <option value="1–2 Months">1–2 Months</option>
+                      <option value="Flexible">Flexible / Ongoing</option>
                     </select>
                   </div>
                 </div>
 
-                {/* Project Brief / Details */}
+                {/* Project Details */}
                 <div>
-                  <label className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink/60 dark:text-white/60 block mb-1.5">
+                  <label className="text-xs font-medium text-neutral-700 dark:text-neutral-300 block mb-1">
                     Project Brief &amp; Goals
                   </label>
                   <textarea
                     rows={4}
-                    placeholder="Describe what you want to build, current challenges, brand references, or target audiences..."
                     value={form.details}
                     onChange={(e) => setForm({ ...form, details: e.target.value })}
-                    className="w-full px-4 py-3 rounded-2xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-sm font-mono focus:border-accent outline-none transition-colors resize-none"
+                    placeholder="Tell us what you're building, key milestones, existing links, or brand references..."
+                    className="w-full px-3 py-2 text-xs rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#121212] focus:outline-none focus:border-accent resize-none"
                   />
                 </div>
 
-                {/* Submit Action */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4.5 bg-accent hover:bg-accent/90 text-white rounded-full text-xs font-mono uppercase tracking-[0.2em] font-bold transition-all shadow-lg shadow-accent/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-2.5 px-4 bg-accent hover:bg-accent-alt text-white text-xs font-semibold rounded-[2px] transition-colors flex items-center justify-center gap-2 shadow-xs disabled:opacity-50 cursor-pointer"
                 >
-                  <Send size={14} />
-                  <span>{isSubmitting ? "Routing to Creative Director..." : "Submit Studio Brief"}</span>
+                  <Send size={13} />
+                  <span>{isSubmitting ? "Submitting Inquiry..." : "Submit Project Inquiry"}</span>
                 </button>
-
-                <p className="text-[10px] font-mono text-center text-ink/40 dark:text-white/40">
-                  By submitting, your data is securely stored in our encrypted portal. We do not spam.
-                </p>
               </form>
             )}
           </section>
 
-          {/* RIGHT: FAST-TRACK DIRECT CONTACT CHANNELS & STUDIO SLA */}
-          <aside className="lg:col-span-5 space-y-6">
+          {/* Right Column: Direct Studio Contacts & SLA */}
+          <div className="lg:col-span-5 space-y-6">
             
-            {/* Direct Connect Box */}
-            <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/40 dark:bg-surface/10 backdrop-blur-xl space-y-6 shadow-md">
-              <div className="space-y-1 border-b border-ink/10 dark:border-white/10 pb-4">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-accent block">
-                  REAL-TIME CHANNELS
-                </span>
-                <h3 className="text-xl font-display font-bold text-ink dark:text-white">
-                  Direct Line with Leads
-                </h3>
-                <p className="text-xs font-mono text-ink/60 dark:text-white/60">
-                  Prefer a conversational kickoff? Ping us across our verified studio channels.
-                </p>
+            {/* Quick Contact Card */}
+            <div className="p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1a1a1a] shadow-xs space-y-4">
+              <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
+                Direct Channels
+              </h3>
+
+              <div className="space-y-3 text-xs">
+                <a
+                  href="mailto:editablecreativestudio@gmail.com"
+                  className="flex items-start gap-2.5 text-neutral-600 dark:text-neutral-300 hover:text-accent transition-colors"
+                >
+                  <Mail size={15} className="text-accent shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold block text-neutral-900 dark:text-white">Email</span>
+                    <span>editablecreativestudio@gmail.com</span>
+                  </div>
+                </a>
+
+                <a
+                  href="https://wa.me/917604969891"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-2.5 text-neutral-600 dark:text-neutral-300 hover:text-accent transition-colors"
+                >
+                  <Phone size={15} className="text-accent shrink-0 mt-0.5" />
+                  <div>
+                    <span className="font-semibold block text-neutral-900 dark:text-white">WhatsApp Direct</span>
+                    <span>+91 76049 69891</span>
+                  </div>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/editablecompany.co.in"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-2.5 text-neutral-600 dark:text-neutral-300 hover:text-accent transition-colors"
+                >
+                  <span className="text-accent shrink-0 font-bold">@</span>
+                  <div>
+                    <span className="font-semibold block text-neutral-900 dark:text-white">Instagram</span>
+                    <span>editablecompany.co.in</span>
+                  </div>
+                </a>
               </div>
-
-              {/* WhatsApp Card */}
-              <a
-                href="https://wa.me/917604969891"
-                target="_blank"
-                rel="noreferrer"
-                className="p-4 rounded-2xl border border-emerald-500/20 bg-[#25D366]/5 hover:bg-[#25D366]/10 flex items-center justify-between transition-all group"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#25D366]/20 text-[#25D366] flex items-center justify-center">
-                    <MessageCircle size={20} />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#25D366] block">
-                      FASTEST RESPONSE
-                    </span>
-                    <h4 className="text-sm font-display font-bold text-ink dark:text-white">
-                      WhatsApp Studio Chat
-                    </h4>
-                    <span className="text-xs font-mono text-ink/60 dark:text-white/60">
-                      +91 76049 69891
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight size={16} className="text-[#25D366] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-
-              {/* Instagram Card */}
-              <a
-                href="https://www.instagram.com/editablecompany.co.in"
-                target="_blank"
-                rel="noreferrer"
-                className="p-4 rounded-2xl border border-[#E4405F]/20 bg-[#E4405F]/5 hover:bg-[#E4405F]/10 flex items-center justify-between transition-all group"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#E4405F]/20 text-[#E4405F] flex items-center justify-center">
-                    <Instagram size={20} />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E4405F] block">
-                      CREATIVE LOGS
-                    </span>
-                    <h4 className="text-sm font-display font-bold text-ink dark:text-white">
-                      Instagram DM
-                    </h4>
-                    <span className="text-xs font-mono text-ink/60 dark:text-white/60">
-                      @editablecompany.co.in
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight size={16} className="text-[#E4405F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-
-              {/* Email Card */}
-              <a
-                href="mailto:editablecreativestudio@gmail.com"
-                className="p-4 rounded-2xl border border-ink/10 dark:border-white/10 bg-ink/5 dark:bg-white/5 hover:bg-ink/10 flex items-center justify-between transition-all group"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
-                    <Mail size={18} />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink/50 dark:text-white/50 block">
-                      DIRECT INBOX
-                    </span>
-                    <h4 className="text-sm font-display font-bold text-ink dark:text-white">
-                      editablecreativestudio@gmail.com
-                    </h4>
-                    <span className="text-xs font-mono text-ink/60 dark:text-white/60">
-                      General RFPs &amp; Partnerships
-                    </span>
-                  </div>
-                </div>
-                <ArrowUpRight size={16} className="text-ink/60 dark:text-white/60 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-
             </div>
 
-            {/* Studio Commitment & SLA Guarantee */}
-            <div className="p-6 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/30 dark:bg-surface/5 backdrop-blur-xl space-y-4">
-              <div className="flex items-center gap-2 text-accent">
-                <ShieldCheck size={18} />
-                <h4 className="text-xs font-mono font-bold uppercase tracking-widest text-ink dark:text-white">
-                  Editable Studio SLA
-                </h4>
-              </div>
-
-              <ul className="space-y-3 text-xs font-mono text-ink/70 dark:text-white/70">
+            {/* Studio Commitment Card */}
+            <div className="p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#181818] shadow-xs space-y-3">
+              <h3 className="text-xs font-semibold text-neutral-900 dark:text-white uppercase tracking-wider">
+                Studio Guarantee
+              </h3>
+              
+              <ul className="space-y-2 text-xs text-neutral-600 dark:text-neutral-300">
                 <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                  <span><strong>24-Hour Review Gate:</strong> Inquiries receive a direct feasibility assessment from a lead within one business day.</span>
+                  <Clock size={14} className="text-accent shrink-0 mt-0.5" />
+                  <span>24-hour turnaround on project proposals &amp; scopes.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                  <span><strong>NDA Guarantee:</strong> All initial briefs and proprietary intellectual property are strictly guarded.</span>
+                  <ShieldCheck size={14} className="text-accent shrink-0 mt-0.5" />
+                  <span>Strict NDA and client intellectual property protection.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 shrink-0" />
-                  <span><strong>Transparent Fixed Sprints:</strong> No hidden hourly surprises. Clear milestones and verified deliverables.</span>
+                  <CheckCircle2 size={14} className="text-accent shrink-0 mt-0.5" />
+                  <span>Full source code and Figma master design handoff.</span>
                 </li>
               </ul>
             </div>
 
-          </aside>
+          </div>
 
         </div>
 

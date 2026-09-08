@@ -217,22 +217,22 @@ export default function CustomerSubmissionsTable({
   return (
     <div className="space-y-6">
       {/* Search, Filter & Quick Export Toolbar */}
-      <div className="p-5 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-4">
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+      <div className="p-4 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-3 shadow-xs">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 text-ink dark:text-white" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
             <input
               type="text"
               placeholder="Search customer name, email, phone, business, package..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-transparent border border-ink/10 dark:border-white/10 rounded-full pl-10 pr-10 py-2.5 text-xs focus:outline-none focus:border-accent transition-colors font-mono text-ink dark:text-white placeholder:text-ink/40 dark:placeholder:text-white/40"
+              className="w-full bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink/40 hover:text-ink dark:text-white/40 dark:hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer"
               >
                 <X size={13} />
               </button>
@@ -243,7 +243,7 @@ export default function CustomerSubmissionsTable({
           <div className="flex items-center gap-2 self-end lg:self-auto">
             <button
               onClick={exportToCSV}
-              className="px-4 py-2.5 rounded-full border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#1f1f1f] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-neutral-700 dark:text-neutral-300"
             >
               <Download size={13} />
               <span>Export CSV ({filteredSubmissions.length})</span>
@@ -252,8 +252,8 @@ export default function CustomerSubmissionsTable({
         </div>
 
         {/* Filter Chips & Selectors */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-ink/10 dark:border-white/10 text-xs font-mono">
-          <span className="text-[10px] uppercase font-bold text-ink/40 dark:text-white/40 flex items-center gap-1 mr-1">
+        <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-neutral-100 dark:border-neutral-800/80 text-xs">
+          <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1 mr-1">
             <Filter size={11} /> Filters:
           </span>
 
@@ -261,24 +261,24 @@ export default function CustomerSubmissionsTable({
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as any)}
-            className="bg-transparent border border-ink/10 dark:border-white/10 rounded-full px-3 py-1.5 text-[11px] font-mono font-semibold focus:outline-none text-ink dark:text-white cursor-pointer"
+            className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
           >
-            <option value="all" className="bg-bg dark:bg-zinc-900">All Submissions ({bookings.length})</option>
-            <option value="packages" className="bg-bg dark:bg-zinc-900">Package Bookings ({bookings.filter(b => b.package).length})</option>
-            <option value="inquiries" className="bg-bg dark:bg-zinc-900">General Inquiries ({bookings.filter(b => !b.package).length})</option>
+            <option value="all">All Submissions ({bookings.length})</option>
+            <option value="packages">Package Bookings ({bookings.filter(b => b.package).length})</option>
+            <option value="inquiries">General Inquiries ({bookings.filter(b => !b.package).length})</option>
           </select>
 
           {/* Status Filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-transparent border border-ink/10 dark:border-white/10 rounded-full px-3 py-1.5 text-[11px] font-mono font-semibold focus:outline-none text-ink dark:text-white cursor-pointer"
+            className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
           >
-            <option value="all" className="bg-bg dark:bg-zinc-900">All Statuses</option>
-            <option value="pending" className="bg-bg dark:bg-zinc-900">Pending</option>
-            <option value="contacted" className="bg-bg dark:bg-zinc-900">Contacted</option>
-            <option value="project_started" className="bg-bg dark:bg-zinc-900">In Progress</option>
-            <option value="closed" className="bg-bg dark:bg-zinc-900">Closed / Done</option>
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="contacted">Contacted</option>
+            <option value="project_started">In Progress</option>
+            <option value="closed">Closed / Done</option>
           </select>
 
           {/* Package filter if applicable */}
@@ -286,36 +286,36 @@ export default function CustomerSubmissionsTable({
             <select
               value={packageFilter}
               onChange={(e) => setPackageFilter(e.target.value)}
-              className="bg-transparent border border-ink/10 dark:border-white/10 rounded-full px-3 py-1.5 text-[11px] font-mono font-semibold focus:outline-none text-ink dark:text-white cursor-pointer"
+              className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
             >
-              <option value="all" className="bg-bg dark:bg-zinc-900">All Package Types</option>
+              <option value="all">All Package Types</option>
               {uniquePackages.map((pkg) => (
-                <option key={pkg} value={pkg} className="bg-bg dark:bg-zinc-900">{pkg}</option>
+                <option key={pkg} value={pkg}>{pkg}</option>
               ))}
             </select>
           )}
 
           {/* Sort By selector */}
           <div className="ml-auto flex items-center gap-1.5">
-            <span className="text-[10px] uppercase font-bold text-ink/40 dark:text-white/40 flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
               <ArrowUpDown size={11} /> Sort:
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-transparent border border-ink/10 dark:border-white/10 rounded-full px-3 py-1.5 text-[11px] font-mono font-semibold focus:outline-none text-ink dark:text-white cursor-pointer"
+              className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
             >
-              <option value="newest" className="bg-bg dark:bg-zinc-900">Newest First</option>
-              <option value="oldest" className="bg-bg dark:bg-zinc-900">Oldest First</option>
-              <option value="name" className="bg-bg dark:bg-zinc-900">Customer Name</option>
-              <option value="value" className="bg-bg dark:bg-zinc-900">Highest Value</option>
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="name">Customer Name</option>
+              <option value="value">Highest Value</option>
             </select>
           </div>
         </div>
       </div>
 
       {/* Clear Tabular List Container */}
-      <div className="rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 overflow-hidden shadow-xs">
+      <div className="rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] overflow-hidden shadow-xs">
         {filteredSubmissions.length === 0 ? (
           <div className="py-20 text-center space-y-3">
             <div className="w-12 h-12 rounded-full border border-dashed border-ink/20 dark:border-white/20 mx-auto flex items-center justify-center text-ink/40 dark:text-white/40">
@@ -333,20 +333,20 @@ export default function CustomerSubmissionsTable({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs font-mono">
+            <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-ink/10 dark:border-white/10 bg-ink/[0.03] dark:bg-white/[0.03] text-[10px] uppercase tracking-wider text-ink/50 dark:text-white/50 font-bold">
-                  <th className="py-4 px-4 w-12 text-center">#</th>
-                  <th className="py-4 px-4">Date / Time</th>
-                  <th className="py-4 px-4">Customer & Organization</th>
-                  <th className="py-4 px-4">Contact Info</th>
-                  <th className="py-4 px-4">Package / Classification</th>
-                  <th className="py-4 px-4">Est. Pipeline</th>
-                  <th className="py-4 px-4">Status</th>
-                  <th className="py-4 px-4 text-right">Actions</th>
+                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1a1a1a] text-[11px] uppercase tracking-wider text-neutral-600 dark:text-neutral-400 font-semibold">
+                  <th className="py-3 px-4 w-12 text-center">#</th>
+                  <th className="py-3 px-4 font-semibold">Date / Time</th>
+                  <th className="py-3 px-4 font-semibold">Customer & Organization</th>
+                  <th className="py-3 px-4 font-semibold">Contact Info</th>
+                  <th className="py-3 px-4 font-semibold">Package / Classification</th>
+                  <th className="py-3 px-4 font-semibold">Est. Pipeline</th>
+                  <th className="py-3 px-4 font-semibold">Status</th>
+                  <th className="py-3 px-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/5 dark:divide-white/5">
+              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/70">
                 {filteredSubmissions.map((sub, idx) => {
                   const isSelected = selectedSubmissionId === sub.id;
                   const statusKey = sub.status || "pending";
@@ -368,70 +368,70 @@ export default function CustomerSubmissionsTable({
                       onClick={() => onSelectSubmission(sub)}
                       className={`group transition-colors cursor-pointer ${
                         isSelected 
-                          ? "bg-accent/[0.08] dark:bg-accent/[0.12]" 
-                          : "hover:bg-ink/[0.02] dark:hover:bg-white/[0.02]"
+                          ? "bg-accent/10 dark:bg-accent/15" 
+                          : "hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40"
                       }`}
                     >
                       {/* Row Index */}
-                      <td className="py-4 px-4 text-center text-ink/40 dark:text-white/40 font-mono text-[11px] font-bold">
+                      <td className="py-3.5 px-4 text-center text-neutral-400 dark:text-neutral-500 font-mono text-[11px]">
                         {String(idx + 1).padStart(2, "0")}
                       </td>
 
                       {/* Date & Time */}
-                      <td className="py-4 px-4 whitespace-nowrap">
-                        <div className="font-semibold text-ink dark:text-white flex items-center gap-1.5">
-                          <Calendar size={12} className="text-ink/40 dark:text-white/40" />
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <div className="font-medium text-neutral-900 dark:text-white flex items-center gap-1.5">
+                          <Calendar size={12} className="text-neutral-400 dark:text-neutral-500" />
                           <span>{dateFormatted}</span>
                         </div>
                         {timeFormatted && (
-                          <span className="text-[10px] text-ink/40 dark:text-white/40 block mt-0.5 ml-4">
+                          <span className="text-[10px] text-neutral-400 dark:text-neutral-500 block mt-0.5 ml-4">
                             {timeFormatted}
                           </span>
                         )}
                       </td>
 
                       {/* Customer & Business */}
-                      <td className="py-4 px-4">
-                        <div className="font-bold font-display text-sm text-ink dark:text-white group-hover:text-accent transition-colors">
+                      <td className="py-3.5 px-4">
+                        <div className="font-semibold text-xs text-neutral-900 dark:text-white group-hover:text-accent transition-colors">
                           {sub.name || sub.fullName || "Unnamed Client"}
                         </div>
                         {sub.businessName && (
-                          <div className="text-[11px] text-ink/60 dark:text-white/60 font-medium">
+                          <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-normal">
                             🏢 {sub.businessName}
                           </div>
                         )}
                       </td>
 
                       {/* Contact Info */}
-                      <td className="py-4 px-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                      <td className="py-3.5 px-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                         <div className="space-y-1">
                           {sub.email && (
                             <a
                               href={`mailto:${sub.email}`}
-                              className="text-ink/80 dark:text-white/80 hover:text-accent flex items-center gap-1.5 transition-colors text-[11px]"
+                              className="text-neutral-700 dark:text-neutral-300 hover:text-accent flex items-center gap-1.5 transition-colors text-[11px]"
                               title="Send Email"
                             >
-                              <Mail size={12} className="text-ink/40 dark:text-white/40" />
-                              <span className="underline decoration-ink/20 hover:decoration-accent">{sub.email}</span>
+                              <Mail size={12} className="text-neutral-400" />
+                              <span className="underline decoration-neutral-300 hover:decoration-accent">{sub.email}</span>
                             </a>
                           )}
                           {sub.phone && (
                             <div className="flex items-center gap-2 text-[11px]">
                               <a
                                 href={`tel:${sub.phone}`}
-                                className="text-ink/70 dark:text-white/70 hover:text-accent flex items-center gap-1.5 transition-colors"
+                                className="text-neutral-600 dark:text-neutral-400 hover:text-accent flex items-center gap-1.5 transition-colors font-mono"
                               >
-                                <Phone size={12} className="text-ink/40 dark:text-white/40" />
+                                <Phone size={12} className="text-neutral-400" />
                                 <span>{sub.phone}</span>
                               </a>
                               <a
                                 href={`https://wa.me/${sub.phone.replace(/[^0-9]/g, "")}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition-colors"
+                                className="px-1 py-0.5 rounded-[2px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition-colors text-[10px] font-semibold"
                                 title="Chat on WhatsApp"
                               >
-                                <MessageSquare size={10} />
+                                WA
                               </a>
                             </div>
                           )}
@@ -439,61 +439,61 @@ export default function CustomerSubmissionsTable({
                       </td>
 
                       {/* Package / Classification */}
-                      <td className="py-4 px-4 whitespace-nowrap">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         {isPackage ? (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 inline-flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-[2px] text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 inline-flex items-center gap-1">
                             <Layers size={11} />
                             {sub.package}
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 inline-block">
+                          <span className="px-2 py-0.5 rounded-[2px] text-[11px] font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 inline-block">
                             General Inquiry
                           </span>
                         )}
                       </td>
 
                       {/* Est. Pipeline Value */}
-                      <td className="py-4 px-4 whitespace-nowrap font-bold text-ink dark:text-white">
+                      <td className="py-3.5 px-4 whitespace-nowrap font-semibold font-mono text-neutral-900 dark:text-white">
                         {formatINR(estimatedVal)}
                       </td>
 
                       {/* Status Dropdown */}
-                      <td className="py-4 px-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                      <td className="py-3.5 px-4 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                         <select
                           value={statusKey}
                           onChange={(e) => onUpdateStatus(sub.id, e.target.value)}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border focus:outline-none cursor-pointer ${statusInfo.bg} ${statusInfo.text} ${statusInfo.border}`}
+                          className={`px-2 py-0.5 rounded-[2px] text-[11px] font-semibold border focus:outline-none cursor-pointer ${statusInfo.bg} ${statusInfo.text} ${statusInfo.border}`}
                         >
-                          <option value="pending" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">Pending</option>
-                          <option value="contacted" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">Contacted</option>
-                          <option value="project_started" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">In Progress</option>
-                          <option value="closed" className="bg-bg dark:bg-zinc-900 text-ink dark:text-white">Closed</option>
+                          <option value="pending" className="bg-white dark:bg-zinc-900 text-neutral-900 dark:text-white">Pending</option>
+                          <option value="contacted" className="bg-white dark:bg-zinc-900 text-neutral-900 dark:text-white">Contacted</option>
+                          <option value="project_started" className="bg-white dark:bg-zinc-900 text-neutral-900 dark:text-white">In Progress</option>
+                          <option value="closed" className="bg-white dark:bg-zinc-900 text-neutral-900 dark:text-white">Closed</option>
                         </select>
                       </td>
 
                       {/* Actions */}
-                      <td className="py-4 px-4 whitespace-nowrap text-right" onClick={(e) => e.stopPropagation()}>
+                      <td className="py-3.5 px-4 whitespace-nowrap text-right" onClick={(e) => e.stopPropagation()}>
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => onSelectSubmission(sub)}
-                            className="p-1.5 rounded-full hover:bg-ink/10 dark:hover:bg-white/10 text-ink/70 dark:text-white/70 hover:text-ink dark:hover:text-white transition-colors cursor-pointer"
+                            className="p-1 rounded-[2px] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
                             title="View Full Submission Details"
                           >
                             <Eye size={14} />
                           </button>
 
                           {deletingId === sub.id ? (
-                            <div className="flex items-center gap-1 bg-red-500/10 px-2 py-0.5 rounded-full border border-red-500/20">
-                              <span className="text-[9px] uppercase font-bold text-red-500">Delete?</span>
+                            <div className="flex items-center gap-1 bg-red-500/10 px-2 py-0.5 rounded-[2px] border border-red-500/20">
+                              <span className="text-[10px] uppercase font-bold text-red-500">Delete?</span>
                               <button
                                 onClick={() => { onDeleteSubmission(sub.id); setDeletingId(null); }}
-                                className="px-1.5 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded-full text-[8px] font-bold uppercase"
+                                className="px-1.5 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded-[2px] text-[9px] font-bold"
                               >
                                 Yes
                               </button>
                               <button
                                 onClick={() => setDeletingId(null)}
-                                className="px-1.5 py-0.5 bg-ink/10 text-ink dark:text-white rounded-full text-[8px] font-bold uppercase"
+                                className="px-1.5 py-0.5 bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 rounded-[2px] text-[9px] font-bold"
                               >
                                 No
                               </button>
@@ -501,14 +501,14 @@ export default function CustomerSubmissionsTable({
                           ) : (
                             <button
                               onClick={() => setDeletingId(sub.id)}
-                              className="p-1.5 rounded-full hover:bg-red-500/10 text-ink/40 dark:text-white/40 hover:text-red-500 transition-colors cursor-pointer"
+                              className="p-1 rounded-[2px] hover:bg-red-500/10 text-neutral-400 hover:text-red-500 transition-colors cursor-pointer"
                               title="Delete Submission"
                             >
                               <Trash2 size={14} />
                             </button>
                           )}
 
-                          <ChevronRight size={14} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-ink dark:text-white" />
+                          <ChevronRight size={14} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-neutral-500" />
                         </div>
                       </td>
                     </tr>
@@ -520,15 +520,15 @@ export default function CustomerSubmissionsTable({
         )}
 
         {/* Tabular List Summary Footer */}
-        <div className="p-4 border-t border-ink/10 dark:border-white/10 bg-ink/[0.02] dark:bg-white/[0.02] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-ink/60 dark:text-white/60">
+        <div className="p-3.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-[#181818] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
           <div>
-            Showing <span className="font-bold text-ink dark:text-white">{filteredSubmissions.length}</span> of <span className="font-bold text-ink dark:text-white">{bookings.length}</span> Total Customer Records
+            Showing <span className="font-semibold text-neutral-900 dark:text-white">{filteredSubmissions.length}</span> of <span className="font-semibold text-neutral-900 dark:text-white">{bookings.length}</span> Total Customer Records
           </div>
           <div className="flex items-center gap-4">
             <div>
-              Active View Valuation: <span className="font-bold text-accent">{formatINR(totalValueInView)}</span>
+              Active View Valuation: <span className="font-semibold text-accent font-mono">{formatINR(totalValueInView)}</span>
             </div>
-            <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Live Synced" />
+            <div className="w-2 h-2 rounded-full bg-emerald-500" title="Live Synced" />
           </div>
         </div>
       </div>

@@ -51,7 +51,6 @@ export default function App() {
     <Router>
       <BackgroundWaves />
       <Layout>
-        <div className="grain" id="grain-effect" />
         <AnimatedRoutes />
       </Layout>
     </Router>

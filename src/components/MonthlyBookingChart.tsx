@@ -183,22 +183,22 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
   };
 
   return (
-    <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-6">
+    <div className="p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-5 shadow-xs">
       {/* Chart Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink/10 dark:border-white/10 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-100 dark:border-neutral-800/80 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-              [ 02 / DATA VISUALIZATION ]
+            <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+              Telemetry &amp; Trends
             </span>
-            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-accent/10 text-accent uppercase border border-accent/20">
-              Monthly Trend
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-[2px] bg-accent/10 text-accent uppercase">
+              Live Chart
             </span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-display font-bold text-ink dark:text-white mt-1">
-            Monthly Booking Trends
+          <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mt-1 tracking-tight">
+            Monthly Booking &amp; Pipeline Trends
           </h3>
-          <p className="text-xs text-ink/60 dark:text-white/60 font-light mt-0.5">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
             Distribution of studio service packages and inbound inquiry submissions over time.
           </p>
         </div>
@@ -206,23 +206,23 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
         {/* View Mode & Timeframe Filters */}
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           {/* Timeframe switch */}
-          <div className="flex p-1 rounded-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10">
+          <div className="flex p-0.5 rounded-[2px] bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-700">
             <button
               onClick={() => setTimeRange("6m")}
-              className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
                 timeRange === "6m"
-                  ? "bg-ink text-bg dark:bg-white dark:text-ink shadow-xs"
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  ? "bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white shadow-xs"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               6 Months
             </button>
             <button
               onClick={() => setTimeRange("12m")}
-              className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
                 timeRange === "12m"
-                  ? "bg-ink text-bg dark:bg-white dark:text-ink shadow-xs"
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  ? "bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white shadow-xs"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               12 Months
@@ -230,23 +230,23 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
           </div>
 
           {/* View Mode switch */}
-          <div className="flex p-1 rounded-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10">
+          <div className="flex p-0.5 rounded-[2px] bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-700">
             <button
               onClick={() => setViewMode("stacked")}
-              className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === "stacked"
                   ? "bg-accent text-white shadow-xs"
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               Split View
             </button>
             <button
               onClick={() => setViewMode("total")}
-              className={`px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === "total"
                   ? "bg-accent text-white shadow-xs"
-                  : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
               Total Volume
@@ -257,38 +257,38 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
 
       {/* Snapshot KPI badges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl border border-ink/10 dark:border-white/10 bg-ink/[0.02] dark:bg-white/[0.02]">
-          <span className="text-[9px] uppercase tracking-widest font-mono text-ink/40 dark:text-white/40 block font-bold">
+        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+          <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Total In Window
           </span>
-          <span className="text-xl font-display font-bold text-ink dark:text-white mt-1 block">
-            {totalInPeriod} <span className="text-xs font-mono font-normal opacity-50">Submissions</span>
+          <span className="text-xl font-semibold text-neutral-900 dark:text-white mt-1 block">
+            {totalInPeriod} <span className="text-xs font-normal text-neutral-500">Submissions</span>
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl border border-ink/10 dark:border-white/10 bg-ink/[0.02] dark:bg-white/[0.02]">
-          <span className="text-[9px] uppercase tracking-widest font-mono text-ink/40 dark:text-white/40 block font-bold">
+        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+          <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Peak Activity
           </span>
-          <span className="text-xl font-display font-bold text-accent mt-1 block">
+          <span className="text-xl font-semibold text-accent mt-1 block">
             {peakMonth ? `${peakMonth.shortMonth} (${peakMonth.total})` : "N/A"}
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl border border-ink/10 dark:border-white/10 bg-ink/[0.02] dark:bg-white/[0.02]">
-          <span className="text-[9px] uppercase tracking-widest font-mono text-ink/40 dark:text-white/40 block font-bold">
+        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+          <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Current Month Velocity
           </span>
-          <span className="text-xl font-display font-bold text-emerald-600 dark:text-emerald-400 mt-1 block">
-            {latestMonth?.total || 0} <span className="text-xs font-mono font-normal opacity-50">Leads</span>
+          <span className="text-xl font-semibold text-emerald-600 dark:text-emerald-400 mt-1 block">
+            {latestMonth?.total || 0} <span className="text-xs font-normal text-neutral-500">Leads</span>
           </span>
         </div>
 
-        <div className="p-3.5 rounded-2xl border border-ink/10 dark:border-white/10 bg-ink/[0.02] dark:bg-white/[0.02]">
-          <span className="text-[9px] uppercase tracking-widest font-mono text-ink/40 dark:text-white/40 block font-bold">
+        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+          <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Period Trajectory
           </span>
-          <span className={`text-xl font-display font-bold mt-1 flex items-center gap-1 ${growthRate >= 0 ? "text-emerald-500" : "text-amber-500"}`}>
+          <span className={`text-xl font-semibold mt-1 flex items-center gap-1 ${growthRate >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600"}`}>
             {growthRate >= 0 ? `+${growthRate}%` : `${growthRate}%`}
             <TrendingUp size={14} className={growthRate < 0 ? "rotate-180" : ""} />
           </span>

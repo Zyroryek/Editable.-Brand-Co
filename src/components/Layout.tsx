@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Moon, Sun, Volume2, VolumeX, ArrowUpRight } from "lucide-react";
+import { Menu, X, Moon, Sun, Volume2, VolumeX, ArrowUpRight, ArrowRight, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Lenis from "lenis";
 import Magnetic from "./Magnetic";
@@ -85,9 +85,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navLinks = [
     { to: "/", label: "Home" },
+    { to: "/#portfolio-section", label: "Work" },
+    { to: "/packages", label: "Services & Packages" },
     { to: "/about", label: "About" },
-    { to: "/#portfolio-section", label: "Work (17)" },
-    { to: "/packages", label: "Packages" },
     { to: "/internship", label: "Internship" },
     { to: "/profile", label: "Profile" },
     { to: "/contact", label: "Contact" },
@@ -102,110 +102,131 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         style={{ scaleX: scrollProgress }}
       />
 
-      {/* Swiss Editorial Top Navigation Bar (Exact match to reference top) */}
-      <header className="sticky top-0 z-50 w-full bg-bg/90 backdrop-blur-md border-b border-ink/10 dark:border-white/10 transition-all">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-6">
+      {/* Modern Minimalist Navigation Bar (Microsoft Fluent Style) */}
+      <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 transition-colors">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-6">
           
           {/* Left: Brand Logo */}
-          <div className="flex items-center gap-6 sm:gap-10">
+          <div className="flex items-center gap-8">
             <Link
               to="/"
               onClick={playNavigationSound}
-              className="font-display font-extrabold text-lg sm:text-xl tracking-tighter uppercase text-ink hover:text-accent transition-colors"
+              className="flex items-center gap-2.5 text-ink hover:text-accent transition-colors group"
             >
-              EDITABLE
+              <div className="w-5 h-5 rounded-[2px] overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center shrink-0">
+                <img
+                  src="/logo.jpg"
+                  alt="Editable"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="font-display font-semibold text-lg tracking-tight text-ink">
+                Editable
+              </span>
             </Link>
-          </div>
 
-          {/* Right: Clean Minimal Text Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-            {navLinks.map((link) => {
-              const isHash = link.to.includes("#");
-              const isActive = !isHash && location.pathname === link.to;
+            {/* Clean Minimal Text Nav Links */}
+            <nav className="hidden md:flex items-center gap-6 lg:gap-7">
+              {navLinks.map((link) => {
+                const isHash = link.to.includes("#");
+                const isActive = !isHash && location.pathname === link.to;
 
-              if (isHash) {
+                if (isHash) {
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.to}
+                      onClick={playNavigationSound}
+                      className="text-xs font-normal text-neutral-600 dark:text-neutral-300 hover:text-accent dark:hover:text-accent transition-colors py-1"
+                    >
+                      {link.label}
+                    </a>
+                  );
+                }
+
                 return (
-                  <a
-                    key={link.label}
-                    href={link.to}
+                  <Link
+                    key={link.to}
+                    to={link.to}
                     onClick={playNavigationSound}
-                    className="text-xs font-mono uppercase tracking-wider text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white transition-colors"
+                    className={cn(
+                      "text-xs font-normal transition-colors relative py-1",
+                      isActive
+                        ? "text-accent font-semibold"
+                        : "text-neutral-600 dark:text-neutral-300 hover:text-accent dark:hover:text-accent"
+                    )}
                   >
                     {link.label}
-                  </a>
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeNavIndicator"
+                        className="absolute -bottom-1 left-0 right-0 h-[2px] bg-accent"
+                      />
+                    )}
+                  </Link>
                 );
-              }
+              })}
+            </nav>
+          </div>
 
-              return (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={playNavigationSound}
-                  className={cn(
-                    "text-xs font-mono uppercase tracking-wider transition-colors relative py-1",
-                    isActive
-                      ? "text-ink dark:text-white font-bold"
-                      : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
-                  )}
-                >
-                  {link.label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-accent"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Rightmost Controls (Theme, Audio, Mobile Hamburger) */}
-          <div className="flex items-center gap-3">
-            <Magnetic>
-              <button
-                onClick={toggleTheme}
-                className="w-8 h-8 flex items-center justify-center rounded-full border border-ink/10 dark:border-white/15 text-ink hover:border-accent hover:text-accent transition-all cursor-pointer"
-                title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-              >
-                <AnimatePresence mode="wait">
-                  {theme === "light" ? (
-                    <motion.div
-                      key="light"
-                      initial={{ opacity: 0, rotate: -20 }}
-                      animate={{ opacity: 1, rotate: 0 }}
-                      exit={{ opacity: 0, rotate: 20 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      <Moon size={14} />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="dark"
-                      initial={{ opacity: 0, rotate: -20 }}
-                      animate={{ opacity: 1, rotate: 0 }}
-                      exit={{ opacity: 0, rotate: 20 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      <Sun size={14} className="text-accent" />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </button>
-            </Magnetic>
-
-            <Magnetic>
-              <button
-                onClick={toggleSound}
-                className={cn(
-                  "w-8 h-8 hidden sm:flex items-center justify-center rounded-full border border-ink/10 dark:border-white/15 text-ink hover:border-accent hover:text-accent transition-all cursor-pointer",
-                  !soundEnabled && "opacity-40"
+          {/* Rightmost Controls (Theme, Audio, Mobile Hamburger, CTA) */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              onClick={toggleTheme}
+              className="w-8 h-8 flex items-center justify-center rounded-[2px] border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-accent hover:text-accent hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all cursor-pointer"
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            >
+              <AnimatePresence mode="wait">
+                {theme === "light" ? (
+                  <motion.div
+                    key="light"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <Moon size={14} />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="dark"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <Sun size={14} className="text-amber-400" />
+                  </motion.div>
                 )}
-                title={soundEnabled ? "Mute interactive audio" : "Enable interactive audio"}
-              >
-                {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
-              </button>
-            </Magnetic>
+              </AnimatePresence>
+            </button>
+
+            <button
+              onClick={toggleSound}
+              className={cn(
+                "w-8 h-8 hidden sm:flex items-center justify-center rounded-[2px] border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-accent hover:text-accent hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all cursor-pointer",
+                !soundEnabled && "opacity-40"
+              )}
+              title={soundEnabled ? "Mute interactive audio" : "Enable interactive audio"}
+            >
+              {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+            </button>
+
+            {/* Quick Admin Portal Button */}
+            <Link
+              to="/admin"
+              onClick={playNavigationSound}
+              className={cn(
+                "h-8 px-2.5 hidden sm:inline-flex items-center gap-1.5 rounded-[2px] border text-xs font-semibold transition-all cursor-pointer",
+                location.pathname === "/admin"
+                  ? "border-accent bg-accent/10 text-accent font-semibold"
+                  : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:border-accent hover:text-accent hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              )}
+              title="Admin Portal"
+            >
+              <Shield size={13} />
+              <span>Admin</span>
+            </Link>
 
             {/* Mobile Hamburger */}
             <div className="md:hidden">
@@ -214,47 +235,42 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   playNavigationSound();
                   setIsMenuOpen(!isMenuOpen);
                 }}
-                className="w-8 h-8 flex items-center justify-center rounded-full border border-ink/10 dark:border-white/15 text-ink hover:text-accent transition-all cursor-pointer"
+                className="w-8 h-8 flex items-center justify-center rounded-[2px] border border-neutral-200 dark:border-neutral-800 text-ink hover:text-accent transition-all cursor-pointer"
                 aria-label="Toggle menu"
               >
-                {isMenuOpen ? <X size={15} /> : <Menu size={15} />}
+                {isMenuOpen ? <X size={16} /> : <Menu size={16} />}
               </button>
             </div>
 
-            {/* Desktop Booking CTA Button */}
+            {/* Microsoft Style Solid Action Button */}
             <Link
               to="/packages"
               onClick={playNavigationSound}
-              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-bg dark:bg-white dark:text-ink hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-accent hover:bg-accent-alt text-white rounded-[2px] text-xs font-semibold tracking-normal transition-colors shadow-xs whitespace-nowrap cursor-pointer"
             >
-              <span>START A PROJECT</span>
+              <span>Start a project</span>
               <ArrowUpRight size={13} />
             </Link>
           </div>
         </div>
 
-        {/* Mobile Dropdown with Glassmorphism & Smooth Top Slide Transition */}
+        {/* Mobile Dropdown with Clean Minimalist Styling */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -16, height: 0 }}
-              animate={{ opacity: 1, y: 0, height: "auto" }}
-              exit={{ opacity: 0, y: -16, height: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden overflow-hidden border-t border-ink/10 dark:border-white/10 bg-bg/85 dark:bg-zinc-950/85 backdrop-blur-2xl backdrop-saturate-150 px-6 py-6 shadow-2xl"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="md:hidden overflow-hidden border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#18181b]/95 backdrop-blur-md px-6 py-6 shadow-xl"
             >
               <div className="flex flex-col space-y-3">
-                {navLinks.map((link, idx) => {
+                {navLinks.map((link) => {
                   const isHash = link.to.includes("#");
                   const isActive = !isHash && location.pathname === link.to;
 
                   return (
-                    <motion.div
-                      key={link.label}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.25, delay: idx * 0.03, ease: "easeOut" }}
-                    >
+                    <div key={link.label}>
                       {isHash ? (
                         <a
                           href={link.to}
@@ -262,7 +278,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                             playNavigationSound();
                             setIsMenuOpen(false);
                           }}
-                          className="block text-xs font-mono uppercase tracking-widest text-ink/80 dark:text-white/80 hover:text-accent transition-colors py-2"
+                          className="text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-accent transition-colors block py-1"
                         >
                           {link.label}
                         </a>
@@ -274,39 +290,31 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                             setIsMenuOpen(false);
                           }}
                           className={cn(
-                            "flex items-center justify-between text-xs font-mono uppercase tracking-widest py-2 transition-colors",
-                            isActive
-                              ? "text-accent font-bold"
-                              : "text-ink/80 dark:text-white/80 hover:text-ink dark:hover:text-white"
+                            "text-sm font-medium transition-colors block py-1",
+                            isActive ? "text-accent font-semibold" : "text-neutral-600 dark:text-neutral-300 hover:text-accent"
                           )}
                         >
-                          <span>{link.label}</span>
-                          {isActive && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                          {link.label}
                         </Link>
                       )}
-                    </motion.div>
+                    </div>
                   );
                 })}
 
                 {/* Mobile CTA Button */}
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, delay: navLinks.length * 0.03 }}
-                  className="pt-3 border-t border-ink/10 dark:border-white/10"
-                >
+                <div className="pt-3 border-t border-neutral-200 dark:border-neutral-800">
                   <Link
                     to="/packages"
                     onClick={() => {
                       playNavigationSound();
                       setIsMenuOpen(false);
                     }}
-                    className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-accent text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-accent/20 cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-accent text-white rounded-[2px] text-xs font-semibold tracking-normal shadow-xs cursor-pointer"
                   >
-                    <span>START A PROJECT</span>
-                    <ArrowUpRight size={14} />
+                    <span>Start a project</span>
+                    <ArrowUpRight size={13} />
                   </Link>
-                </motion.div>
+                </div>
               </div>
             </motion.div>
           )}
@@ -318,118 +326,174 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      {/* Editorial Footer (Exact Match to Reference Bottom Section: "Let's Talk / Get in touch" + Watermark) */}
-      <footer className="relative pt-24 pb-16 border-t border-ink/10 dark:border-white/10 overflow-hidden bg-bg">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+      {/* Modern Minimalist Microsoft-style Structured Footer */}
+      <footer className="relative pt-16 pb-12 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-100/60 dark:bg-[#161616] text-neutral-600 dark:text-neutral-300 transition-colors">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-20">
-            {/* Left: Let's Talk / Get in touch */}
-            <div className="lg:col-span-7 space-y-2">
-              <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight text-ink">
-                Let&apos;s Talk
-              </h2>
-              <p className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-light text-ink/30 dark:text-white/30">
-                Get in touch
-              </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-16">
+            
+            {/* Column 1: Sprints & Solutions */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">
+                Sprints &amp; Solutions
+              </h3>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <Link to="/packages" className="hover:text-accent hover:underline transition-all">
+                    The Startup Launch Kit
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/packages" className="hover:text-accent hover:underline transition-all">
+                    Brand Starter Sprint
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/packages" className="hover:text-accent hover:underline transition-all">
+                    Digital Web Launch
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/packages" className="hover:text-accent hover:underline transition-all">
+                    Product &amp; SaaS UI/UX
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/packages" className="hover:text-accent hover:underline transition-all">
+                    48-Hour UX Audit
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/packages" className="hover:text-accent hover:underline transition-all">
+                    Editable Care Retainer
+                  </Link>
+                </li>
+              </ul>
             </div>
 
-            {/* Right: Contact & Follow Us Columns */}
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12 pt-4">
-              {/* CONTACT COLUMN */}
-              <div className="space-y-4">
-                <span className="text-[11px] uppercase tracking-[0.2em] font-mono font-bold text-ink/40 dark:text-white/40 block">
-                  CONTACT
-                </span>
-                <div className="space-y-2 text-sm text-ink/80 dark:text-white/80 font-mono">
-                  <p>
-                    <a
-                      href="mailto:editablecreativestudio@gmail.com"
-                      className="hover:text-accent transition-colors block"
-                    >
-                      editablecreativestudio@gmail.com
-                    </a>
-                  </p>
-                  <p>
-                    <a
-                      href="https://wa.me/917604969891"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-accent transition-colors block"
-                    >
-                      +91 76049 69891
-                    </a>
-                  </p>
+            {/* Column 2: Studio & Work */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">
+                Studio &amp; Company
+              </h3>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <Link to="/about" className="hover:text-accent hover:underline transition-all">
+                    About Editable
+                  </Link>
+                </li>
+                <li>
+                  <a href="/#portfolio-section" className="hover:text-accent hover:underline transition-all">
+                    Selected Work
+                  </a>
+                </li>
+                <li>
+                  <Link to="/profile" className="hover:text-accent hover:underline transition-all">
+                    Founder Profile
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/internship" className="hover:text-accent hover:underline transition-all">
+                    Internship Program
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="hover:text-accent hover:underline transition-all">
+                    Studio Philosophy
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 3: Connect & Inquiries */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">
+                Connect &amp; Inquiries
+              </h3>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <Link to="/contact" className="hover:text-accent hover:underline transition-all">
+                    Book Studio Kickoff
+                  </Link>
+                </li>
+                <li>
+                  <a href="mailto:editablecreativestudio@gmail.com" className="hover:text-accent hover:underline transition-all">
+                    editablecreativestudio@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/917604969891" target="_blank" rel="noreferrer" className="hover:text-accent hover:underline transition-all">
+                    +91 76049 69891 (WhatsApp)
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/editablecompany.co.in" target="_blank" rel="noreferrer" className="hover:text-accent hover:underline transition-all">
+                    Instagram: @editablecompany.co.in
+                  </a>
+                </li>
+                <li>
+                  <Link to="/admin" className="hover:text-accent hover:underline transition-all text-neutral-400">
+                    Admin Portal
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: About Studio Statement */}
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <div className="w-5 h-5 rounded-[2px] overflow-hidden border border-neutral-200 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center shrink-0">
+                  <img
+                    src="/logo.jpg"
+                    alt="Editable Studio"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-900 dark:text-white">
+                  Editable Creative Studio
+                </h3>
               </div>
-
-              {/* FOLLOW US COLUMN */}
-              <div className="space-y-4">
-                <span className="text-[11px] uppercase tracking-[0.2em] font-mono font-bold text-ink/40 dark:text-white/40 block">
-                  FOLLOW US
-                </span>
-                <ul className="space-y-2 text-sm text-ink/80 dark:text-white/80 font-mono">
-                  <li>
-                    <a
-                      href="https://x.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-accent transition-colors flex items-center gap-1 group"
-                    >
-                      <span>X</span>
-                      <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://www.instagram.com/editablecompany.co.in"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-accent transition-colors flex items-center gap-1 group"
-                    >
-                      <span>Instagram</span>
-                      <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-accent transition-colors flex items-center gap-1 group"
-                    >
-                      <span>LinkedIn</span>
-                      <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://behance.net"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-accent transition-colors flex items-center gap-1 group"
-                    >
-                      <span>Behance</span>
-                      <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </a>
-                  </li>
-                </ul>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                Design-led creative technology studio combining Brand Identity, Modern UI/UX, Full-Stack Code, and Kinetic Motion for ambitious founders.
+              </p>
+              <div className="pt-2">
+                <Link
+                  to="/packages"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-accent hover:underline"
+                >
+                  <span>Explore all engagements</span>
+                  <ArrowRight size={12} />
+                </Link>
               </div>
             </div>
+
           </div>
 
-          {/* Bottom Copyright Row */}
-          <div className="pt-8 border-t border-ink/10 dark:border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono text-ink/50 dark:text-white/40">
-            <p>© {new Date().getFullYear()} Editable Studio. All rights reserved.</p>
-            <p>Designed with pure precision & intent.</p>
+          {/* Bottom Microsoft-style Sub-footer Bar */}
+          <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+            
+            {/* Region / Language Indicator */}
+            <div className="flex items-center gap-2">
+              <span className="text-sm">🌐</span>
+              <span className="font-normal text-xs text-neutral-600 dark:text-neutral-300">English (India)</span>
+            </div>
+
+            {/* Copyright & Legal Links */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
+              <Link to="/contact" className="hover:text-accent hover:underline transition-colors">
+                Contact Studio
+              </Link>
+              <Link to="/about" className="hover:text-accent hover:underline transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/packages" className="hover:text-accent hover:underline transition-colors">
+                Terms of Service
+              </Link>
+              <span>© {new Date().getFullYear()} Editable Creative Studio.</span>
+            </div>
+
           </div>
 
-        </div>
-
-        {/* Giant Hollow Watermark in Footer (Matching © MOKA in reference) */}
-        <div className="w-full flex justify-center items-center pointer-events-none select-none mt-12 overflow-hidden">
-          <span className="text-watermark font-display uppercase tracking-tighter whitespace-nowrap">
-            © EDITABLE
-          </span>
         </div>
       </footer>
     </div>
