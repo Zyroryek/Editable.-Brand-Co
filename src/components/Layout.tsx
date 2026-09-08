@@ -221,13 +221,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            {/* Desktop Claim Free Slot CTA Button matching reference screenshot */}
+            {/* Desktop Booking CTA Button */}
             <Link
-              to="/booking?offer=independence"
+              to="/packages"
               onClick={playNavigationSound}
-              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-md shadow-accent/20 hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer"
+              className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 bg-ink text-bg dark:bg-white dark:text-ink hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm whitespace-nowrap cursor-pointer"
             >
-              <span>CLAIM FREE SLOT #1 (₹0)</span>
+              <span>START A PROJECT</span>
+              <ArrowUpRight size={13} />
             </Link>
           </div>
         </div>
@@ -295,14 +296,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   className="pt-3 border-t border-ink/10 dark:border-white/10"
                 >
                   <Link
-                    to="/booking?offer=independence"
+                    to="/packages"
                     onClick={() => {
                       playNavigationSound();
                       setIsMenuOpen(false);
                     }}
                     className="w-full flex items-center justify-center gap-2 px-5 py-3 bg-accent text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-accent/20 cursor-pointer"
                   >
-                    <span>CLAIM FREE SLOT #1 (₹0)</span>
+                    <span>START A PROJECT</span>
                     <ArrowUpRight size={14} />
                   </Link>
                 </motion.div>
@@ -380,7 +381,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </li>
                   <li>
                     <a
-                      href="https://www.instagram.com/official_editable?igsh=MWt6OWtvYm41bTEyZQ=="
+                      href="https://www.instagram.com/editablecompany.co.in"
                       target="_blank"
                       rel="noreferrer"
                       className="hover:text-accent transition-colors flex items-center gap-1 group"

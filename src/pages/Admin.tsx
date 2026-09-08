@@ -2,6 +2,9 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
 import PageTransition from "../components/PageTransition";
+import AddRecordModal from "../components/AddRecordModal";
+import MonthlyBookingChart from "../components/MonthlyBookingChart";
+import CustomerSubmissionsTable from "../components/CustomerSubmissionsTable";
 import { db, handleFirestoreError, OperationType, auth } from "../lib/firebase";
 import { collection, getDocs, doc, updateDoc, query, orderBy, addDoc, serverTimestamp } from "firebase/firestore";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
@@ -32,7 +35,11 @@ import {
   Trash2,
   Sparkles,
   ExternalLink,
-  MessageSquare
+  MessageSquare,
+  Plus,
+  Download,
+  Table as TableIcon,
+  BarChart3
 } from "lucide-react";
 
 // Admin credentials matching specified requirements
@@ -197,8 +204,75 @@ export default function Admin() {
   // Dashboard content states
   const [internships, setInternships] = useState<any[]>([]);
   const [bookings, setBookings] = useState<any[]>([]);
-  const [activeTab, setActiveTab] = useState<"overview" | "independence" | "internships" | "bookings" | "employees" | "contacts" | "analytics">("overview");
+  const [employees, setEmployees] = useState<any[]>(EMPLOYEES);
+  const [activeTab, setActiveTab] = useState<"overview" | "submissions" | "internships" | "bookings" | "employees" | "contacts" | "analytics">("overview");
   const [loadingData, setLoadingData] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Add Data Modal State
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  const handleManualRefresh = async () => {
+    if (!currentUser) return;
+    setIsRefreshing(true);
+    await fetchAdminData(currentUser.email, currentUser.passkey);
+    setTimeout(() => setIsRefreshing(false), 600);
+  };
+
+  const handleRecordAdded = (collectionName: "inquiries" | "internship_applications" | "employees", newRecord: any) => {
+    if (collectionName === "inquiries") {
+      setBookings((prev) => [newRecord, ...prev]);
+    } else if (collectionName === "internship_applications") {
+      setInternships((prev) => [newRecord, ...prev]);
+    } else if (collectionName === "employees") {
+      setEmployees((prev) => [...prev, newRecord]);
+    }
+  };
+
+  const exportCompanyAnalysis = () => {
+    const packageValues: Record<string, number> = {
+      "Brand Foundation": 25000,
+      "UI/UX & Website": 45000,
+      "Content & Video": 35005,
+      "Growth Combo": 95000,
+    };
+    const totalPipeline = bookings.reduce((sum, item) => sum + (packageValues[item.package] || 10000), 0);
+    const realizedRevenue = bookings.reduce((sum, item) => (["project_started", "closed"].includes(item.status) ? sum + (packageValues[item.package] || 10000) : sum), 0);
+
+    const reportData = {
+      company: "Editable Creative Studio",
+      reportTitle: "Executive Company Analysis & Performance Intelligence",
+      generatedAt: new Date().toLocaleString(),
+      executiveSummary: {
+        totalPipelineValueINR: totalPipeline,
+        realizedRevenueINR: realizedRevenue,
+        pendingNegotiationsINR: totalPipeline - realizedRevenue,
+        totalRegisteredLeads: bookings.length,
+        totalApplicants: internships.length,
+        leadConversionRatePercentage: bookings.length > 0 ? Math.round((bookings.filter(b => ["project_started", "closed"].includes(b.status)).length / bookings.length) * 100) : 0
+      },
+      servicePackageDemand: {
+        brandFoundation: bookings.filter(b => b.package === "Brand Foundation").length,
+        uiUxWebsite: bookings.filter(b => b.package === "UI/UX & Website").length,
+        contentVideo: bookings.filter(b => b.package === "Content & Video").length,
+        growthCombo: bookings.filter(b => b.package === "Growth Combo").length
+      },
+      talentRecruitment: {
+        graphicUiUxDesigners: internships.filter(i => i.role === "Graphic/UI UX Designer" || i.role === "Graphic Designer").length,
+        socialMediaManagers: internships.filter(i => i.role === "Social Media Manager").length,
+        shortlistedCandidates: internships.filter(i => i.status === "shortlisted").length,
+        pendingCandidates: internships.filter(i => !i.status || i.status === "pending").length
+      }
+    };
+
+    const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Editable_Studio_Company_Analysis_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   // Detail drawer states
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
@@ -798,17 +872,36 @@ export default function Admin() {
               </div>
 
               {/* Logged in admin meta summary */}
-              <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
+              <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+                {/* Add Record Primary Action */}
+                <button
+                  onClick={() => setIsAddModalOpen(true)}
+                  className="px-4 py-2 bg-accent hover:bg-accent/85 text-white rounded-full text-[10px] font-mono uppercase tracking-widest font-black flex items-center gap-1.5 transition-all shadow-md cursor-pointer"
+                >
+                  <Plus size={13} />
+                  <span>Add Record</span>
+                </button>
+
+                {/* Manual Datastore Refresh */}
+                <button
+                  onClick={handleManualRefresh}
+                  disabled={isRefreshing}
+                  className="p-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink rounded-full text-ink transition-all cursor-pointer"
+                  title="Refresh Datastore"
+                >
+                  <RefreshCw size={13} className={isRefreshing ? "animate-spin text-accent" : ""} />
+                </button>
+
                 {activeTab !== "overview" && (
                   <button
                     onClick={() => { setActiveTab("overview"); setSelectedItem(null); }}
                     className="px-4 py-2 border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink rounded-full text-[10px] font-mono uppercase tracking-widest font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                   >
-                    <span>← Back to Overview</span>
+                    <span>← Back</span>
                   </button>
                 )}
 
-                <div className="text-right pl-2">
+                <div className="text-right pl-1">
                   <p className="text-xs sm:text-sm font-bold font-display text-ink">{adminDetails.name}</p>
                   <p className="text-[10px] text-accent font-mono font-bold uppercase tracking-widest">{adminDetails.role.split(',')[0]}</p>
                 </div>
@@ -871,16 +964,12 @@ export default function Admin() {
             <div className="flex flex-wrap gap-2 border-b border-ink/10 dark:border-white/10 pb-4 overflow-x-auto">
               {[
                 { id: "overview", label: "Overview" },
-                { 
-                  id: "independence", 
-                  label: `Independence Claims (${bookings.filter(b => b.isIndependenceOffer || (b.package && b.package.toLowerCase().includes("independence")) || b.slotNumber).length})`,
-                  isSpecial: true
-                },
+                { id: "submissions", label: `Submissions Table (${bookings.length})` },
                 { id: "analytics", label: "Studio Analytics" },
                 { id: "internships", label: `Applicants (${internships.length})` },
-                { id: "bookings", label: `Packages (${bookings.filter(b => b.package && !b.isIndependenceOffer && !b.package.toLowerCase().includes("independence")).length})` },
-                { id: "contacts", label: `Inquiries (${bookings.filter(b => !b.package && !b.isIndependenceOffer && !b.slotNumber).length})` },
-                { id: "employees", label: `Directory (${EMPLOYEES.length})` },
+                { id: "bookings", label: `Packages (${bookings.filter(b => b.package).length})` },
+                { id: "contacts", label: `Inquiries (${bookings.filter(b => !b.package).length})` },
+                { id: "employees", label: `Directory (${employees.length})` },
               ].map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -890,12 +979,9 @@ export default function Admin() {
                     className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                       isActive
                         ? "bg-ink text-bg dark:bg-white dark:text-ink shadow-sm"
-                        : tab.isSpecial
-                        ? "border border-rose-500/30 text-rose-500 hover:bg-rose-500/10"
                         : "border border-ink/10 dark:border-white/10 text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white hover:bg-ink/5 dark:hover:bg-white/5"
                     }`}
                   >
-                    {tab.isSpecial && <Sparkles size={11} className={isActive ? "text-bg dark:text-ink" : "text-rose-500"} />}
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -909,9 +995,9 @@ export default function Admin() {
                 <p className="text-[10px] uppercase tracking-widest opacity-40 font-bold">Querying Datastores...</p>
               </div>
             ) : (
-              <div className={["internships", "bookings", "contacts", "independence"].includes(activeTab) ? "grid lg:grid-cols-3 gap-8 items-start" : "w-full"}>
+              <div className={(["internships", "bookings", "contacts"].includes(activeTab) || (activeTab === "submissions" && Boolean(selectedItem))) ? "grid lg:grid-cols-3 gap-8 items-start" : "w-full"}>
                 {/* Left Side: Elaborated details or database listings */}
-                <div className={["internships", "bookings", "contacts", "independence"].includes(activeTab) ? "lg:col-span-2 space-y-6" : "w-full space-y-8"}>
+                <div className={(["internships", "bookings", "contacts"].includes(activeTab) || (activeTab === "submissions" && Boolean(selectedItem))) ? "lg:col-span-2 space-y-6" : "w-full space-y-8"}>
 
                   {/* SUBPAGE OVERVIEW TAB */}
                   {activeTab === "overview" && (
@@ -927,36 +1013,12 @@ export default function Admin() {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-                          {/* CARD 0: Independence Day Special */}
-                          <div className="p-6 rounded-2xl border border-rose-500/30 bg-rose-500/[0.04] flex flex-col justify-between min-h-[190px] transition-all hover:border-rose-500">
-                            <div>
-                              <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-rose-500">(01)</span>
-                                <span className="text-[9px] uppercase font-mono tracking-widest text-rose-500 font-bold px-2 py-0.5 rounded-full border border-rose-500/30 bg-rose-500/10">
-                                  CAMPAIGN
-                                </span>
-                              </div>
-                              <h3 className="text-3xl font-display font-bold text-ink leading-none mt-4">
-                                {bookings.filter(b => b.isIndependenceOffer || (b.package && b.package.toLowerCase().includes("independence")) || b.slotNumber).length}
-                                <span className="text-xs font-mono font-normal opacity-40 ml-1">/ 15</span>
-                              </h3>
-                              <p className="text-[10px] uppercase font-mono tracking-wider font-bold text-rose-500 mt-2">Independence Claims</p>
-                            </div>
-                            <button
-                              onClick={() => { setActiveTab("independence"); setSelectedItem(null); }}
-                              className="mt-5 w-full py-2 border border-rose-500/30 hover:bg-rose-500 hover:text-white text-[9px] uppercase font-mono tracking-widest font-bold rounded-full transition-all text-center flex items-center justify-center gap-1 text-rose-500 cursor-pointer"
-                            >
-                              <span>Inspect Claims</span>
-                              <ChevronRight size={10} />
-                            </button>
-                          </div>
-
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                           {/* CARD 1: Internship Applications */}
                           <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(02)</span>
+                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(01)</span>
                                 <span className="text-[9px] uppercase font-mono tracking-widest text-accent font-bold px-2 py-0.5 rounded-full border border-accent/30 bg-accent/10">
                                   TALENT
                                 </span>
@@ -977,7 +1039,7 @@ export default function Admin() {
                           <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(03)</span>
+                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(02)</span>
                                 <span className="text-[9px] uppercase font-mono tracking-widest text-emerald-500 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10">
                                   PACKAGES
                                 </span>
@@ -998,7 +1060,7 @@ export default function Admin() {
                           <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(04)</span>
+                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(03)</span>
                                 <span className="text-[9px] uppercase font-mono tracking-widest text-amber-500 font-bold px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10">
                                   INBOUND
                                 </span>
@@ -1019,7 +1081,7 @@ export default function Admin() {
                           <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(05)</span>
+                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(04)</span>
                                 <span className="text-[9px] uppercase font-mono tracking-widest text-cyan-500 font-bold px-2 py-0.5 rounded-full border border-cyan-500/30 bg-cyan-500/10">
                                   STAFF
                                 </span>
@@ -1040,7 +1102,7 @@ export default function Admin() {
                           <div className="p-6 rounded-2xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 flex flex-col justify-between min-h-[190px] transition-all hover:border-ink dark:hover:border-white">
                             <div>
                               <div className="flex items-start justify-between">
-                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(06)</span>
+                                <span className="text-xs font-mono font-bold text-ink/40 dark:text-white/40">(05)</span>
                                 <span className="text-[9px] uppercase font-mono tracking-widest text-fuchsia-500 font-bold px-2 py-0.5 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10">
                                   ANALYTICS
                                 </span>
@@ -1059,11 +1121,14 @@ export default function Admin() {
                         </div>
                       </div>
 
+                      {/* Monthly Booking Trends Bar Chart Component */}
+                      <MonthlyBookingChart bookings={bookings} />
+
                       {/* Studio updates announcement segment */}
                       <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-6">
                         <div className="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-4">
                           <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                            [ 02 / STUDIO EXECUTIVE DIRECTIVES ]
+                            [ 03 / STUDIO EXECUTIVE DIRECTIVES ]
                           </span>
                           <span className="text-[10px] font-mono text-accent font-bold uppercase tracking-widest">
                             2026 ROADMAP
@@ -1092,6 +1157,51 @@ export default function Admin() {
                           </div>
                         </div>
                       </div>
+                    </motion.div>
+                  )}
+
+                  {/* SUBPAGE SUBMISSIONS TABLE TAB */}
+                  {activeTab === "submissions" && (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink/10 dark:border-white/10 pb-4">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
+                              [ 01 / CLIENT TELEMETRY & INQUIRY REGISTRY ]
+                            </span>
+                            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 uppercase border border-emerald-500/20">
+                              Tabular List View
+                            </span>
+                          </div>
+                          <h2 className="text-2xl font-display font-bold text-ink dark:text-white mt-1">
+                            Customer Submissions Register
+                          </h2>
+                          <p className="text-xs text-ink/60 dark:text-white/60 font-light mt-0.5">
+                            Comprehensive tabular directory of package orders and inbound business inquiries.
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <button
+                            onClick={() => setIsAddModalOpen(true)}
+                            className="px-4 py-2.5 bg-accent hover:bg-accent/90 text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+                          >
+                            <Plus size={13} />
+                            <span>Add Record</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Tabular List Component */}
+                      <CustomerSubmissionsTable
+                        bookings={bookings}
+                        onSelectSubmission={(sub) => {
+                          setSelectedItem(sub);
+                          setSelectedType("booking");
+                        }}
+                        onUpdateStatus={(id, st) => updateItemStatus(id, "inquiries", st)}
+                        onDeleteSubmission={(id) => deleteInquiry(id)}
+                        selectedSubmissionId={selectedItem?.id}
+                      />
                     </motion.div>
                   )}
 
@@ -1211,8 +1321,17 @@ export default function Admin() {
                             </span>
                             <h2 className="text-2xl font-display font-bold text-ink mt-1">Valuation & Growth Metrics</h2>
                           </div>
-                          <div className="text-[10px] font-mono text-accent font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-accent/20 bg-accent/5 self-start md:self-auto">
-                            REAL-TIME DATASTORE SYNC
+                          <div className="flex items-center gap-3">
+                            <button
+                              onClick={exportCompanyAnalysis}
+                              className="px-3.5 py-1.5 rounded-full border border-ink/15 dark:border-white/15 hover:bg-ink hover:text-bg dark:hover:bg-white dark:hover:text-ink text-[10px] font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer"
+                            >
+                              <Download size={12} />
+                              <span>Export Analysis (JSON)</span>
+                            </button>
+                            <div className="text-[10px] font-mono text-accent font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-accent/20 bg-accent/5">
+                              LIVE DATASTORE SYNC
+                            </div>
                           </div>
                         </div>
 
@@ -1254,70 +1373,9 @@ export default function Admin() {
                         {/* Interactive Graph Row */}
                         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                           
-                          {/* Business Trend Chart */}
-                          <div className="p-6 sm:p-8 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 lg:col-span-2 space-y-6">
-                            <div className="flex items-center justify-between border-b border-ink/10 dark:border-white/10 pb-4">
-                              <div>
-                                <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-ink/40 dark:text-white/40">
-                                  [ 02 / TRAJECTORY ]
-                                </span>
-                                <h3 className="text-base font-display font-bold text-ink mt-0.5">Inquiry Volume Progression</h3>
-                              </div>
-                              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono font-bold px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10">
-                                +{Math.round(((trendData[5].count - trendData[0].count) / Math.max(trendData[0].count, 1)) * 100)}%
-                              </span>
-                            </div>
-
-                            {/* Crisp SVG Line/Area Chart */}
-                            <div className="h-48 w-full relative pt-2">
-                              <svg viewBox="0 10 100 80" className="w-full h-full" preserveAspectRatio="none">
-                                <defs>
-                                  <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="var(--color-accent, #6366f1)" stopOpacity="0.2" />
-                                    <stop offset="100%" stopColor="var(--color-accent, #6366f1)" stopOpacity="0.0" />
-                                  </linearGradient>
-                                </defs>
-                                
-                                {/* Grid reference lines */}
-                                <line x1="0" y1="20" x2="100" y2="20" stroke="currentColor" strokeOpacity="0.08" strokeWidth="0.5" strokeDasharray="3,3" />
-                                <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeOpacity="0.08" strokeWidth="0.5" strokeDasharray="3,3" />
-                                <line x1="0" y1="80" x2="100" y2="80" stroke="currentColor" strokeOpacity="0.08" strokeWidth="0.5" strokeDasharray="3,3" />
-
-                                {/* Ambient shading under the line */}
-                                <polygon points={areaPointsStr} fill="url(#chartGradient)" />
-
-                                {/* Main line path */}
-                                <polyline
-                                  fill="none"
-                                  stroke="currentColor"
-                                  className="text-accent"
-                                  strokeWidth="2"
-                                  points={polylinePointsStr}
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-
-                                {/* Plot Dot Markers */}
-                                {svgPoints.map((pt, idx) => (
-                                  <g key={idx}>
-                                    <circle
-                                      cx={pt.x}
-                                      cy={pt.y}
-                                      r="2"
-                                      className="fill-bg stroke-accent"
-                                      strokeWidth="1.5"
-                                    />
-                                  </g>
-                                ))}
-                              </svg>
-
-                              {/* Month Labels below chart */}
-                              <div className="absolute bottom-0 left-0 w-full flex justify-between px-1 text-[9px] font-mono text-ink/40 dark:text-white/40 pointer-events-none select-none">
-                                {trendData.map((d, index) => (
-                                  <div key={index} className="w-12 text-center font-bold">{d.month}</div>
-                                ))}
-                              </div>
-                            </div>
+                          {/* Business Trend Bar Chart */}
+                          <div className="lg:col-span-2">
+                            <MonthlyBookingChart bookings={bookings} />
                           </div>
 
                           {/* Service Package Distribution */}
@@ -1449,204 +1507,6 @@ export default function Admin() {
                             </div>
                           </div>
 
-                        </div>
-                      </motion.div>
-                    );
-                  })()}
-
-                  {/* SUBPAGE INDEPENDENCE DAY CLAIMS TAB */}
-                  {activeTab === "independence" && (() => {
-                    const independenceClaims = bookings.filter(b => 
-                      b.isIndependenceOffer || 
-                      (b.package && b.package.toLowerCase().includes("independence")) || 
-                      b.slotNumber
-                    );
-
-                    const filteredClaims = independenceClaims.filter(item => {
-                      const query = searchQuery.toLowerCase();
-                      const matchesSearch = 
-                        (item.name && item.name.toLowerCase().includes(query)) ||
-                        (item.businessName && item.businessName.toLowerCase().includes(query)) ||
-                        (item.email && item.email.toLowerCase().includes(query)) ||
-                        (item.phone && item.phone.toLowerCase().includes(query)) ||
-                        (item.projectType && item.projectType.toLowerCase().includes(query)) ||
-                        (item.slotNumber && String(item.slotNumber).includes(query));
-                      return matchesSearch;
-                    });
-
-                    return (
-                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
-                        {/* Quota Banner & Search */}
-                        <div className="p-6 sm:p-8 rounded-3xl border border-rose-500/30 bg-rose-500/[0.03] space-y-4">
-                          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-                                <span className="text-[10px] uppercase font-mono font-bold tracking-[0.2em] text-rose-500">
-                                  [ CAMPAIGN ALLOCATION TRACKER ]
-                                </span>
-                              </div>
-                              <h3 className="text-xl md:text-2xl font-display font-bold text-ink mt-1">
-                                Independence Day Special (Aug 15 - 30)
-                              </h3>
-                              <p className="text-xs text-ink/70 font-light mt-0.5">
-                                Limited 15-slot quota for free custom website architecture & creative development.
-                              </p>
-                            </div>
-                            <div className="text-left md:text-right shrink-0">
-                              <div className="text-3xl font-display font-bold text-rose-500 font-mono">
-                                {independenceClaims.length} <span className="text-sm font-normal text-ink/40">/ 15 Claims</span>
-                              </div>
-                              <span className="text-[10px] font-mono uppercase tracking-widest font-bold opacity-50 block mt-0.5">
-                                {15 - independenceClaims.length > 0 ? `${15 - independenceClaims.length} Slots Available` : "All Slots Filled"}
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Quota bar */}
-                          <div className="w-full bg-ink/10 dark:bg-white/10 h-2 rounded-full overflow-hidden">
-                            <div 
-                              className="bg-rose-500 h-full rounded-full transition-all duration-500"
-                              style={{ width: `${Math.min(100, (independenceClaims.length / 15) * 100)}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Search Bar */}
-                        <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-                          <div className="relative w-full sm:w-80">
-                            <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 opacity-40 text-ink" />
-                            <input
-                              type="text"
-                              placeholder="Search by brand, founder, phone..."
-                              value={searchQuery}
-                              onChange={(e) => setSearchQuery(e.target.value)}
-                              className="w-full bg-transparent border border-ink/10 dark:border-white/10 rounded-full pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:border-rose-500 transition-colors font-mono text-ink"
-                            />
-                          </div>
-                          <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-ink/50 dark:text-white/50">
-                            {filteredClaims.length} OF {independenceClaims.length} ENTRIES
-                          </span>
-                        </div>
-
-                        {/* List of Claims */}
-                        <div className="space-y-3" id="independence-claims-list">
-                          {filteredClaims.length === 0 ? (
-                            <div className="p-12 text-center space-y-3 rounded-2xl border border-dashed border-ink/10 dark:border-white/10">
-                              <Sparkles size={24} className="mx-auto text-rose-500/40" />
-                              <p className="text-xs opacity-50 font-mono font-bold uppercase tracking-wider">
-                                {independenceClaims.length === 0 ? "No Independence Day offers claimed yet." : "No matching claims found."}
-                              </p>
-                            </div>
-                          ) : (
-                            filteredClaims.map((claim) => (
-                              <motion.div
-                                key={claim.id}
-                                layoutId={`card-${claim.id}`}
-                                onClick={() => { setSelectedItem(claim); setSelectedType("booking"); }}
-                                className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                                  selectedItem?.id === claim.id 
-                                    ? "border-rose-500 bg-rose-500/[0.04]" 
-                                    : "border-ink/10 dark:border-white/10 bg-surface/40 hover:border-ink/30 dark:hover:border-white/30"
-                                }`}
-                              >
-                                <div className="space-y-2.5 flex-grow">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <span className="px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 font-mono text-[9px] font-bold tracking-wider border border-rose-500/30">
-                                      SLOT #{claim.slotNumber || "RESERVED"}
-                                    </span>
-                                    <h4 className="text-base font-bold font-display text-ink">
-                                      {claim.businessName || claim.name}
-                                    </h4>
-                                    {claim.businessName && claim.name && (
-                                      <span className="text-xs font-mono opacity-50">
-                                        ({claim.name})
-                                      </span>
-                                    )}
-                                    <span className="text-[9px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 font-mono font-bold uppercase tracking-wider border border-amber-500/20">
-                                      {claim.projectType || "Free Website Build"}
-                                    </span>
-                                  </div>
-
-                                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 text-xs opacity-60 font-mono">
-                                    <a 
-                                      href={`mailto:${claim.email}`} 
-                                      onClick={(e) => e.stopPropagation()} 
-                                      className="flex items-center gap-1 hover:text-accent underline"
-                                    >
-                                      <Mail size={12} /> {claim.email}
-                                    </a>
-                                    {claim.phone && (
-                                      <a 
-                                        href={`https://wa.me/${claim.phone.replace(/[^0-9]/g, '')}`} 
-                                        target="_blank" 
-                                        rel="noopener noreferrer"
-                                        onClick={(e) => e.stopPropagation()}
-                                        className="flex items-center gap-1 hover:text-emerald-500 text-emerald-600 dark:text-emerald-400 font-medium"
-                                      >
-                                        <MessageSquare size={12} /> WA: {claim.phone}
-                                      </a>
-                                    )}
-                                    <span className="flex items-center gap-1">
-                                      <Calendar size={12} /> {claim.createdAt?.seconds ? new Date(claim.createdAt.seconds * 1000).toLocaleDateString() : "Recent"}
-                                    </span>
-                                  </div>
-
-                                  {claim.details && (
-                                    <p className="text-xs text-ink/70 dark:text-white/70 font-light line-clamp-2 italic bg-ink/[0.02] dark:bg-white/[0.02] p-2.5 rounded-xl border border-ink/5 dark:border-white/5">
-                                      "{claim.details}"
-                                    </p>
-                                  )}
-
-                                  {/* Quick Action controls */}
-                                  <div className="flex items-center gap-2 pt-2 border-t border-ink/5 dark:border-white/5 flex-wrap" onClick={(e) => e.stopPropagation()}>
-                                    <span className="text-[9px] uppercase font-mono tracking-wider font-bold opacity-40">Status:</span>
-                                    {["pending", "contacted", "project_started", "closed"].map((st) => (
-                                      <button
-                                        key={st}
-                                        onClick={() => updateItemStatus(claim.id, "inquiries", st)}
-                                        className={`px-2.5 py-1 rounded-full text-[8px] font-mono uppercase tracking-wider font-bold transition-all cursor-pointer ${
-                                          claim.status === st
-                                            ? "bg-rose-500 text-white shadow-sm"
-                                            : "border border-ink/10 dark:border-white/10 hover:bg-ink/5 dark:hover:bg-white/5 text-ink/70 dark:text-white/70"
-                                        }`}
-                                      >
-                                        {st.replace("_", " ")}
-                                      </button>
-                                    ))}
-
-                                    {deletingId === claim.id ? (
-                                      <div className="flex items-center gap-1 bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/20 ml-auto">
-                                        <span className="text-[9px] uppercase font-mono font-bold text-red-500">Delete?</span>
-                                        <button
-                                          onClick={() => deleteInquiry(claim.id)}
-                                          className="px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded-full text-[8px] uppercase font-mono font-bold cursor-pointer"
-                                        >
-                                          Yes
-                                        </button>
-                                        <button
-                                          onClick={() => setDeletingId(null)}
-                                          className="px-2 py-0.5 bg-ink/10 text-ink dark:text-white rounded-full text-[8px] uppercase font-mono font-bold cursor-pointer"
-                                        >
-                                          No
-                                        </button>
-                                      </div>
-                                    ) : (
-                                      <button
-                                        onClick={() => setDeletingId(claim.id)}
-                                        className="px-2.5 py-1 text-red-500 hover:bg-red-500/10 rounded-full text-[9px] uppercase font-mono tracking-wider font-bold transition-all cursor-pointer flex items-center gap-1 ml-auto"
-                                        title="Delete Claim"
-                                      >
-                                        <Trash2 size={10} />
-                                        Delete
-                                      </button>
-                                    )}
-                                  </div>
-                                </div>
-                                <ChevronRight size={16} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0 self-center hidden sm:block" />
-                              </motion.div>
-                            ))
-                          )}
                         </div>
                       </motion.div>
                     );
@@ -1865,7 +1725,7 @@ export default function Admin() {
                   {/* SUBPAGE EMPLOYEES TAB */}
                   {activeTab === "employees" && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid md:grid-cols-2 gap-4" id="corporate-team-grid">
-                      {EMPLOYEES.map((emp) => (
+                      {employees.map((emp) => (
                         <div 
                           key={emp.email}
                           className="p-6 rounded-3xl border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/20 space-y-4 transition-all hover:border-ink dark:hover:border-white"
@@ -1893,7 +1753,7 @@ export default function Admin() {
                 </div>
 
                 {/* Right Side: Elated details drawer displaying full entries */}
-                {["internships", "bookings", "contacts"].includes(activeTab) && (
+                {(["internships", "bookings", "contacts"].includes(activeTab) || (activeTab === "submissions" && Boolean(selectedItem))) && (
                   <div className="lg:col-span-1" id="admin-details-sidebar">
                   {selectedItem ? (
                     <motion.div 
@@ -2048,27 +1908,9 @@ export default function Admin() {
                         </div>
                       )}
 
-                      {/* Package Booking & Independence Claims Details Drawer */}
+                      {/* Package Booking & Inquiries Details Drawer */}
                       {selectedType === "booking" && (
                         <div className="space-y-5 text-sm">
-                          {/* Independence Special Header if applicable */}
-                          {(selectedItem.isIndependenceOffer || selectedItem.slotNumber || (selectedItem.package && selectedItem.package.toLowerCase().includes("independence"))) && (
-                            <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
-                              <div className="flex items-center gap-2">
-                                <Sparkles size={14} className="text-rose-500" />
-                                <span className="text-[9px] uppercase font-mono tracking-widest font-bold text-rose-500">Independence Day Initiative</span>
-                              </div>
-                              <h5 className="text-sm font-bold font-display text-ink">
-                                Slot #{selectedItem.slotNumber || "RESERVED"} of 15 Free Websites
-                              </h5>
-                              {selectedItem.businessName && (
-                                <p className="text-xs text-ink/80 font-medium">
-                                  Brand: <span className="font-bold text-rose-500">{selectedItem.businessName}</span>
-                                </p>
-                              )}
-                            </div>
-                          )}
-
                           <div className="space-y-1">
                             <span className="text-[9px] uppercase font-mono tracking-widest font-bold opacity-40 block">Client Contact</span>
                             <div className="font-bold text-ink">{selectedItem.name}</div>
@@ -2450,6 +2292,13 @@ export default function Admin() {
         </AnimatePresence>,
         document.body
       )}
+
+      {/* Manual Data Creation Input Modal */}
+      <AddRecordModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onRecordAdded={handleRecordAdded}
+      />
     </PageTransition>
   );
 }

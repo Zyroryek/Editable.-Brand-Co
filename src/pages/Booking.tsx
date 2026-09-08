@@ -3,9 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useSearchParams } from "react-router-dom";
 import PageTransition from "../components/PageTransition";
 import { cn } from "@/lib/utils";
-import { db, handleFirestoreError, OperationType } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { X, QrCode, ArrowUpRight, Copy, Check, Sparkles, Gift } from "lucide-react";
+import { X, QrCode, ArrowUpRight, Copy, Check, Sparkles, Send } from "lucide-react";
 
 type Step = 1 | 2 | 3;
 
@@ -16,32 +14,41 @@ export default function Booking() {
   const [showQR, setShowQR] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
-  const initialPkg = searchParams.get("package") || (searchParams.get("offer") === "independence" ? "Independence Day Free Website Offer (₹0 - Aug 15-30)" : "Brand Foundation");
+  const rawPkg = searchParams.get("package") || searchParams.get("pkg");
+  const initialPkg = rawPkg ? (
+    rawPkg.includes("startup") ? "The Startup Launch Kit" :
+    rawPkg.includes("brand") ? "Brand Starter Sprint" :
+    rawPkg.includes("digital") || rawPkg.includes("web") ? "Digital Web Sprint" :
+    rawPkg.includes("product") ? "Product & SaaS UI/UX Sprint" :
+    rawPkg.includes("audit") ? "48-Hour UI/UX Audit" :
+    rawPkg.includes("motion") ? "Motion Branding & Identity" :
+    rawPkg.includes("agency") ? "White-Label Agency Partner" :
+    rawPkg.includes("growth") ? "Growth Care" :
+    rawPkg.includes("partner") ? "Studio Partner" :
+    rawPkg.includes("basic") ? "Basic Care" : rawPkg
+  ) : "The Startup Launch Kit";
 
   const handleCopyUPI = () => {
     navigator.clipboard.writeText("7604969891@ybl");
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
   };
+
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
+    businessName: "",
     details: "",
     package: initialPkg
   });
 
   useEffect(() => {
     const pkgFromUrl = searchParams.get("package");
-    const offerFromUrl = searchParams.get("offer");
     if (pkgFromUrl) {
       setForm(f => ({ ...f, package: pkgFromUrl }));
-    } else if (offerFromUrl === "independence") {
-      setForm(f => ({ ...f, package: "Independence Day Free Website Offer (₹0 - Aug 15-30)" }));
     }
   }, [searchParams]);
-
-  const isFreeOffer = form.package.includes("Independence Day") || form.package.includes("₹0");
 
   const nextStep = () => setStep((s) => (s + 1) as Step);
 
@@ -54,8 +61,7 @@ export default function Booking() {
         phone: form.phone,
         businessName: form.businessName || "Independent Client",
         package: form.package,
-        details: form.details,
-        isIndependenceOffer: isFreeOffer
+        details: form.details
       };
 
       const res = await fetch('/api/inquiries', {
@@ -69,12 +75,7 @@ export default function Booking() {
         throw new Error(data.error || 'Failed to submit booking');
       }
 
-      // If it's a free offer, complete directly to step 3! If paid, show QR Code modal
-      if (isFreeOffer) {
-        setStep(3);
-      } else {
-        setShowQR(true);
-      }
+      setShowQR(true);
       
     } catch (error: any) {
       console.error("Booking error:", error);
@@ -161,12 +162,17 @@ export default function Booking() {
                         value={form.package}
                         onChange={(e) => setForm({ ...form, package: e.target.value })}
                       >
-                        <option value="Independence Day Free Website Offer (₹0 - Aug 15-30)" className="bg-slate-900 text-amber-400 font-bold">🇮🇳 Independence Day Free Website (₹0 - Aug 15-30)</option>
-                        <option value="Brand Foundation" className="bg-slate-900 text-white">Brand Foundation (₹2,000 – ₹15,000)</option>
-                        <option value="UI/UX & Website" className="bg-slate-900 text-white">UI/UX & Website (₹5,000 – ₹20,000)</option>
-                        <option value="Content & Video" className="bg-slate-900 text-white">Content & Video (₹3,000 – ₹12,000)</option>
-                        <option value="Growth Combo" className="bg-slate-900 text-white">Growth Combo (₹5,000 – ₹25,000)</option>
-                        <option value="Monthly Retainer" className="bg-slate-900 text-white">Monthly Retainer (Custom)</option>
+                        <option value="The Startup Launch Kit" className="bg-slate-900 text-white">The Startup Launch Kit (₹75,000) — Flagship Engine</option>
+                        <option value="Brand Starter Sprint" className="bg-slate-900 text-white">Brand Starter Sprint (₹15,000)</option>
+                        <option value="Digital Web Sprint" className="bg-slate-900 text-white">Digital Web Sprint (₹35,000)</option>
+                        <option value="Product & SaaS UI/UX Sprint" className="bg-slate-900 text-white">Product & SaaS UI/UX Sprint (₹60,000)</option>
+                        <option value="48-Hour UI/UX Audit" className="bg-slate-900 text-white">48-Hour UI/UX Audit (₹12,000)</option>
+                        <option value="Motion Branding & Identity" className="bg-slate-900 text-white">Motion Branding & Identity (₹18,000)</option>
+                        <option value="White-Label Agency Partner" className="bg-slate-900 text-white">White-Label Agency Partner (Custom Retainer)</option>
+                        <option value="Basic Care" className="bg-slate-900 text-white">Basic Care (₹3,000 / month)</option>
+                        <option value="Growth Care" className="bg-slate-900 text-white">Growth Care (₹7,500 / month) — Recommended</option>
+                        <option value="Studio Partner" className="bg-slate-900 text-white">Studio Partner (₹18,000 / month)</option>
+                        <option value="Custom Studio Scope" className="bg-slate-900 text-white">Custom Studio Scope (Bespoke)</option>
                       </select>
                       <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-ink/50">
                         <ArrowUpRight size={18} />
@@ -207,16 +213,14 @@ export default function Booking() {
               >
                 <header>
                   <div className="glass-badge mb-3">
-                    <Gift className="w-3 h-3 text-accent" />
-                    <span>{isFreeOffer ? "Step 02 / Free Offer Confirmation" : "Step 02 / Finalize Inquiry"}</span>
+                    <Sparkles className="w-3 h-3 text-accent" />
+                    <span>Step 02 / Finalize Inquiry</span>
                   </div>
                   <h1 className="text-3xl md:text-5xl font-display font-medium text-gradient-alt uppercase">
-                    {isFreeOffer ? "Claim Free Website Slot" : "Ready to Send?"}
+                    Ready to Send?
                   </h1>
                   <p className="mt-3 text-base sm:text-lg text-ink/70 leading-relaxed font-light">
-                    {isFreeOffer 
-                      ? "Under our Independence Day Special (Aug 15 – Aug 30), your website design & build is 100% free of charge with ₹0 upfront payment."
-                      : "Complete your inquiry by confirming the details. Scan the QR code on the next screen to proceed."}
+                    Complete your inquiry by confirming the details. Scan the QR code on the next screen to proceed.
                   </p>
                 </header>
 
@@ -241,16 +245,12 @@ export default function Booking() {
                     disabled={isSubmitting}
                     className="w-full py-5 bg-gradient-to-r from-accent to-accent-alt text-white rounded-full hover:opacity-95 transition-all text-base sm:text-lg font-display text-center px-8 group flex justify-center items-center gap-3 disabled:opacity-50 shadow-xl shadow-accent/25 cursor-pointer border border-white/20"
                   >
-                    {isSubmitting 
-                      ? "Processing Claim..." 
-                      : isFreeOffer 
-                      ? "Confirm & Reserve Free Slot (₹0)" 
-                      : "Confirm & Pay Online"}
-                    {!isSubmitting && (isFreeOffer ? <Sparkles className="w-5 h-5" /> : <QrCode className="w-5 h-5" />)}
+                    {isSubmitting ? "Processing Inquiry..." : "Confirm & Pay Online"}
+                    {!isSubmitting && <QrCode className="w-5 h-5" />}
                   </button>
 
                   <p className="text-[10px] text-center uppercase tracking-widest text-ink/40 font-mono">
-                    {isFreeOffer ? "100% Free of charge • First 15 customers" : "Scan QR to complete your booking inquiry"}
+                    Scan QR to complete your booking inquiry
                   </p>
                 </div>
 

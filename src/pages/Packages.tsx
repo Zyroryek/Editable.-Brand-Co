@@ -1,84 +1,39 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { Link, useNavigate } from "react-router-dom";
 import PageTransition from "../components/PageTransition";
-import Magnetic from "../components/Magnetic";
 import TextReveal from "../components/TextReveal";
-import { db, handleFirestoreError, OperationType } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { X, CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
-
-const PACKAGES = [
-  { 
-    id: "bf", 
-    name: "Brand Foundation", 
-    price: "₹2,000 – ₹15,000", 
-    bestFor: "startups, new businesses",
-    desc: "We build your brand from scratch with a strong, modern identity.", 
-    includes: [
-      "Logo design",
-      "Brand colors & typography",
-      "Basic brand guidelines",
-      "Social media starter kit (DP, posts)"
-    ] 
-  },
-  { 
-    id: "ui", 
-    name: "UI/UX & Website", 
-    price: "₹5,000 – ₹20,000", 
-    bestFor: "businesses going digital",
-    desc: "We design clean, user-focused digital experiences that convert.", 
-    includes: [
-      "UX research (basic)",
-      "Wireframes",
-      "UI design (Figma)",
-      "Responsive layouts (mobile + desktop)",
-      "Optional add-on: developer handoff"
-    ] 
-  },
-  { 
-    id: "cv", 
-    name: "Content & Video", 
-    price: "₹3,000 – ₹12,000", 
-    bestFor: "social media growth",
-    desc: "We turn your content into scroll-stopping visuals.", 
-    includes: [
-      "Reel/video editing",
-      "Motion graphics",
-      "Thumbnails / covers",
-      "Content styling aligned with brand"
-    ] 
-  },
-  { 
-    id: "gc", 
-    name: "Growth Combo", 
-    price: "₹5,000 – ₹25,000", 
-    bestFor: "serious clients",
-    desc: "A complete creative system to build, launch, and grow your brand.", 
-    includes: [
-      "Branding + UI/UX + Content",
-      "Monthly design support",
-      "Ongoing video content"
-    ] 
-  },
-  { 
-    id: "mr", 
-    name: "Monthly Retainer", 
-    price: "Custom Monthly", 
-    bestFor: "long-term clients",
-    desc: "Your dedicated creative team, on demand.", 
-    includes: [
-      "Fixed number of design tasks",
-      "Continuous video editing",
-      "Priority support"
-    ] 
-  }
-];
+import BrandToWebsiteSystem from "../components/BrandToWebsiteSystem";
+import EditableLabsSection from "../components/EditableLabsSection";
+import {
+  PRODUCTIZED_SPRINTS,
+  SPECIALIZED_OFFERINGS,
+  EDITABLE_CARE_TIERS,
+  PackageItem
+} from "../data/studioData";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+  Layers,
+  ChevronRight,
+  X,
+  HelpCircle,
+  Calendar
+} from "lucide-react";
 
 export default function Packages() {
-  const [selectedPackage, setSelectedPackage] = useState<typeof PACKAGES[0] | null>(null);
+  const [activeTab, setActiveTab] = useState<"sprints" | "specialized" | "care">("sprints");
+  const [quickBookingPackage, setQuickBookingPackage] = useState<PackageItem | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [form, setForm] = useState({
+  const navigate = useNavigate();
+
+  const [quickForm, setQuickForm] = useState({
     name: "",
     email: "",
     phone: "",
@@ -86,36 +41,34 @@ export default function Packages() {
     details: ""
   });
 
-  const handleBookSubmit = async (e: React.FormEvent) => {
+  const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedPackage || !form.name.trim() || !form.email.trim() || !form.phone.trim()) return;
+    if (!quickBookingPackage || !quickForm.name || !quickForm.email) return;
 
     setIsSubmitting(true);
     try {
-      const payload = {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        businessName: form.businessName.trim() || "Independent Client",
-        package: selectedPackage.name,
-        details: `[Package Booking: ${selectedPackage.name}] Needs/Requirements: ${form.details.trim() || "No specific notes provided"}`
-      };
-
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: quickForm.name.trim(),
+          email: quickForm.email.trim(),
+          phone: quickForm.phone.trim(),
+          businessName: quickForm.businessName.trim() || "N/A",
+          package: quickBookingPackage.name,
+          details: `[Quick Package Sprint Request: ${quickBookingPackage.name} (${quickBookingPackage.price}${quickBookingPackage.pricePeriod || ""})] Target: ${quickBookingPackage.target}. Requirements: ${quickForm.details.trim() || "Standard sprint scope requested."}`
+        })
       });
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to submit inquiry');
+        throw new Error(data.error || "Failed to submit project request");
       }
 
       setIsSuccess(true);
     } catch (err: any) {
-      console.error("Error submitting package booking:", err);
-      alert(err?.message || "Failed to submit booking. Please try again.");
+      console.error("Submission error:", err);
+      alert(err?.message || "Failed to submit inquiry. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -123,215 +76,446 @@ export default function Packages() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-4 sm:pt-8 md:pt-12 pb-16 sm:pb-24 max-w-4xl mx-auto flex flex-col px-4 sm:px-6">
-        <div className="mb-10 text-center">
-          <div className="glass-badge mb-3 sm:mb-4 inline-flex">
+      <div className="min-h-screen pt-12 sm:pt-16 md:pt-20 pb-24 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col">
+        
+        {/* 1. ARCHITECTURAL OVERVIEW & POSITIONING */}
+        <header className="mb-12 sm:mb-16 md:mb-20 text-center max-w-4xl mx-auto space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-ink/10 dark:border-white/10 bg-surface/60 dark:bg-zinc-900/60 backdrop-blur-xl shadow-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
-            <span>Creative Solutions</span>
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-ink/70 dark:text-white/70">
+              EDITABLE CREATIVE STUDIO // ENGAGEMENT ARCHITECTURE
+            </span>
           </div>
-          <TextReveal 
-            text="Design Ecosystem."
-            className="text-3xl sm:text-5xl md:text-7xl font-display font-medium tracking-tighter mb-2 sm:mb-4 uppercase text-gradient-alt"
-          />
-          <motion.p 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xs sm:text-sm md:text-base font-light opacity-60 max-w-xl mx-auto uppercase tracking-widest font-mono"
-          >
-            Explore our tailored creative solutions. Select any ecosystem below to submit your project needs directly to our studio database.
-          </motion.p>
-        </div>
 
-        {/* TOP BOOKING TILE (Appears when customer clicks Book This Ecosystem) */}
-        <AnimatePresence>
-          {selectedPackage && (
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5vw] font-display font-black uppercase tracking-[-0.03em] leading-[0.96] text-ink">
+            We build brands <span className="text-ink/30 dark:text-white/30">&amp;</span><br />
+            digital experiences<br />
+            that people remember.
+          </h1>
+
+          <p className="text-sm sm:text-base md:text-xl text-ink/75 dark:text-white/75 font-light leading-relaxed max-w-2xl mx-auto">
+            Bridging Brand, Interface, Code, and Motion into one fluid creative system. We turn raw ideas into launch-ready digital products.
+          </p>
+
+          {/* Quick Studio Telemetry Badges */}
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-[11px] font-mono text-ink/60 dark:text-white/60">
+            <span className="px-3 py-1 rounded-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10">
+              ⚡ Zero-Downtime Releases
+            </span>
+            <span className="px-3 py-1 rounded-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10">
+              💎 Figma Tokens &rarr; Production Code
+            </span>
+            <span className="px-3 py-1 rounded-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10">
+              🛡️ Transparent Fixed Sprint Figures
+            </span>
+          </div>
+        </header>
+
+        {/* 2. SIGNATURE PROCESS SECTION: "THE BRAND-TO-WEBSITE SYSTEM" */}
+        <BrandToWebsiteSystem />
+
+        {/* 3. PRICING & PACKAGES SECTION: "SELECTED ENGAGEMENTS" */}
+        <section id="engagements" className="mt-8 sm:mt-12 space-y-12">
+          
+          {/* Section Heading & Interactive Tab Nav */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-ink/10 dark:border-white/10">
+            <div className="space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-[0.25em] text-accent font-bold block">
+                [ PRODUCTION-GRADE TIERS ]
+              </span>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold uppercase text-ink tracking-tight">
+                Selected Engagements
+              </h2>
+              <p className="text-xs sm:text-sm text-ink/60 dark:text-white/60 font-light max-w-md">
+                Transparent sprint structures tailored for modern founders, ambitious teams, and fast-scaling products.
+              </p>
+            </div>
+
+            {/* Segmented Interactive Tabs */}
+            <div className="inline-flex p-1.5 rounded-2xl bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 self-start md:self-auto overflow-x-auto max-w-full">
+              {[
+                { id: "sprints", label: "Launch Sprints", count: "04" },
+                { id: "specialized", label: "Specialized Add-ons", count: "03" },
+                { id: "care", label: "Editable Care", count: "03" }
+              ].map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as any)}
+                    className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-mono uppercase tracking-wider font-bold transition-all relative flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+                      isActive
+                        ? "text-ink dark:text-white bg-bg dark:bg-zinc-900 shadow-md border border-ink/10 dark:border-white/15"
+                        : "text-ink/60 dark:text-white/60 hover:text-ink dark:hover:text-white"
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-accent text-white" : "bg-ink/10 dark:bg-white/10 text-ink/50 dark:text-white/50"}`}>
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* TAB 1: PRODUCTIZED LAUNCH SPRINTS */}
+          {activeTab === "sprints" && (
             <motion.div
-              initial={{ opacity: 0, height: 0, y: -20 }}
-              animate={{ opacity: 1, height: "auto", y: 0 }}
-              exit={{ opacity: 0, height: 0, y: -20 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden mb-12"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
             >
-              <div className="glass-panel p-6 sm:p-10 border-accent/40 shadow-2xl relative bg-ink/[0.03] dark:bg-white/[0.03]">
-                <button
-                  onClick={() => {
-                    setSelectedPackage(null);
-                    setIsSuccess(false);
-                  }}
-                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-ink/5 dark:bg-white/5 border border-ink/10 dark:border-white/10 flex items-center justify-center text-ink/70 hover:text-ink dark:hover:text-white transition-all cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
+              {PRODUCTIZED_SPRINTS.map((item) => (
+                <EngagementCard
+                  key={item.id}
+                  item={item}
+                  onQuickBook={(pkg) => setQuickBookingPackage(pkg)}
+                />
+              ))}
+            </motion.div>
+          )}
+
+          {/* TAB 2: SPECIALIZED ADD-ONS & AUDITS */}
+          {activeTab === "specialized" && (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+            >
+              {SPECIALIZED_OFFERINGS.map((item) => (
+                <EngagementCard
+                  key={item.id}
+                  item={item}
+                  onQuickBook={(pkg) => setQuickBookingPackage(pkg)}
+                />
+              ))}
+            </motion.div>
+          )}
+
+          {/* TAB 3: EDITABLE CARE (RECURRING RETAINERS) */}
+          {activeTab === "care" && (
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch"
+            >
+              {EDITABLE_CARE_TIERS.map((item) => (
+                <EngagementCard
+                  key={item.id}
+                  item={item}
+                  onQuickBook={(pkg) => setQuickBookingPackage(pkg)}
+                />
+              ))}
+            </motion.div>
+          )}
+
+          {/* MICRO-DISCLAIMER */}
+          <div className="pt-6 border-t border-ink/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink/60 dark:text-white/60 text-center sm:text-left">
+            <p className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              <span>All pricing tiers represent base sprint figures. Final project scope and custom deliverables are tailored during discovery.</span>
+            </p>
+            <Link
+              to="/contact"
+              className="text-accent hover:underline font-bold uppercase tracking-widest shrink-0 flex items-center gap-1"
+            >
+              <span>Need a Custom Enterprise Scope?</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+        </section>
+
+        {/* 4. TEASER SECTION: "EDITABLE LABS" (FUTURE ROADMAP) */}
+        <EditableLabsSection />
+
+        {/* QUICK BOOKING MODAL (For instant booking directly without leaving page) */}
+        <AnimatePresence>
+          {quickBookingPackage && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-md"
+            >
+              <motion.div
+                initial={{ scale: 0.95, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.95, y: 20 }}
+                className="w-full max-w-xl bg-bg dark:bg-zinc-900 border border-ink/10 dark:border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden text-ink dark:text-white"
+              >
+                <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+
+                <div className="flex items-start justify-between border-b border-ink/10 dark:border-white/10 pb-4 mb-6">
+                  <div>
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-accent block">
+                      STUDIO SPRINT KICKOFF
+                    </span>
+                    <h3 className="text-2xl font-display font-bold text-ink dark:text-white">
+                      {quickBookingPackage.name}
+                    </h3>
+                    <p className="text-xs font-mono text-ink/60 dark:text-white/60 mt-0.5">
+                      Starting At {quickBookingPackage.price}{quickBookingPackage.pricePeriod || ""} • {quickBookingPackage.turnaround}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setQuickBookingPackage(null);
+                      setIsSuccess(false);
+                    }}
+                    className="p-2 rounded-full hover:bg-ink/5 dark:hover:bg-white/10 text-ink/60 dark:text-white/60 cursor-pointer"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
 
                 {isSuccess ? (
-                  <div className="text-center py-8 space-y-4">
-                    <div className="w-16 h-16 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto">
+                  <div className="py-8 text-center space-y-4">
+                    <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-500 mx-auto">
                       <CheckCircle2 size={32} />
                     </div>
-                    <h3 className="text-2xl font-display font-bold">Booking Request Received!</h3>
-                    <p className="text-xs font-mono uppercase tracking-widest opacity-70 max-w-md mx-auto">
-                      We have logged your request for <span className="text-accent font-bold">{selectedPackage.name}</span> in our secure database. Our team will review your needs and contact you within 24 hours.
+                    <h4 className="text-xl font-display font-bold">Inquiry Received</h4>
+                    <p className="text-xs font-light text-ink/70 dark:text-white/70 max-w-sm mx-auto">
+                      Thank you! Our creative directors have received your project request for <strong className="text-accent">{quickBookingPackage.name}</strong> and will reach out within 24 hours.
                     </p>
                     <button
                       onClick={() => {
+                        setQuickBookingPackage(null);
                         setIsSuccess(false);
-                        setSelectedPackage(null);
                       }}
-                      className="px-6 py-3 bg-ink text-white dark:bg-white dark:text-ink text-xs font-mono uppercase tracking-widest font-bold rounded-xl cursor-pointer mt-4"
+                      className="mt-4 px-6 py-2.5 bg-ink dark:bg-white text-bg dark:text-ink rounded-full text-xs font-mono font-bold uppercase tracking-widest cursor-pointer"
                     >
-                      Close & Explore More
+                      Done
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleBookSubmit} className="space-y-6">
-                    <div className="flex items-center gap-2 text-accent font-mono text-xs uppercase tracking-widest font-bold">
-                      <Sparkles size={14} />
-                      <span>Booking Ecosystem: {selectedPackage.name} ({selectedPackage.price})</span>
+                  <form onSubmit={handleQuickSubmit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-[10px] font-mono uppercase font-bold text-ink/60 dark:text-white/60 block mb-1">
+                          Your Name *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="e.g. Alex Morgan"
+                          value={quickForm.name}
+                          onChange={(e) => setQuickForm({ ...quickForm, name: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[10px] font-mono uppercase font-bold text-ink/60 dark:text-white/60 block mb-1">
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          placeholder="alex@company.com"
+                          value={quickForm.email}
+                          onChange={(e) => setQuickForm({ ...quickForm, email: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none"
+                        />
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-[10px] font-mono uppercase tracking-widest opacity-60 block mb-1">Your Name *</label>
-                        <input
-                          type="text"
-                          required
-                          placeholder="e.g. Alex Taylor"
-                          className="w-full glass-input text-sm px-4 py-3 rounded-xl"
-                          value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[10px] font-mono uppercase tracking-widest opacity-60 block mb-1">Email Address *</label>
-                        <input
-                          type="email"
-                          required
-                          placeholder="alex@example.com"
-                          className="w-full glass-input text-sm px-4 py-3 rounded-xl"
-                          value={form.email}
-                          onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        />
-                      </div>
-                      <div>
-                        <label className="text-[10px] font-mono uppercase tracking-widest opacity-60 block mb-1">Phone / WhatsApp *</label>
+                        <label className="text-[10px] font-mono uppercase font-bold text-ink/60 dark:text-white/60 block mb-1">
+                          Phone / WhatsApp
+                        </label>
                         <input
                           type="tel"
-                          required
                           placeholder="+91 98765 43210"
-                          className="w-full glass-input text-sm px-4 py-3 rounded-xl"
-                          value={form.phone}
-                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          value={quickForm.phone}
+                          onChange={(e) => setQuickForm({ ...quickForm, phone: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none"
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-mono uppercase tracking-widest opacity-60 block mb-1">Company / Brand Name</label>
+                        <label className="text-[10px] font-mono uppercase font-bold text-ink/60 dark:text-white/60 block mb-1">
+                          Company / Brand
+                        </label>
                         <input
                           type="text"
-                          placeholder="e.g. Studio Vertex"
-                          className="w-full glass-input text-sm px-4 py-3 rounded-xl"
-                          value={form.businessName}
-                          onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                          placeholder="Brand name or URL"
+                          value={quickForm.businessName}
+                          onChange={(e) => setQuickForm({ ...quickForm, businessName: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="text-[10px] font-mono uppercase tracking-widest opacity-60 block mb-1">Your Project Needs & Goals</label>
+                      <label className="text-[10px] font-mono uppercase font-bold text-ink/60 dark:text-white/60 block mb-1">
+                        Project Brief or Specific Objectives
+                      </label>
                       <textarea
                         rows={3}
-                        placeholder="Describe your vision, specific requirements, timeline or goals..."
-                        className="w-full glass-input text-sm p-4 rounded-xl resize-none"
-                        value={form.details}
-                        onChange={(e) => setForm({ ...form, details: e.target.value })}
+                        placeholder="Tell us about your brand goals, preferred timeline, or existing digital assets..."
+                        value={quickForm.details}
+                        onChange={(e) => setQuickForm({ ...quickForm, details: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-ink/15 dark:border-white/15 bg-ink/5 dark:bg-white/5 text-xs font-mono focus:border-accent outline-none resize-none"
                       />
                     </div>
 
-                    <div className="flex justify-end gap-3 pt-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedPackage(null)}
-                        className="px-6 py-3 rounded-xl text-xs font-mono uppercase tracking-wider border border-ink/10 dark:border-white/10 hover:border-ink/30 cursor-pointer"
+                    <div className="pt-2 flex items-center justify-between gap-3">
+                      <Link
+                        to={`/contact?package=${quickBookingPackage.ctaParam}`}
+                        className="text-[11px] font-mono text-accent hover:underline uppercase tracking-wider"
                       >
-                        Cancel
-                      </button>
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="px-8 py-3 bg-gradient-to-r from-accent to-accent-alt text-white rounded-xl text-xs font-mono uppercase tracking-widest font-bold cursor-pointer shadow-lg shadow-accent/20 disabled:opacity-50"
-                      >
-                        {isSubmitting ? "Storing in Database..." : "Confirm & Save to Admin Portal →"}
-                      </button>
+                        Open Full Contact Form &rarr;
+                      </Link>
+
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setQuickBookingPackage(null)}
+                          className="px-4 py-2.5 rounded-full text-xs font-mono border border-ink/10 dark:border-white/10 hover:bg-ink/5 cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="px-6 py-2.5 bg-accent text-white rounded-full text-xs font-mono font-bold uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer disabled:opacity-50"
+                        >
+                          {isSubmitting ? "Routing..." : "Confirm & Send"}
+                        </button>
+                      </div>
                     </div>
                   </form>
                 )}
-              </div>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* OFFERINGS MENU: Centered Tiles Stacked One by One */}
-        <div className="space-y-6">
-          {PACKAGES.map((pkg, index) => (
-            <motion.div
-              key={pkg.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="glass-panel p-6 sm:p-8 md:p-10 space-y-6 relative overflow-hidden group hover:border-accent/40 transition-all duration-500 shadow-xl"
-            >
-              <div className="absolute top-0 right-0 w-48 h-48 bg-accent/5 rounded-full blur-3xl pointer-events-none group-hover:bg-accent/10 transition-all" />
-
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ink/10 pb-6 relative z-10">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest opacity-50 block mb-1">Offer #{index + 1} • {pkg.bestFor}</span>
-                  <h3 className="text-2xl sm:text-3xl font-display font-bold text-ink dark:text-white group-hover:text-accent transition-colors">{pkg.name}</h3>
-                </div>
-                <div className="text-right md:text-right">
-                  <span className="text-[10px] font-mono uppercase tracking-widest opacity-50 block">Investment</span>
-                  <span className="text-xl sm:text-2xl font-display font-black text-accent">{pkg.price}</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
-                <div className="space-y-2">
-                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 font-bold">Purpose</h4>
-                  <p className="text-sm sm:text-base font-light text-ink/80 leading-relaxed">
-                    {pkg.desc}
-                  </p>
-                </div>
-                <div className="space-y-2">
-                  <h4 className="text-[10px] font-mono uppercase tracking-widest opacity-50 font-bold">What's Included</h4>
-                  <ul className="space-y-1.5">
-                    {pkg.includes.map((item, i) => (
-                      <li key={i} className="flex items-center gap-2 text-xs uppercase font-medium text-ink/70">
-                        <span className="text-accent">•</span> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="pt-4 flex justify-center relative z-10 border-t border-ink/5">
-                <div className="w-full">
-                  <motion.button
-                    onClick={() => {
-                      setSelectedPackage(pkg);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
-                    className="w-full py-4 bg-gradient-to-r from-accent to-accent-alt text-white rounded-full text-xs font-mono uppercase tracking-[0.25em] font-bold transition-all shadow-md shadow-accent/20 cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <span>Book This Ecosystem</span>
-                    <ArrowRight size={14} />
-                  </motion.button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </PageTransition>
+  );
+}
+
+// Sub-Component: Engagement Card with Distinctive Hierarchies
+interface EngagementCardProps {
+  key?: React.Key;
+  item: PackageItem;
+  onQuickBook: (pkg: PackageItem) => void;
+}
+
+function EngagementCard({
+  item,
+  onQuickBook
+}: EngagementCardProps) {
+  const isFeatured = item.isFeatured;
+
+  return (
+    <article
+      className={`p-6 sm:p-7 rounded-3xl flex flex-col justify-between transition-all duration-300 relative overflow-hidden group shadow-lg ${
+        isFeatured
+          ? "border-2 border-accent bg-surface/80 dark:bg-zinc-900/90 shadow-accent/15"
+          : "border border-ink/10 dark:border-white/10 bg-surface/50 dark:bg-surface/10 hover:border-accent/50"
+      }`}
+    >
+      {/* Featured Card Ambient Highlight */}
+      {isFeatured && (
+        <div className="absolute -top-12 -right-12 w-48 h-48 bg-accent/20 rounded-full blur-3xl pointer-events-none" />
+      )}
+
+      <div className="space-y-5 relative z-10">
+        
+        {/* Card Header: Number, Turnaround, & Badges */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11px] font-mono font-bold text-ink/40 dark:text-white/40">
+            {item.num}
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-ink/5 dark:bg-white/5 text-ink/60 dark:text-white/60 border border-ink/5 dark:border-white/5">
+              <Clock size={10} />
+              <span>{item.turnaround}</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Featured Badge Pill */}
+        {item.badge && (
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-accent to-accent-alt text-white text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm">
+            <Sparkles size={11} />
+            <span>{item.badge}</span>
+          </div>
+        )}
+
+        {/* Package Title & Starting At Price */}
+        <div>
+          <h3 className="text-2xl font-display font-bold uppercase tracking-tight text-ink dark:text-white group-hover:text-accent transition-colors">
+            {item.name}
+          </h3>
+          <p className="text-[11px] font-mono text-ink/50 dark:text-white/50 uppercase tracking-wider mt-1">
+            Target: {item.target}
+          </p>
+        </div>
+
+        {/* Pricing Segment */}
+        <div className="pt-2 pb-1 border-y border-ink/5 dark:border-white/5 flex items-baseline gap-1.5">
+          <span className="text-xs font-mono uppercase text-ink/40 dark:text-white/40">Starting At</span>
+          <span className="text-2xl sm:text-3xl font-display font-black text-ink dark:text-white">
+            {item.price}
+          </span>
+          {item.pricePeriod && (
+            <span className="text-xs font-mono text-ink/50 dark:text-white/50">{item.pricePeriod}</span>
+          )}
+        </div>
+
+        {/* Brief Narrative */}
+        <p className="text-xs text-ink/70 dark:text-white/70 font-light leading-relaxed">
+          {item.desc}
+        </p>
+
+        {/* Inclusions Checklist */}
+        <div className="space-y-2 pt-2">
+          <span className="text-[10px] font-mono uppercase tracking-widest text-ink/40 dark:text-white/40 font-bold block">
+            KEY INCLUSIONS
+          </span>
+          <ul className="space-y-2">
+            {item.includes.map((inc, i) => (
+              <li key={i} className="flex items-start gap-2 text-xs text-ink/80 dark:text-white/80 font-mono">
+                <CheckCircle2 size={13} className="text-accent shrink-0 mt-0.5" />
+                <span className="leading-snug">{inc}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+      </div>
+
+      {/* Card Action Buttons */}
+      <div className="pt-6 mt-6 border-t border-ink/10 dark:border-white/10 space-y-2 relative z-10">
+        <Link
+          to={`/contact?package=${item.ctaParam}`}
+          className={`w-full py-3.5 px-4 rounded-2xl text-xs font-mono uppercase tracking-[0.16em] font-bold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
+            isFeatured
+              ? "bg-accent hover:bg-accent/90 text-white shadow-accent/25"
+              : "bg-ink dark:bg-white text-bg dark:text-ink hover:bg-accent dark:hover:bg-accent hover:text-white dark:hover:text-white"
+          }`}
+        >
+          <span>{item.ctaText}</span>
+          <ArrowRight size={13} />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => onQuickBook(item)}
+          className="w-full py-2 text-[10px] font-mono uppercase tracking-widest text-ink/50 dark:text-white/50 hover:text-accent dark:hover:text-accent transition-colors flex items-center justify-center gap-1 cursor-pointer"
+        >
+          <span>Quick Reserve / Instant Inquire</span>
+          <ArrowUpRight size={11} />
+        </button>
+      </div>
+
+    </article>
   );
 }
