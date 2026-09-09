@@ -118,7 +118,7 @@ export default function Contact() {
         
         {/* Studio Inquiry Apple Header */}
         <header className="mb-14 text-center max-w-2xl mx-auto space-y-4">
-          <span className="apple-badge">
+          <span className="theme-pill-azure">
             Project Discovery &amp; Intake
           </span>
 
@@ -170,7 +170,7 @@ export default function Contact() {
         <div className="max-w-4xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Form */}
-          <section className="lg:col-span-7 p-8 sm:p-10 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617]">
+          <section className="lg:col-span-7 p-8 sm:p-10 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924]">
             {isSuccess ? (
               <div className="py-8 text-center space-y-5">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
@@ -369,7 +369,7 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-6">
             
             {/* Quick Contact Card */}
-            <div className="p-8 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] space-y-5">
+            <div className="p-8 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-5">
               <h3 className="text-base font-semibold text-ink">
                 Direct Channels
               </h3>
@@ -379,7 +379,7 @@ export default function Contact() {
                   href="mailto:editablecreativestudio@gmail.com"
                   className="flex items-start gap-3 text-muted hover:text-[#0071e3] transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-blue-500/10 text-[#0071e3] flex items-center justify-center shrink-0">
                     <Mail size={16} />
                   </div>
                   <div>
@@ -394,7 +394,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="flex items-start gap-3 text-muted hover:text-[#0071e3] transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <Phone size={16} />
                   </div>
                   <div>
@@ -409,7 +409,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="flex items-start gap-3 text-muted hover:text-[#0071e3] transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0 font-bold text-xs">
+                  <div className="w-8 h-8 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 font-bold text-xs">
                     @
                   </div>
                   <div>
@@ -421,7 +421,7 @@ export default function Contact() {
             </div>
 
             {/* Studio Commitment Card */}
-            <div className="p-8 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] space-y-4">
+            <div className="p-8 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-4">
               <h3 className="text-xs font-semibold text-muted uppercase tracking-wider">
                 Studio Guarantee
               </h3>
@@ -432,11 +432,11 @@ export default function Contact() {
                   <span>24-hour turnaround on project proposals &amp; scopes.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <ShieldCheck size={16} className="text-[#0071e3] shrink-0 mt-0.5" />
+                  <ShieldCheck size={16} className="text-indigo-500 shrink-0 mt-0.5" />
                   <span>Strict NDA and client intellectual property protection.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <CheckCircle2 size={16} className="text-[#0071e3] shrink-0 mt-0.5" />
+                  <CheckCircle2 size={16} className="text-emerald-500 shrink-0 mt-0.5" />
                   <span>Full source code and Figma master design handoff.</span>
                 </li>
               </ul>

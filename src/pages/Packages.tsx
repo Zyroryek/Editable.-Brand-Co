@@ -73,7 +73,7 @@ export default function Packages() {
         
         {/* 1. Apple Header & Overview */}
         <header className="mb-14 text-center max-w-3xl mx-auto space-y-3">
-          <span className="apple-badge">
+          <span className="theme-pill-azure">
             Pricing &amp; Engagements
           </span>
 
@@ -148,7 +148,7 @@ export default function Packages() {
           </div>
 
           {/* Micro Disclaimer Banner */}
-          <div className="p-6 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+          <div className="p-6 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
             <div className="flex items-center gap-2.5">
               <ShieldCheck size={16} className="text-[#0071e3] shrink-0" />
               <span>All packages include initial consultation, production-ready code/assets, and full commercial IP transfer.</span>
@@ -339,8 +339,8 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
     <article
       className={`p-7 rounded-[28px] flex flex-col justify-between transition-all duration-300 ${
         isFeatured
-          ? "border-2 border-[#0071e3] shadow-lg bg-white dark:bg-[#1c1c1e] relative"
-          : "border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:shadow-md"
+          ? "border-2 border-[#0071e3] shadow-md shadow-blue-500/[0.08] bg-white dark:bg-[#151924] relative"
+          : "border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] hover:shadow-md"
       }`}
     >
       <div className="space-y-4">
@@ -348,7 +348,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
         {/* Header: Badge & Turnaround */}
         <div className="flex items-center justify-between gap-2">
           {item.badge ? (
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3] text-white">
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3] text-white shadow-xs">
               {item.badge.split("•")[0]}
             </span>
           ) : (
@@ -357,7 +357,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
             </span>
           )}
           <span className="text-xs text-muted flex items-center gap-1">
-            <Clock size={12} />
+            <Clock size={12} className="text-neutral-400" />
             <span>{item.turnaround}</span>
           </span>
         </div>
@@ -375,7 +375,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
         {/* Price Row */}
         <div className="py-2.5 border-y border-black/[0.06] dark:border-white/[0.08] flex items-baseline gap-1.5">
           <span className="text-xs text-muted">Starting at</span>
-          <span className="text-2xl font-bold text-ink">
+          <span className="text-2xl font-bold text-ink font-mono">
             {item.price}
           </span>
           {item.pricePeriod && (

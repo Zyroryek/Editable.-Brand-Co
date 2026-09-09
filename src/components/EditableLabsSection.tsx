@@ -4,13 +4,18 @@ import { Sparkles, Terminal, Code2, Layers, ChevronRight, Cpu } from "lucide-rea
 
 export default function EditableLabsSection() {
   const LAB_ICONS = [Sparkles, Layers, Cpu];
+  const LAB_THEMES = [
+    { text: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20" },
+    { text: "text-[#0071e3] dark:text-[#2997ff]", bg: "bg-[#0071e3]/10", border: "border-[#0071e3]/20" },
+    { text: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" }
+  ];
 
   return (
-    <section className="w-full my-16 py-16 px-6 sm:px-10 rounded-[32px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617]/70">
+    <section className="w-full my-16 py-16 px-6 sm:px-10 rounded-[32px] border border-black/[0.06] dark:border-white/[0.08] bg-surface/70">
       
       {/* Header Container */}
       <div className="max-w-2xl mx-auto text-center space-y-3 mb-12">
-        <span className="apple-badge">
+        <span className="theme-pill-indigo">
           Internal Innovation
         </span>
 
@@ -27,15 +32,16 @@ export default function EditableLabsSection() {
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
         {LABS_PROJECTS.map((project, idx) => {
           const Icon = LAB_ICONS[idx] || Code2;
+          const theme = LAB_THEMES[idx] || LAB_THEMES[0];
 
           return (
             <article
               key={project.id}
-              className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#1d1d1f] flex flex-col justify-between hover:shadow-lg hover:scale-[1.01] transition-all duration-300"
+              className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#151924] flex flex-col justify-between hover:shadow-lg hover:scale-[1.01] transition-all duration-300"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                  <div className={`w-9 h-9 rounded-full ${theme.bg} flex items-center justify-center ${theme.text} border ${theme.border}`}>
                     <Icon size={18} />
                   </div>
                   <span className="text-[11px] px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-muted font-medium">
@@ -44,7 +50,7 @@ export default function EditableLabsSection() {
                 </div>
 
                 <div>
-                  <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                  <span className={`text-xs font-semibold ${theme.text} uppercase tracking-wider block`}>
                     {project.category}
                   </span>
                   <h3 className="text-lg font-semibold text-ink leading-snug mt-1">

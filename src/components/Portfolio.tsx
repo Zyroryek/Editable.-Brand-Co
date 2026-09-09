@@ -62,11 +62,13 @@ interface PortfolioCardProps {
 }
 
 const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
+  const isBrand = project.category === "logo";
+
   return (
-    <div className="group bg-white dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] rounded-[20px] overflow-hidden hover:shadow-lg hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between h-full">
+    <div className="group bg-white dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-[#0071e3]/30 dark:hover:border-[#0071e3]/30 rounded-[20px] overflow-hidden hover:shadow-lg hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between h-full">
       
       {/* Image Viewport - Sleeker aspect ratio for compact 2-in-a-line layout */}
-      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f5f5f7] dark:bg-[#1d1d1f] border-b border-black/[0.04] dark:border-white/[0.06]">
+      <div className="relative w-full aspect-[16/10] overflow-hidden bg-surface dark:bg-[#181d2a] border-b border-black/[0.04] dark:border-white/[0.06]">
         <img
           src={project.image}
           alt={project.title}
@@ -77,7 +79,11 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
           }}
         />
         <div className="absolute top-2.5 left-2.5">
-          <span className="text-[10px] font-medium bg-white/85 dark:bg-black/75 backdrop-blur-md text-neutral-800 dark:text-neutral-200 px-2.5 py-0.5 rounded-full border border-black/5 dark:border-white/10 shadow-2xs">
+          <span className={`text-[10px] font-medium backdrop-blur-md px-2.5 py-0.5 rounded-full border shadow-2xs ${
+            isBrand
+              ? "bg-blue-50/90 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200/60 dark:border-blue-800/40"
+              : "bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200/60 dark:border-indigo-800/40"
+          }`}>
             {project.categoryLabel}
           </span>
         </div>
@@ -123,7 +129,7 @@ export default function Portfolio() {
       {/* Top Header */}
       <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="apple-badge mb-2">
+          <span className="theme-pill-azure mb-2">
             Selected Artifacts
           </span>
           <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-ink">

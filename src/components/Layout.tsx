@@ -85,7 +85,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navLinks = [
     { to: "/", label: "Home" },
-    { to: "/#portfolio-section", label: "Work" },
     { to: "/packages", label: "Services & Packages" },
     { to: "/about", label: "About" },
     { to: "/internship", label: "Internship" },
@@ -366,21 +365,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
 
-            {/* Column 2: Studio & Work */}
+            {/* Column 2: Studio */}
             <div className="space-y-3">
               <h3 className="text-[12px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                Studio &amp; Work
+                Studio
               </h3>
               <ul className="space-y-2 text-[12px]">
                 <li>
                   <Link to="/about" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
                     About Editable
                   </Link>
-                </li>
-                <li>
-                  <a href="/#portfolio-section" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Selected Artifacts
-                  </a>
                 </li>
                 <li>
                   <Link to="/profile" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">

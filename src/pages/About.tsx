@@ -27,7 +27,7 @@ export default function About() {
         
         {/* Apple Hero Section */}
         <div className="mb-16 text-center max-w-3xl mx-auto space-y-4">
-          <span className="apple-badge">
+          <span className="theme-pill-azure">
             Studio Story &amp; Philosophy
           </span>
 
@@ -68,44 +68,52 @@ export default function About() {
             </p>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] space-y-2">
-                <div className="flex items-center gap-2.5 text-[#0071e3]">
-                  <Palette size={18} />
-                  <span className="font-semibold text-sm text-ink">Brand Architecture &amp; Identity</span>
+              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
+                <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-[#0071e3] flex items-center justify-center">
+                  <Palette size={16} />
                 </div>
-                <p className="text-xs text-muted leading-relaxed">
-                  Logomarks, design tokens, typography scales, and modular color palettes built for digital scalability.
-                </p>
+                <div>
+                  <h3 className="font-semibold text-sm text-ink">Brand Architecture &amp; Identity</h3>
+                  <p className="text-xs text-muted leading-relaxed mt-1">
+                    Logomarks, design tokens, typography scales, and modular color palettes built for digital scalability.
+                  </p>
+                </div>
               </div>
 
-              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] space-y-2">
-                <div className="flex items-center gap-2.5 text-[#0071e3]">
-                  <Rocket size={18} />
-                  <span className="font-semibold text-sm text-ink">High-Speed Web Platforms</span>
+              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <Rocket size={16} />
                 </div>
-                <p className="text-xs text-muted leading-relaxed">
-                  Production React, TypeScript, and modern styling engineered for fast load speeds and seamless conversions.
-                </p>
+                <div>
+                  <h3 className="font-semibold text-sm text-ink">High-Speed Web Platforms</h3>
+                  <p className="text-xs text-muted leading-relaxed mt-1">
+                    Production React, TypeScript, and modern styling engineered for fast load speeds and seamless conversions.
+                  </p>
+                </div>
               </div>
 
-              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] space-y-2">
-                <div className="flex items-center gap-2.5 text-[#0071e3]">
-                  <Users size={18} />
-                  <span className="font-semibold text-sm text-ink">UI/UX &amp; Product Sprints</span>
+              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <Users size={16} />
                 </div>
-                <p className="text-xs text-muted leading-relaxed">
-                  Deep customer journey mapping, wireframing, high-fidelity prototypes, and component library design.
-                </p>
+                <div>
+                  <h3 className="font-semibold text-sm text-ink">UI/UX &amp; Product Sprints</h3>
+                  <p className="text-xs text-muted leading-relaxed mt-1">
+                    Deep customer journey mapping, wireframing, high-fidelity prototypes, and component library design.
+                  </p>
+                </div>
               </div>
 
-              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] space-y-2">
-                <div className="flex items-center gap-2.5 text-[#0071e3]">
-                  <Target size={18} />
-                  <span className="font-semibold text-sm text-ink">Editable Care Retainers</span>
+              <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <Target size={16} />
                 </div>
-                <p className="text-xs text-muted leading-relaxed">
-                  Continuous monthly design improvements, new feature landing pages, and rapid UX iterations on tap.
-                </p>
+                <div>
+                  <h3 className="font-semibold text-sm text-ink">Editable Care Retainers</h3>
+                  <p className="text-xs text-muted leading-relaxed mt-1">
+                    Continuous monthly design improvements, new feature landing pages, and rapid UX iterations on tap.
+                  </p>
+                </div>
               </div>
             </div>
           </Section>

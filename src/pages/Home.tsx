@@ -19,7 +19,6 @@ import {
   Users,
   Code2
 } from "lucide-react";
-import Portfolio from "../components/Portfolio";
 import { PRODUCTIZED_SPRINTS, SPECIALIZED_OFFERINGS, EDITABLE_CARE_TIERS } from "../data/studioData";
 import heroDeskWorkspace from "../assets/images/hero_desk_workspace_1786799868803.jpg";
 
@@ -33,43 +32,49 @@ const FEATURED_ENGAGEMENTS = [
   EDITABLE_CARE_TIERS[1], // Growth Care (Recurring)
 ];
 
-// Apple-style capability tiles
+// Apple-style capability tiles with subtle, professional theme color accents
 const QUICK_TILES = [
   {
     icon: Rocket,
     title: "Startup Launch Kit",
     desc: "Complete 0-to-1 brand & web platform",
-    link: "/contact?package=startup-launch-kit"
+    link: "/contact?package=startup-launch-kit",
+    iconStyle: "bg-blue-500/[0.08] text-[#0071e3] group-hover:bg-[#0071e3] group-hover:text-white border border-blue-500/10"
   },
   {
     icon: Palette,
     title: "Brand Starter",
     desc: "Logo, typography & visual token system",
-    link: "/contact?package=brand-starter"
+    link: "/contact?package=brand-starter",
+    iconStyle: "bg-amber-500/[0.08] text-amber-600 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-white border border-amber-500/10"
   },
   {
     icon: Laptop,
     title: "Digital Web Launch",
     desc: "High-performance marketing & product sites",
-    link: "/contact?package=digital-web-sprint"
+    link: "/contact?package=digital-web-sprint",
+    iconStyle: "bg-indigo-500/[0.08] text-indigo-600 dark:text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white border border-indigo-500/10"
   },
   {
     icon: Layers,
     title: "Product & SaaS UI/UX",
     desc: "Application design systems & prototypes",
-    link: "/contact?package=saas-ui-ux-sprint"
+    link: "/contact?package=saas-ui-ux-sprint",
+    iconStyle: "bg-sky-500/[0.08] text-sky-600 dark:text-sky-400 group-hover:bg-sky-500 group-hover:text-white border border-sky-500/10"
   },
   {
     icon: Zap,
     title: "48-Hour UX Audit",
     desc: "Rapid conversion teardown & roadmap",
-    link: "/contact?package=ux-audit"
+    link: "/contact?package=ux-audit",
+    iconStyle: "bg-orange-500/[0.08] text-orange-600 dark:text-orange-400 group-hover:bg-orange-500 group-hover:text-white border border-orange-500/10"
   },
   {
     icon: ShieldCheck,
     title: "Editable Care",
     desc: "Dedicated monthly design & code retainer",
-    link: "/packages"
+    link: "/packages",
+    iconStyle: "bg-emerald-500/[0.08] text-emerald-600 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white border border-emerald-500/10"
   }
 ];
 
@@ -88,7 +93,7 @@ export default function Home() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="mb-3"
           >
-            <span className="text-xs sm:text-sm font-semibold tracking-tight text-neutral-500 dark:text-neutral-400">
+            <span className="theme-pill-azure">
               Creative Technology Studio
             </span>
           </motion.div>
@@ -136,23 +141,23 @@ export default function Home() {
             </Link>
           </motion.div>
 
-          {/* Micro Specs Ribbon */}
+          {/* Micro Specs Ribbon with thematic subtle tints */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-400 font-normal"
+            className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-normal"
           >
-            <div className="flex items-center gap-1.5">
-              <Clock size={13} className="text-[#0071e3]" />
+            <div className="theme-pill-amber">
+              <Clock size={13} className="text-amber-600 dark:text-amber-400" />
               <span>2–4 Week Turnarounds</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="theme-pill-azure">
               <ShieldCheck size={13} className="text-[#0071e3]" />
               <span>Fixed-Price Guarantee</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-[#0071e3]" />
+            <div className="theme-pill-sage">
+              <CheckCircle2 size={13} className="text-emerald-600 dark:text-emerald-400" />
               <span>100% Commercial IP Ownership</span>
             </div>
           </motion.div>
@@ -180,8 +185,8 @@ export default function Home() {
               />
               
               {/* Apple Glass Bottom Ribbon */}
-              <div className="p-4 sm:p-5 bg-white/80 dark:bg-[#161617]/80 backdrop-blur-xl border-t border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center text-xs">
-                <div className="flex items-center gap-2 font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
+              <div className="p-4 sm:p-5 bg-white/85 dark:bg-[#121722]/85 backdrop-blur-xl border-t border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center text-xs">
+                <div className="flex items-center gap-2 font-medium text-[#1a1d20] dark:text-[#f0f3f6]">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span>Production Design &amp; Web Engine</span>
                 </div>
@@ -195,7 +200,7 @@ export default function Home() {
         </section>
 
         {/* 2. SIGNATURE APPLE QUICK CAPABILITY TILES */}
-        <section className="py-12 bg-[#f5f5f7] dark:bg-[#161617]/60 border-y border-black/[0.06] dark:border-white/[0.08]">
+        <section className="py-12 bg-surface/70 border-y border-black/[0.06] dark:border-white/[0.08]">
           <div className="max-w-[1024px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {QUICK_TILES.map((tile, i) => {
@@ -204,11 +209,11 @@ export default function Home() {
                   <Link
                     key={i}
                     to={tile.link}
-                    className="p-5 bg-white dark:bg-[#1d1d1f] rounded-[20px] border border-black/[0.04] dark:border-white/[0.06] hover:shadow-md hover:scale-[1.02] transition-all group flex flex-col justify-between"
+                    className="p-5 bg-white dark:bg-[#151924] rounded-[20px] border border-black/[0.05] dark:border-white/[0.07] hover:shadow-md hover:scale-[1.02] transition-all group flex flex-col justify-between"
                   >
                     <div className="space-y-2.5">
-                      <div className="w-9 h-9 rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] flex items-center justify-center text-[#0071e3] group-hover:bg-[#0071e3] group-hover:text-white transition-colors">
-                        <IconComponent size={18} />
+                      <div className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${tile.iconStyle}`}>
+                        <IconComponent size={17} />
                       </div>
                       <h3 className="text-xs font-semibold text-ink leading-tight">
                         {tile.title}
@@ -228,15 +233,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. SELECTED WORK SHOWCASE */}
-        <div id="portfolio-section" className="py-8">
-          <Portfolio />
-        </div>
-
-        {/* 3.5 ABOUT THE STUDIO / COMPANY SPOTLIGHT */}
+        {/* 3. ABOUT THE STUDIO / COMPANY SPOTLIGHT */}
         <section className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] max-w-[1024px] mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="apple-badge">
+            <span className="theme-pill-azure">
               About The Studio
             </span>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
@@ -247,15 +247,15 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Company Bento Grid */}
+          {/* Company Bento Grid with subtle thematic tints */}
           <div className="space-y-4">
             
             {/* Top Row: Main Ethos Card & Quick Studio Metrics */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Main Ethos Card */}
-              <div className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-gradient-to-br from-blue-50/40 via-surface to-indigo-50/25 dark:from-[#0d1527]/50 dark:via-[#131926] dark:to-[#0c121e] border border-blue-100/60 dark:border-blue-900/30 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center border border-[#0071e3]/15">
                     <Building2 size={20} />
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
@@ -284,7 +284,7 @@ export default function Home() {
               </div>
 
               {/* Studio Key Metrics Card */}
-              <div className="p-8 sm:p-10 rounded-[28px] bg-white dark:bg-[#1c1c1e] border border-black/[0.06] dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-6">
+              <div className="p-8 sm:p-10 rounded-[28px] bg-white dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-1">
                     Studio Vital Stats
@@ -296,11 +296,11 @@ export default function Home() {
 
                 <div className="grid grid-cols-2 gap-4 divide-y sm:divide-y-0 divide-black/[0.06] dark:divide-white/[0.08]">
                   <div>
-                    <span className="text-2xl sm:text-3xl font-semibold text-ink block font-mono">2–4 Wks</span>
+                    <span className="text-2xl sm:text-3xl font-semibold text-amber-600 dark:text-amber-400 block font-mono">2–4 Wks</span>
                     <span className="text-xs text-muted block mt-0.5">Average sprint turnaround</span>
                   </div>
                   <div>
-                    <span className="text-2xl sm:text-3xl font-semibold text-[#0071e3] block font-mono">100%</span>
+                    <span className="text-2xl sm:text-3xl font-semibold text-[#0071e3] dark:text-[#2997ff] block font-mono">100%</span>
                     <span className="text-xs text-muted block mt-0.5">Commercial IP transferred</span>
                   </div>
                   <div className="pt-3 sm:pt-0">
@@ -319,11 +319,11 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               
               {/* Pillar 1 */}
-              <div className="p-7 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+              <div className="p-7 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-3 group">
+                <div className="w-9 h-9 rounded-full bg-indigo-500/[0.1] text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/15">
                   <Users size={18} />
                 </div>
-                <h4 className="text-base font-semibold text-ink">
+                <h4 className="text-base font-semibold text-ink group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   Direct Founder Access
                 </h4>
                 <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
@@ -332,11 +332,11 @@ export default function Home() {
               </div>
 
               {/* Pillar 2 */}
-              <div className="p-7 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+              <div className="p-7 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-blue-500/30 transition-all space-y-3 group">
+                <div className="w-9 h-9 rounded-full bg-blue-500/[0.1] text-[#0071e3] dark:text-[#2997ff] flex items-center justify-center border border-blue-500/15">
                   <Code2 size={18} />
                 </div>
-                <h4 className="text-base font-semibold text-ink">
+                <h4 className="text-base font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
                   Code &amp; Canvas Harmony
                 </h4>
                 <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
@@ -345,11 +345,11 @@ export default function Home() {
               </div>
 
               {/* Pillar 3 */}
-              <div className="p-7 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
-                <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+              <div className="p-7 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-emerald-500/30 transition-all space-y-3 group">
+                <div className="w-9 h-9 rounded-full bg-emerald-500/[0.1] text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/15">
                   <ShieldCheck size={18} />
                 </div>
-                <h4 className="text-base font-semibold text-ink">
+                <h4 className="text-base font-semibold text-ink group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                   Full IP Ownership
                 </h4>
                 <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
@@ -366,7 +366,7 @@ export default function Home() {
         <section className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] max-w-[1024px] mx-auto px-4 sm:px-6">
           
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="apple-badge">
+            <span className="theme-pill-indigo">
               Sprint Lineup
             </span>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
@@ -383,8 +383,8 @@ export default function Home() {
                 key={pkg.id}
                 className={`p-7 rounded-[28px] flex flex-col justify-between transition-all ${
                   pkg.isFeatured
-                    ? "bg-white dark:bg-[#1c1c1e] border-2 border-[#0071e3] shadow-lg relative"
-                    : "bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] hover:shadow-md"
+                    ? "bg-white dark:bg-[#151924] border-2 border-[#0071e3] shadow-md shadow-blue-500/[0.08] relative"
+                    : "bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:shadow-md"
                 }`}
               >
                 <div className="space-y-4">
@@ -397,11 +397,12 @@ export default function Home() {
                           {pkg.badge.split("•")[0]}
                         </span>
                       )}
-                      <span className="text-xs text-muted">
-                        {pkg.turnaround}
+                      <span className="text-xs text-muted flex items-center gap-1">
+                        <Clock size={12} className="text-neutral-400" />
+                        <span>{pkg.turnaround}</span>
                       </span>
                     </div>
-                    <span className="text-base font-semibold text-ink">
+                    <span className="text-base font-semibold text-ink font-mono">
                       {pkg.price}{pkg.pricePeriod || ""}
                     </span>
                   </div>
@@ -462,8 +463,8 @@ export default function Home() {
         </section>
 
         {/* 5. CINEMATIC APPLE KEYNOTE BANNER */}
-        <section className="py-24 bg-black text-white border-y border-neutral-900 relative overflow-hidden">
-          <div className="absolute inset-0 bg-radial from-neutral-800/30 to-transparent pointer-events-none" />
+        <section className="py-24 bg-gradient-to-b from-[#0a0d16] via-[#06080e] to-[#020306] text-white border-y border-neutral-800/80 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,113,227,0.12),transparent_70%)] pointer-events-none" />
           <div className="max-w-[1024px] mx-auto px-4 sm:px-6 text-center space-y-6 relative z-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 block">
               Studio Manifesto
@@ -474,7 +475,7 @@ export default function Home() {
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/about"
-                className="apple-pill-btn text-sm px-6 py-2.5 font-normal"
+                className="apple-pill-btn text-sm px-6 py-2.5 font-normal shadow-lg shadow-blue-600/20"
               >
                 <span>Read our studio manifesto</span>
                 <ArrowRight size={14} />
@@ -487,7 +488,7 @@ export default function Home() {
         <section className="py-24 max-w-[1024px] mx-auto px-4 sm:px-6">
           
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="apple-badge">
+            <span className="theme-pill-sage">
               The Editable Advantage
             </span>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
@@ -500,11 +501,11 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
-            <div className="p-8 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
-              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 text-ink flex items-center justify-center font-semibold text-sm">
+            <div className="p-8 rounded-[28px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-blue-500/20 transition-all space-y-3 group">
+              <div className="w-10 h-10 rounded-full bg-blue-500/[0.08] text-[#0071e3] dark:text-[#2997ff] border border-blue-500/15 flex items-center justify-center font-semibold text-sm">
                 01
               </div>
-              <h3 className="text-xl font-semibold text-ink">
+              <h3 className="text-xl font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
                 Strategic Minimalism
               </h3>
               <p className="text-xs sm:text-sm text-muted leading-relaxed">
@@ -512,11 +513,11 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="p-8 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
-              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 text-ink flex items-center justify-center font-semibold text-sm">
+            <div className="p-8 rounded-[28px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-indigo-500/20 transition-all space-y-3 group">
+              <div className="w-10 h-10 rounded-full bg-indigo-500/[0.08] text-indigo-600 dark:text-indigo-400 border border-indigo-500/15 flex items-center justify-center font-semibold text-sm">
                 02
               </div>
-              <h3 className="text-xl font-semibold text-ink">
+              <h3 className="text-xl font-semibold text-ink group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                 High-Converting UI/UX
               </h3>
               <p className="text-xs sm:text-sm text-muted leading-relaxed">
@@ -524,11 +525,11 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="p-8 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
-              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 text-ink flex items-center justify-center font-semibold text-sm">
+            <div className="p-8 rounded-[28px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-amber-500/20 transition-all space-y-3 group">
+              <div className="w-10 h-10 rounded-full bg-amber-500/[0.08] text-amber-600 dark:text-amber-400 border border-amber-500/15 flex items-center justify-center font-semibold text-sm">
                 03
               </div>
-              <h3 className="text-xl font-semibold text-ink">
+              <h3 className="text-xl font-semibold text-ink group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
                 Rapid Sprint Velocity
               </h3>
               <p className="text-xs sm:text-sm text-muted leading-relaxed">

@@ -11,17 +11,26 @@ const STEP_ICONS = [
   Sparkles     // 05 Launch & Care
 ];
 
+const STEP_THEMES = [
+  { text: "text-amber-600 dark:text-amber-400", bg: "bg-amber-500/10", border: "border-amber-500/20" },
+  { text: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20" },
+  { text: "text-[#0071e3] dark:text-[#2997ff]", bg: "bg-[#0071e3]/10", border: "border-[#0071e3]/20" },
+  { text: "text-sky-600 dark:text-sky-400", bg: "bg-sky-500/10", border: "border-sky-500/20" },
+  { text: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" }
+];
+
 export default function BrandToWebsiteSystem() {
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
   const activeStep = BRAND_TO_WEBSITE_SYSTEM[activeStepIndex];
   const Icon = STEP_ICONS[activeStepIndex] || Sparkles;
+  const currentTheme = STEP_THEMES[activeStepIndex] || STEP_THEMES[0];
 
   return (
-    <section className="w-full my-16 py-16 px-6 sm:px-10 rounded-[32px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617]/70">
+    <section className="w-full my-16 py-16 px-6 sm:px-10 rounded-[32px] border border-black/[0.06] dark:border-white/[0.08] bg-surface/70">
       
       {/* Header & Framework Intro */}
       <div className="max-w-2xl mx-auto text-center space-y-3 mb-12">
-        <span className="apple-badge">
+        <span className="theme-pill-azure">
           Proprietary Process
         </span>
 
@@ -40,6 +49,7 @@ export default function BrandToWebsiteSystem() {
           {BRAND_TO_WEBSITE_SYSTEM.map((step, idx) => {
             const StepIcon = STEP_ICONS[idx] || Sparkles;
             const isActive = activeStepIndex === idx;
+            const stepTheme = STEP_THEMES[idx];
 
             return (
               <button
@@ -52,10 +62,10 @@ export default function BrandToWebsiteSystem() {
                 }`}
               >
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className={`text-[11px] font-semibold ${isActive ? "text-[#0071e3]" : "text-neutral-400"}`}>
+                  <span className={`text-[11px] font-semibold ${isActive ? stepTheme.text : "text-neutral-400"}`}>
                     0{idx + 1}
                   </span>
-                  <StepIcon size={14} className={isActive ? "text-[#0071e3]" : "text-neutral-400"} />
+                  <StepIcon size={14} className={isActive ? stepTheme.text : "text-neutral-400"} />
                 </div>
                 <div className="text-xs font-medium truncate">
                   {step.title}
@@ -75,14 +85,14 @@ export default function BrandToWebsiteSystem() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="p-8 sm:p-10 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#1d1d1f] shadow-sm"
+            className="p-8 sm:p-10 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#151924] shadow-sm"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
               {/* Left Column: Number & Description */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                  <div className={`w-10 h-10 rounded-full ${currentTheme.bg} ${currentTheme.text} flex items-center justify-center border ${currentTheme.border}`}>
                     <Icon size={18} />
                   </div>
                   <div>
@@ -101,7 +111,7 @@ export default function BrandToWebsiteSystem() {
               </div>
 
               {/* Right Column: Key Deliverables Checklist */}
-              <div className="lg:col-span-5 p-6 rounded-[20px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.06]">
+              <div className="lg:col-span-5 p-6 rounded-[20px] bg-surface dark:bg-[#181d2a] border border-black/[0.04] dark:border-white/[0.06]">
                 <span className="text-xs font-semibold text-ink block mb-3 uppercase tracking-wider">
                   Phase Outputs
                 </span>
