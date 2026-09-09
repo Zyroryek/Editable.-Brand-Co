@@ -99,7 +99,7 @@ export default function Profile() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-28 md:pt-36 pb-24 max-w-[1024px] mx-auto px-4 sm:px-6">
+      <div className="min-h-screen pt-28 md:pt-36 pb-24 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6 mb-12 border-b border-black/[0.06] dark:border-white/[0.08] pb-8">
           <div className="space-y-2">
             <span className="apple-badge">

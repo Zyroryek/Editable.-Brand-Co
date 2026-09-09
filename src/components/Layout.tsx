@@ -1,14 +1,29 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X, Moon, Sun, Volume2, VolumeX, ArrowUpRight, ArrowRight, Shield, ChevronRight } from "lucide-react";
+import {
+  Menu,
+  X,
+  Moon,
+  Sun,
+  Volume2,
+  VolumeX,
+  ArrowUpRight,
+  ArrowRight,
+  Shield,
+  ChevronRight,
+  Search,
+  ArrowUp
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import Lenis from "lenis";
 import Magnetic from "./Magnetic";
 import { playNavigationSound, getSoundEnabled, setSoundEnabled } from "../lib/audio";
+import QuickSearchModal from "./QuickSearchModal";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
   const [soundEnabled, setSoundEnabledState] = useState(getSoundEnabled());
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -61,10 +76,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
     lenis.on("scroll", handleScroll);
 
+    // Cmd+K shortcut
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
       lenis.destroy();
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  const scrollToTop = () => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   useEffect(() => {
     if (theme === "dark") {
@@ -94,6 +127,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="relative min-h-screen bg-bg text-ink flex flex-col font-sans transition-colors duration-300">
+      {/* Quick Search Spotlight Modal */}
+      <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+
       {/* Subtle Top Scroll Progress Line */}
       <motion.div
         className="fixed top-0 left-0 h-[2px] z-[100] origin-left bg-accent"
@@ -101,30 +137,32 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       />
 
       {/* Modern Apple-style Frosted Global Navigation Bar */}
-      <header className="sticky top-0 z-50 w-full bg-white/80 dark:bg-black/80 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.08] transition-colors">
-        <div className="max-w-[1024px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#07090e]/80 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/[0.08] transition-colors">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-14 flex items-center justify-between gap-4">
           
           {/* Left: Apple-Style Brand Mark */}
-          <Link
-            to="/"
-            onClick={playNavigationSound}
-            className="flex items-center gap-2 text-ink hover:opacity-75 transition-opacity group shrink-0"
-            title="Editable Creative Studio - Home"
-          >
-            <div className="w-5 h-5 rounded-[6px] overflow-hidden bg-black dark:bg-white flex items-center justify-center shrink-0 shadow-xs">
-              <img
-                src="/logo.jpg"
-                alt="Editable"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <span className="font-semibold text-sm tracking-tight text-ink font-sans">
-              Editable
-            </span>
-          </Link>
+          <div className="flex items-center justify-start flex-1 min-w-0">
+            <Link
+              to="/"
+              onClick={playNavigationSound}
+              className="flex items-center gap-2.5 text-ink hover:opacity-80 transition-opacity group shrink-0"
+              title="Editable Creative Studio - Home"
+            >
+              <div className="w-6 h-6 rounded-[7px] overflow-hidden bg-black dark:bg-white flex items-center justify-center shrink-0 shadow-xs ring-1 ring-black/10 dark:ring-white/20">
+                <img
+                  src="/logo.jpg"
+                  alt="Editable"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <span className="font-semibold text-sm tracking-tight text-ink font-sans">
+                Editable
+              </span>
+            </Link>
+          </div>
 
           {/* Centered Apple-Style Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-7">
+          <nav className="hidden md:flex items-center justify-center gap-6 lg:gap-8 flex-shrink-0">
             {navLinks.map((link) => {
               const isHash = link.to.includes("#");
               const isActive = !isHash && location.pathname === link.to;
@@ -135,7 +173,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     key={link.label}
                     href={link.to}
                     onClick={playNavigationSound}
-                    className="text-[12px] font-normal text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors"
+                    className="text-[13px] font-normal text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -148,7 +186,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   to={link.to}
                   onClick={playNavigationSound}
                   className={cn(
-                    "text-[12px] transition-colors relative py-1",
+                    "text-[13px] transition-colors relative py-1",
                     isActive
                       ? "text-ink dark:text-white font-medium"
                       : "text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white"
@@ -166,8 +204,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          {/* Right Controls: Theme, Audio, Admin, CTA Pill */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right Controls: Search, Theme, Audio, Admin, CTA Pill */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 flex-1 min-w-0">
+            {/* Quick Search Spotlight Button */}
+            <button
+              onClick={() => setIsSearchOpen(true)}
+              className="px-2.5 py-1 rounded-full text-neutral-500 hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5 cursor-pointer text-xs"
+              title="Quick Search (Cmd+K)"
+            >
+              <Search size={14} />
+              <span className="hidden lg:inline text-[11px] font-mono text-muted">⌘K</span>
+            </button>
+
             <button
               onClick={toggleTheme}
               className="w-7 h-7 flex items-center justify-center rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
@@ -182,7 +230,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={{ duration: 0.15 }}
                   >
-                    <Moon size={13} />
+                    <Moon size={14} />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -192,7 +240,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={{ duration: 0.15 }}
                   >
-                    <Sun size={13} className="text-amber-300" />
+                    <Sun size={14} className="text-amber-300" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -206,7 +254,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               )}
               title={soundEnabled ? "Mute interactive audio" : "Enable interactive audio"}
             >
-              {soundEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
             </button>
 
             {/* Apple Style Blue Pill CTA */}
@@ -308,7 +356,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Modern Apple-style Directory Footer */}
       <footer className="relative pt-12 pb-10 bg-[#f5f5f7] dark:bg-[#161617] text-[#86868b] dark:text-[#a1a1a6] text-[12px] leading-normal border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
-        <div className="max-w-[1024px] mx-auto px-4 sm:px-6">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           
           {/* Apple-style Small Print Footnotes */}
           <div className="pb-6 mb-8 border-b border-black/[0.08] dark:border-white/[0.08] space-y-2 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -505,13 +553,30 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
             {/* Locale Indicator */}
             <div className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors">
-              <span>India</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span>India HQ &bull; Global Delivery</span>
             </div>
 
           </div>
 
         </div>
       </footer>
+
+      {/* Apple / Microsoft Floating Back-to-Top Pill */}
+      <AnimatePresence>
+        {scrollProgress > 0.2 && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 10 }}
+            onClick={scrollToTop}
+            className="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-white/90 dark:bg-[#151924]/90 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] text-muted hover:text-ink shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            title="Back to Top"
+          >
+            <ArrowUp size={16} />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

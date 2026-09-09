@@ -114,7 +114,7 @@ export default function Contact() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-12 sm:pt-16 pb-24 max-w-[1024px] mx-auto px-4 sm:px-6 flex flex-col">
+      <div className="min-h-screen pt-12 sm:pt-16 pb-24 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex flex-col">
         
         {/* Studio Inquiry Apple Header */}
         <header className="mb-14 text-center max-w-2xl mx-auto space-y-4">
@@ -133,7 +133,7 @@ export default function Contact() {
 
         {/* Selected Package Banner */}
         {selectedPackageItem && (
-          <div className="mb-10 max-w-4xl mx-auto w-full p-5 rounded-[20px] border border-[#0071e3]/20 bg-[#0071e3]/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mb-10 max-w-6xl mx-auto w-full p-5 rounded-[20px] border border-[#0071e3]/20 bg-[#0071e3]/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider">
@@ -167,7 +167,7 @@ export default function Contact() {
         )}
 
         {/* Main Grid: Form on Left, Contact info on Right */}
-        <div className="max-w-4xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="max-w-6xl lg:max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Form */}
           <section className="lg:col-span-7 p-8 sm:p-10 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924]">

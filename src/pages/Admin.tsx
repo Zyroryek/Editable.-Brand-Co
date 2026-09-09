@@ -753,7 +753,7 @@ export default function Admin() {
 
   return (
     <PageTransition>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen pt-8 md:pt-12 pb-24">
+      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 min-h-screen pt-8 md:pt-12 pb-24">
         {!currentUser || !adminDetails ? (
           /* Microsoft-Inspired Admin Login Center */
           <div className="max-w-md mx-auto relative z-10 pt-4 sm:pt-8 md:pt-12">

@@ -1,86 +1,92 @@
 import React from "react";
-import { LABS_PROJECTS } from "../data/studioData";
-import { Sparkles, Terminal, Code2, Layers, ChevronRight, Cpu } from "lucide-react";
+import { LABS_PROJECTS, LabProject } from "../data/studioData";
+import { FlaskConical, Sparkles, ArrowRight, ExternalLink } from "lucide-react";
+import { ScrollSection, ScrollTypography, ScrollStaggerGroup } from "./ScrollReveal";
+import { Link } from "react-router-dom";
 
 export default function EditableLabsSection() {
-  const LAB_ICONS = [Sparkles, Layers, Cpu];
-  const LAB_THEMES = [
-    { text: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-500/10", border: "border-indigo-500/20" },
-    { text: "text-[#0071e3] dark:text-[#2997ff]", bg: "bg-[#0071e3]/10", border: "border-[#0071e3]/20" },
-    { text: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-500/10", border: "border-emerald-500/20" }
-  ];
-
   return (
-    <section className="w-full my-16 py-16 px-6 sm:px-10 rounded-[32px] border border-black/[0.06] dark:border-white/[0.08] bg-surface/70">
-      
-      {/* Header Container */}
-      <div className="max-w-2xl mx-auto text-center space-y-3 mb-12">
-        <span className="theme-pill-indigo">
-          Internal Innovation
-        </span>
+    <ScrollSection className="my-16 p-6 sm:p-10 rounded-[28px] bg-surface/70 border border-black/[0.06] dark:border-white/[0.08] backdrop-blur-xl" yOffset={24}>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="theme-pill-amber">
+              <FlaskConical size={12} className="text-amber-600 dark:text-amber-400" />
+              <span>Editable Labs</span>
+            </span>
+            <span className="text-[11px] font-mono text-muted tracking-wide">
+              EXPERIMENTAL R&amp;D
+            </span>
+          </div>
+          <ScrollTypography
+            as="h2"
+            text="Internal Tooling & Experiments"
+            className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink"
+          />
+          <p className="text-xs sm:text-sm text-muted mt-1 max-w-xl font-normal">
+            When we are not building production client software, we invent internal creative software, design token engines, and starter architectures.
+          </p>
+        </div>
 
-        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
-          Editable Labs &amp; Technology R&amp;D
-        </h2>
-
-        <p className="text-sm text-muted max-w-xl mx-auto leading-relaxed">
-          Open-source design toolkits, production design tokens, and web performance experiments crafted by our engineering team.
-        </p>
+        <Link
+          to="/contact?pkg=custom"
+          className="text-xs font-normal text-[#0071e3] hover:underline flex items-center gap-1 self-start sm:self-auto"
+        >
+          <span>Partner on an R&amp;D Project</span>
+          <ArrowRight size={13} />
+        </Link>
       </div>
 
-      {/* 3 Cards Grid */}
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-        {LABS_PROJECTS.map((project, idx) => {
-          const Icon = LAB_ICONS[idx] || Code2;
-          const theme = LAB_THEMES[idx] || LAB_THEMES[0];
+      <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-4" staggerDelay={0.06}>
+        {LABS_PROJECTS.map((project: LabProject) => (
+          <div
+            key={project.id}
+            className="p-5 sm:p-6 rounded-[22px] bg-white dark:bg-[#151924] border border-black/[0.05] dark:border-white/[0.07] hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono font-medium text-muted uppercase tracking-wider">
+                  {project.category}
+                </span>
+                <span className="theme-pill-azure text-[10px] py-0.5 px-2">
+                  {project.status}
+                </span>
+              </div>
 
-          return (
-            <article
-              key={project.id}
-              className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#151924] flex flex-col justify-between hover:shadow-lg hover:scale-[1.01] transition-all duration-300"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className={`w-9 h-9 rounded-full ${theme.bg} flex items-center justify-center ${theme.text} border ${theme.border}`}>
-                    <Icon size={18} />
-                  </div>
-                  <span className="text-[11px] px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-muted font-medium">
-                    {project.status}
-                  </span>
-                </div>
-
-                <div>
-                  <span className={`text-xs font-semibold ${theme.text} uppercase tracking-wider block`}>
-                    {project.category}
-                  </span>
-                  <h3 className="text-lg font-semibold text-ink leading-snug mt-1">
-                    {project.title}
-                  </h3>
-                </div>
-
-                <p className="text-xs text-muted leading-relaxed">
+              <div>
+                <h3 className="text-sm sm:text-base font-semibold text-ink leading-snug">
+                  {project.title}
+                </h3>
+                <p className="text-xs text-muted leading-relaxed mt-2 font-normal">
                   {project.tagline}
                 </p>
               </div>
 
-              <div className="pt-5 mt-5 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.map((t, i) => (
-                    <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-black/[0.04] dark:bg-white/[0.08] text-muted font-normal">
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-xs text-[#0071e3] font-normal flex items-center gap-0.5 hover:underline cursor-pointer">
-                  <span>Explore</span>
-                  <ChevronRight size={13} />
-                </span>
+              <div className="flex flex-wrap gap-1.5 pt-2">
+                {project.tags.map((t, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2 py-0.5 rounded-[8px] bg-black/[0.03] dark:bg-white/[0.04] text-[10px] text-muted font-normal"
+                  >
+                    {t}
+                  </span>
+                ))}
               </div>
-            </article>
-          );
-        })}
-      </div>
+            </div>
 
-    </section>
+            <div className="mt-5 pt-3.5 border-t border-black/[0.05] dark:border-white/[0.05] flex items-center justify-between text-xs">
+              <span className="text-muted text-[11px]">Lab Prototype</span>
+              <Link
+                to="/contact?pkg=custom"
+                className="text-[#0071e3] font-normal hover:underline flex items-center gap-1"
+              >
+                <span>Request Early Access</span>
+                <ExternalLink size={11} />
+              </Link>
+            </div>
+          </div>
+        ))}
+      </ScrollStaggerGroup>
+    </ScrollSection>
   );
 }

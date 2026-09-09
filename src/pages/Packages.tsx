@@ -19,6 +19,11 @@ import {
   Zap,
   X
 } from "lucide-react";
+import {
+  ScrollSection,
+  ScrollTypography,
+  ScrollStaggerGroup,
+} from "../components/ScrollReveal";
 
 export default function Packages() {
   const [activeTab, setActiveTab] = useState<"sprints" | "specialized" | "care">("sprints");
@@ -69,7 +74,7 @@ export default function Packages() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-12 sm:pt-16 pb-24 max-w-[1120px] mx-auto px-4 sm:px-6 flex flex-col">
+      <div className="min-h-screen pt-12 sm:pt-16 pb-24 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex flex-col">
         
         {/* 1. Apple Header & Overview */}
         <header className="mb-14 text-center max-w-3xl mx-auto space-y-3">
@@ -77,20 +82,27 @@ export default function Packages() {
             Pricing &amp; Engagements
           </span>
 
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.08]">
-            Productized Design &amp; Web Engagements.
-          </h1>
+          <ScrollTypography
+            as="h1"
+            staggerWords
+            text="Productized Design &amp; Web Engagements."
+            className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.08]"
+          />
 
-          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto font-normal">
+          <ScrollTypography
+            as="p"
+            delay={0.12}
+            className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto font-normal"
+          >
             Fixed scope, transparent pricing, and rapid sprint timelines for founders and fast-moving teams. Zero guesswork, zero agency bloat.
-          </p>
+          </ScrollTypography>
         </header>
 
         {/* 2. Process Section */}
         <BrandToWebsiteSystem />
 
         {/* 3. Engagements & Pricing Section */}
-        <section id="engagements" className="mt-8 space-y-10">
+        <ScrollSection id="engagements" className="mt-8 space-y-10" yOffset={24}>
           
           {/* Tabs Bar */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-black/[0.06] dark:border-white/[0.08]">
@@ -132,7 +144,7 @@ export default function Packages() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch" staggerDelay={0.05}>
             {(activeTab === "sprints"
               ? PRODUCTIZED_SPRINTS
               : activeTab === "specialized"
@@ -145,7 +157,7 @@ export default function Packages() {
                 onQuickBook={(pkg) => setQuickBookingPackage(pkg)}
               />
             ))}
-          </div>
+          </ScrollStaggerGroup>
 
           {/* Micro Disclaimer Banner */}
           <div className="p-6 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
@@ -162,7 +174,7 @@ export default function Packages() {
             </Link>
           </div>
 
-        </section>
+        </ScrollSection>
 
         {/* 4. Labs Section */}
         <EditableLabsSection />

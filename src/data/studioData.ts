@@ -282,7 +282,7 @@ export const ALL_PACKAGES: PackageItem[] = [
 
 export function getPackageByParam(param: string | null): PackageItem | undefined {
   if (!param) return undefined;
-  const clean = param.trim().toLowerCase();
+  const clean = param.toLowerCase().trim();
   return ALL_PACKAGES.find(p => 
     p.id.toLowerCase() === clean || 
     p.ctaParam.toLowerCase() === clean ||
@@ -316,3 +316,4 @@ export const LABS_PROJECTS: LabProject[] = [
     tags: ["Full-Stack", "Edge Compute", "Motion React"]
   }
 ];
+

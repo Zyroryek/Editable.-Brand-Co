@@ -21,6 +21,12 @@ import {
 } from "lucide-react";
 import { PRODUCTIZED_SPRINTS, SPECIALIZED_OFFERINGS, EDITABLE_CARE_TIERS } from "../data/studioData";
 import heroDeskWorkspace from "../assets/images/hero_desk_workspace_1786799868803.jpg";
+import {
+  ScrollSection,
+  ScrollTypography,
+  ScrollRevealBox,
+  ScrollStaggerGroup,
+} from "../components/ScrollReveal";
 
 // Selected studio engagements for preview
 const FEATURED_ENGAGEMENTS = [
@@ -84,7 +90,7 @@ export default function Home() {
       <div className="relative w-full">
 
         {/* 1. APPLE KEYNOTE HERO BANNER */}
-        <section className="pt-12 sm:pt-16 md:pt-20 pb-16 max-w-[1024px] mx-auto px-4 sm:px-6 text-center">
+        <section className="pt-12 sm:pt-16 md:pt-20 pb-16 w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
           
           {/* Eyebrow badge */}
           <motion.div
@@ -103,7 +109,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.06] max-w-4xl mx-auto"
+            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.06] max-w-4xl lg:max-w-5xl mx-auto"
           >
             We build iconic brands and digital experiences.
           </motion.h1>
@@ -113,7 +119,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 sm:mt-5 text-lg sm:text-2xl text-muted font-normal leading-relaxed max-w-2xl mx-auto"
+            className="mt-4 sm:mt-5 text-lg sm:text-2xl text-muted font-normal leading-relaxed max-w-2xl lg:max-w-3xl mx-auto"
           >
             Bridging Brand Strategy, Modern Interface Design, High-Speed Code, and Kinetic Motion into one cohesive digital system.
           </motion.p>
@@ -162,36 +168,29 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* Apple Studio Display Showcase Frame */}
+          {/* Studio Workspace Showcase Image */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-12 sm:mt-16 w-full"
+            className="mt-12 sm:mt-16 w-full relative"
           >
-            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] shadow-2xl group">
+            <div className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden border border-black/[0.08] dark:border-white/[0.1] shadow-2xl shadow-black/10 dark:shadow-black/50 bg-black/5 dark:bg-white/5 w-full">
               <img
                 src={heroDeskWorkspace}
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (!target.src.includes("unsplash")) {
-                    target.src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop";
-                  }
-                }}
-                alt="Editable Creative Studio - Modern Workspace"
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.01]"
-                referrerPolicy="no-referrer"
-                loading="eager"
+                alt="Editable Creative Studio Workspace"
+                className="w-full h-[380px] sm:h-[500px] md:h-[620px] lg:h-[720px] xl:h-[820px] object-cover object-center transform hover:scale-[1.01] transition-transform duration-700"
               />
-              
-              {/* Apple Glass Bottom Ribbon */}
-              <div className="p-4 sm:p-5 bg-white/85 dark:bg-[#121722]/85 backdrop-blur-xl border-t border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center text-xs">
-                <div className="flex items-center gap-2 font-medium text-[#1a1d20] dark:text-[#f0f3f6]">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Production Design &amp; Web Engine</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between pointer-events-none text-white">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                  <span className="text-[11px] sm:text-xs font-medium tracking-wide drop-shadow-md">
+                    Editable Creative Studio • Bangalore &amp; Remote Global
+                  </span>
                 </div>
-                <span className="text-neutral-500 dark:text-neutral-400 text-[11px]">
-                  Editable 2026 Edition
+                <span className="hidden sm:inline-block text-[11px] font-mono text-white/80 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                  EST. 2024
                 </span>
               </div>
             </div>
@@ -200,9 +199,9 @@ export default function Home() {
         </section>
 
         {/* 2. SIGNATURE APPLE QUICK CAPABILITY TILES */}
-        <section className="py-12 bg-surface/70 border-y border-black/[0.06] dark:border-white/[0.08]">
-          <div className="max-w-[1024px] mx-auto px-4 sm:px-6">
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <ScrollSection className="py-12 bg-surface/70 border-y border-black/[0.06] dark:border-white/[0.08]" yOffset={20}>
+          <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+            <ScrollStaggerGroup className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 lg:gap-5" staggerDelay={0.05}>
               {QUICK_TILES.map((tile, i) => {
                 const IconComponent = tile.icon;
                 return (
@@ -229,22 +228,29 @@ export default function Home() {
                   </Link>
                 );
               })}
-            </div>
+            </ScrollStaggerGroup>
           </div>
-        </section>
+        </ScrollSection>
 
         {/* 3. ABOUT THE STUDIO / COMPANY SPOTLIGHT */}
-        <section className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] max-w-[1024px] mx-auto px-4 sm:px-6">
+        <ScrollSection className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="theme-pill-azure">
               About The Studio
             </span>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
-              Where bespoke design meets production code.
-            </h2>
-            <p className="text-base text-muted max-w-xl mx-auto font-normal">
+            <ScrollTypography
+              as="h2"
+              staggerWords
+              text="Where bespoke design meets production code."
+              className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink"
+            />
+            <ScrollTypography
+              as="p"
+              delay={0.12}
+              className="text-base text-muted max-w-xl mx-auto font-normal"
+            >
               Editable Creative Studio was founded to eliminate traditional agency bloat. We engineer living brand identities, scalable web architectures, and kinetic digital experiences.
-            </p>
+            </ScrollTypography>
           </div>
 
           {/* Company Bento Grid with subtle thematic tints */}
@@ -253,7 +259,7 @@ export default function Home() {
             {/* Top Row: Main Ethos Card & Quick Studio Metrics */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Main Ethos Card */}
-              <div className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-gradient-to-br from-blue-50/40 via-surface to-indigo-50/25 dark:from-[#0d1527]/50 dark:via-[#131926] dark:to-[#0c121e] border border-blue-100/60 dark:border-blue-900/30 flex flex-col justify-between space-y-6">
+              <ScrollRevealBox delay={0.05} className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-gradient-to-br from-blue-50/40 via-surface to-indigo-50/25 dark:from-[#0d1527]/50 dark:via-[#131926] dark:to-[#0c121e] border border-blue-100/60 dark:border-blue-900/30 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
                   <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center border border-[#0071e3]/15">
                     <Building2 size={20} />
@@ -281,10 +287,10 @@ export default function Home() {
                     Meet the Team &rarr;
                   </Link>
                 </div>
-              </div>
+              </ScrollRevealBox>
 
               {/* Studio Key Metrics Card */}
-              <div className="p-8 sm:p-10 rounded-[28px] bg-white dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-6">
+              <ScrollRevealBox delay={0.12} className="p-8 sm:p-10 rounded-[28px] bg-white dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-6">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-1">
                     Studio Vital Stats
@@ -312,11 +318,11 @@ export default function Home() {
                     <span className="text-xs text-muted block mt-0.5">HQ, serving global clients</span>
                   </div>
                 </div>
-              </div>
+              </ScrollRevealBox>
             </div>
 
             {/* Bottom Row: 3 Core Studio Pillars */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-4" staggerDelay={0.08}>
               
               {/* Pillar 1 */}
               <div className="p-7 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-indigo-500/30 transition-all space-y-3 group">
@@ -357,31 +363,37 @@ export default function Home() {
                 </p>
               </div>
 
-            </div>
+            </ScrollStaggerGroup>
 
           </div>
-        </section>
+        </ScrollSection>
 
         {/* 4. APPLE BENTO LINEUP: PRODUCTIZED SPRINTS */}
-        <section className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] max-w-[1024px] mx-auto px-4 sm:px-6">
-          
+        <ScrollSection className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="theme-pill-indigo">
               Sprint Lineup
             </span>
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
-              Engineered for rapid growth and clear ROI.
-            </h2>
-            <p className="text-base text-muted max-w-xl mx-auto">
+            <ScrollTypography
+              as="h2"
+              staggerWords
+              text="Engineered for rapid growth and clear ROI."
+              className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink"
+            />
+            <ScrollTypography
+              as="p"
+              delay={0.12}
+              className="text-base text-muted max-w-xl mx-auto"
+            >
               Transparent, fixed pricing. Senior hands-on craft. Zero agency retainers.
-            </p>
+            </ScrollTypography>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" staggerDelay={0.08}>
             {FEATURED_ENGAGEMENTS.map((pkg) => (
               <div
                 key={pkg.id}
-                className={`p-7 rounded-[28px] flex flex-col justify-between transition-all ${
+                className={`p-7 sm:p-8 rounded-[28px] flex flex-col justify-between transition-all ${
                   pkg.isFeatured
                     ? "bg-white dark:bg-[#151924] border-2 border-[#0071e3] shadow-md shadow-blue-500/[0.08] relative"
                     : "bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:shadow-md"
@@ -448,9 +460,9 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
+          </ScrollStaggerGroup>
 
-          <div className="mt-12 text-center">
+          <ScrollRevealBox delay={0.2} className="mt-12 text-center">
             <Link
               to="/packages"
               className="apple-link text-base font-medium"
@@ -458,21 +470,24 @@ export default function Home() {
               <span>Compare all sprint scopes and retainer packages</span>
               <ChevronRight size={16} />
             </Link>
-          </div>
+          </ScrollRevealBox>
 
-        </section>
+        </ScrollSection>
 
         {/* 5. CINEMATIC APPLE KEYNOTE BANNER */}
-        <section className="py-24 bg-gradient-to-b from-[#0a0d16] via-[#06080e] to-[#020306] text-white border-y border-neutral-800/80 relative overflow-hidden">
+        <ScrollSection className="py-24 bg-gradient-to-b from-[#0a0d16] via-[#06080e] to-[#020306] text-white border-y border-neutral-800/80 relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,113,227,0.12),transparent_70%)] pointer-events-none" />
-          <div className="max-w-[1024px] mx-auto px-4 sm:px-6 text-center space-y-6 relative z-10">
+          <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 text-center space-y-6 relative z-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 block">
               Studio Manifesto
             </span>
-            <h3 className="text-3xl sm:text-5xl md:text-6xl font-semibold max-w-4xl mx-auto leading-tight tracking-tight text-white">
-              &ldquo;We design digital artifacts that endure. Zero clutter. Zero boilerplate. Just pure intention.&rdquo;
-            </h3>
-            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            <ScrollTypography
+              as="h3"
+              staggerWords
+              text="&ldquo;We design digital artifacts that endure. Zero clutter. Zero boilerplate. Just pure intention.&rdquo;"
+              className="text-3xl sm:text-5xl md:text-6xl font-semibold max-w-4xl mx-auto leading-tight tracking-tight text-white"
+            />
+            <ScrollRevealBox delay={0.25} className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/about"
                 className="apple-pill-btn text-sm px-6 py-2.5 font-normal shadow-lg shadow-blue-600/20"
@@ -480,26 +495,32 @@ export default function Home() {
                 <span>Read our studio manifesto</span>
                 <ArrowRight size={14} />
               </Link>
-            </div>
+            </ScrollRevealBox>
           </div>
-        </section>
+        </ScrollSection>
 
         {/* 6. APPLE VALUE PILLARS (Why Editable) */}
-        <section className="py-24 max-w-[1024px] mx-auto px-4 sm:px-6">
-          
+        <ScrollSection className="py-24 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="theme-pill-sage">
               The Editable Advantage
             </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
-              Why ambitious founders partner with Editable.
-            </h2>
-            <p className="text-base text-muted">
+            <ScrollTypography
+              as="h2"
+              staggerWords
+              text="Why ambitious founders partner with Editable."
+              className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
+            />
+            <ScrollTypography
+              as="p"
+              delay={0.12}
+              className="text-base text-muted"
+            >
               Direct collaboration with senior creative technologists. Zero agency fluff.
-            </p>
+            </ScrollTypography>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8" staggerDelay={0.08}>
             
             <div className="p-8 rounded-[28px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-blue-500/20 transition-all space-y-3 group">
               <div className="w-10 h-10 rounded-full bg-blue-500/[0.08] text-[#0071e3] dark:text-[#2997ff] border border-blue-500/15 flex items-center justify-center font-semibold text-sm">
@@ -537,8 +558,8 @@ export default function Home() {
               </p>
             </div>
 
-          </div>
-        </section>
+          </ScrollStaggerGroup>
+        </ScrollSection>
 
       </div>
     </PageTransition>

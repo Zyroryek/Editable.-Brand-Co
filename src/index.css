@@ -3,27 +3,27 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Display", "SF Pro", "Helvetica Neue", sans-serif;
   --font-serif: "New York", Georgia, serif;
-  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  --font-mono: "SF Mono", "Cascadia Code", Monaco, "Roboto Mono", Consolas, monospace;
   --color-accent: #0071e3;
-  --color-accent-alt: #0077ed;
-  --color-bg: #fafafc;
-  --color-surface: #f4f6f8;
-  --color-surface-hover: #ebeef2;
-  --color-ink: #1a1d20;
-  --color-muted: #6e7681;
-  --color-border: rgba(0, 0, 0, 0.07);
+  --color-accent-alt: #0078d4;
+  --color-bg: #fbfbfd;
+  --color-surface: #f5f5f7;
+  --color-surface-hover: #ebebee;
+  --color-ink: #111418;
+  --color-muted: #64748b;
+  --color-border: rgba(0, 0, 0, 0.08);
 }
 
 .dark {
-  --color-bg: #0b0e14;
-  --color-surface: #121722;
-  --color-surface-hover: #181f2e;
-  --color-ink: #f0f3f6;
-  --color-muted: #8b949e;
-  --color-border: rgba(255, 255, 255, 0.08);
+  --color-bg: #07090e;
+  --color-surface: #0f131c;
+  --color-surface-hover: #161c28;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.09);
 }
 
 @layer base {
@@ -38,18 +38,22 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.3s ease, color 0.3s ease;
-    background-image: radial-gradient(1200px circle at 50% -100px, rgba(0, 113, 227, 0.035), transparent 70%);
+    background-image: 
+      radial-gradient(800px circle at 50% -80px, rgba(0, 113, 227, 0.05), transparent 70%),
+      radial-gradient(600px circle at 85% 300px, rgba(0, 120, 212, 0.03), transparent 60%);
   }
 
   .dark body {
-    background-image: radial-gradient(1200px circle at 50% -100px, rgba(41, 151, 255, 0.05), transparent 70%);
+    background-image: 
+      radial-gradient(900px circle at 50% -80px, rgba(41, 151, 255, 0.07), transparent 75%),
+      radial-gradient(700px circle at 85% 350px, rgba(0, 120, 212, 0.05), transparent 70%);
   }
 
   html, #root {
     @apply bg-bg;
   }
 
-  /* Apple-inspired clean headings system with precise optical metrics */
+  /* Apple & Microsoft typography hierarchy with precise optical tracking */
   h1, h2, h3, h4, h5, h6 {
     @apply font-display text-ink;
     text-rendering: optimizeLegibility;
@@ -57,25 +61,25 @@
 
   h1 {
     font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
 
   h2 {
     font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
 
   h3 {
     font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
   }
 
   h4, h5, h6 {
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.32;
     letter-spacing: -0.01em;
   }
 
@@ -91,11 +95,20 @@
 
 @layer utilities {
   .apple-hero-headline {
-    @apply text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.05] text-ink;
+    @apply text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.03] text-ink;
   }
 
   .apple-subheadline {
     @apply text-lg sm:text-xl md:text-2xl text-muted font-normal leading-relaxed;
+  }
+
+  /* Acrylic / Mica Frosted Materials (Apple & Microsoft Fluent) */
+  .fluent-acrylic {
+    @apply bg-white/80 dark:bg-[#0f131c]/80 backdrop-blur-2xl border border-black/[0.08] dark:border-white/[0.09] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.25)];
+  }
+
+  .fluent-acrylic-subtle {
+    @apply bg-surface/75 backdrop-blur-xl border border-black/[0.06] dark:border-white/[0.08];
   }
 
   .apple-card {
@@ -103,28 +116,32 @@
   }
 
   .apple-card-elevated {
-    @apply bg-white dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] rounded-[28px] shadow-sm hover:shadow-md transition-all duration-300;
+    @apply bg-white dark:bg-[#121622] border border-black/[0.07] dark:border-white/[0.09] rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.35)] transition-all duration-300;
   }
 
   .apple-pill-btn {
-    @apply bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-full px-5 py-2 text-sm font-normal transition-all inline-flex items-center justify-center gap-1.5 shadow-xs cursor-pointer;
+    @apply bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all inline-flex items-center justify-center gap-1.5 shadow-[0_2px_8px_rgba(0,113,227,0.25)] hover:shadow-[0_4px_16px_rgba(0,113,227,0.35)] active:scale-[0.98] cursor-pointer;
   }
 
   .apple-pill-btn-secondary {
-    @apply bg-[#e8e8ed] dark:bg-[#2c2c2e] hover:bg-[#d8d8dd] dark:hover:bg-[#3a3a3c] text-[#1d1d1f] dark:text-[#f5f5f7] rounded-full px-5 py-2 text-sm font-normal transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer;
+    @apply bg-black/[0.05] dark:bg-white/[0.1] hover:bg-black/[0.08] dark:hover:bg-white/[0.15] text-ink rounded-full px-5 py-2.5 text-sm font-medium transition-all inline-flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer border border-black/[0.05] dark:border-white/[0.05];
+  }
+
+  .fluent-btn-primary {
+    @apply bg-[#0078d4] hover:bg-[#106ebe] text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all inline-flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98] cursor-pointer;
   }
 
   .apple-link {
-    @apply text-[#0071e3] hover:underline inline-flex items-center gap-1 text-sm sm:text-base font-normal;
+    @apply text-[#0071e3] dark:text-[#2997ff] hover:underline inline-flex items-center gap-1 text-sm sm:text-base font-normal;
   }
 
   .apple-badge {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-black/[0.04] dark:bg-white/[0.08] text-muted;
   }
 
-  /* Subtle, minimalist theme badges */
+  /* Microsoft & Apple thematic pills */
   .theme-pill-azure {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#0071e3]/[0.08] text-[#0071e3] dark:text-[#2997ff] border border-[#0071e3]/15;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#0071e3]/[0.08] text-[#0071e3] dark:text-[#2997ff] border border-[#0071e3]/18;
   }
 
   .theme-pill-sage {
@@ -138,9 +155,13 @@
   .theme-pill-indigo {
     @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/[0.08] text-indigo-700 dark:text-indigo-400 border border-indigo-500/20;
   }
+
+  .theme-pill-violet {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-purple-500/[0.08] text-purple-700 dark:text-purple-400 border border-purple-500/20;
+  }
 }
 
-/* Hide scrollbars globally while keeping scroll */
+/* Global scrollbar minimalism */
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;

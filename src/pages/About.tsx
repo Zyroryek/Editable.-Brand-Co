@@ -3,27 +3,33 @@ import PageTransition from "../components/PageTransition";
 import { Link } from "react-router-dom";
 import { ChevronRight, Target, Users, Zap, Palette, Rocket, CheckCircle2, ArrowRight } from "lucide-react";
 import { FAQ } from "../components/FAQ";
+import {
+  ScrollSection,
+  ScrollTypography,
+  ScrollStaggerGroup,
+  ScrollRevealBox,
+} from "../components/ScrollReveal";
 
 const Section = ({ title, children, icon: Icon }: { title: string; children: React.ReactNode; icon: any }) => (
-  <div className="border-t border-black/[0.06] dark:border-white/[0.08] pt-12 pb-16">
+  <ScrollSection className="border-t border-black/[0.06] dark:border-white/[0.08] pt-12 pb-16" yOffset={22}>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div className="flex items-center sm:items-start gap-3">
         <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
           <Icon size={18} />
         </div>
-        <h2 className="text-2xl font-semibold text-ink">{title}</h2>
+        <ScrollTypography as="h2" text={title} className="text-2xl font-semibold text-ink" />
       </div>
       <div className="md:col-span-2 text-muted text-sm sm:text-base leading-relaxed space-y-4">
         {children}
       </div>
     </div>
-  </div>
+  </ScrollSection>
 );
 
 export default function About() {
   return (
     <PageTransition>
-      <div className="max-w-[1024px] mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-24">
+      <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 pt-12 sm:pt-16 pb-24">
         
         {/* Apple Hero Section */}
         <div className="mb-16 text-center max-w-3xl mx-auto space-y-4">
@@ -31,15 +37,22 @@ export default function About() {
             Studio Story &amp; Philosophy
           </span>
 
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.08]">
-            Design engineered for enduring value.
-          </h1>
+          <ScrollTypography
+            as="h1"
+            staggerWords
+            text="Design engineered for enduring value."
+            className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.08]"
+          />
 
-          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto font-normal">
+          <ScrollTypography
+            as="p"
+            delay={0.12}
+            className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto font-normal"
+          >
             Editable Creative Studio is a design-led creative technology studio. We specialize in empowering founders, seed startups, and ambitious businesses with high-converting brand identity, scalable web architecture, and kinetic motion.
-          </p>
+          </ScrollTypography>
 
-          <div className="pt-3">
+          <ScrollRevealBox delay={0.2} className="pt-3">
             <Link
               to="/packages"
               className="apple-pill-btn text-sm px-6 py-2.5 font-normal"
@@ -47,7 +60,7 @@ export default function About() {
               <span>Explore Studio Engagements</span>
               <ChevronRight size={14} />
             </Link>
-          </div>
+          </ScrollRevealBox>
         </div>
 
         {/* Content Sections */}
@@ -67,7 +80,7 @@ export default function About() {
               We approach every engagement with holistic craftsmanship across visual systems, code, and storytelling:
             </p>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-5" staggerDelay={0.06}>
               <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
                 <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-[#0071e3] flex items-center justify-center">
                   <Palette size={16} />
@@ -115,12 +128,12 @@ export default function About() {
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollStaggerGroup>
           </Section>
 
           <Section title="Who We Serve" icon={Users}>
             <p className="mb-4">We partner with founders and technical leaders who:</p>
-            <div className="space-y-3">
+            <ScrollStaggerGroup className="space-y-3" staggerDelay={0.05}>
               {[
                 "Are launching a 0-to-1 company and need a definitive brand identity and launch site.",
                 "Have an existing product that requires a modern, minimalist interface redesign.",
@@ -132,7 +145,7 @@ export default function About() {
                   <span>{item}</span>
                 </div>
               ))}
-            </div>
+            </ScrollStaggerGroup>
           </Section>
 
           {/* FAQ Accordion Section */}

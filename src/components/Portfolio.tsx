@@ -125,7 +125,7 @@ export default function Portfolio() {
   });
 
   return (
-    <section id="portfolio-section" className="py-16 max-w-[1024px] mx-auto px-4 sm:px-6">
+    <section id="portfolio-section" className="py-16 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
       {/* Top Header */}
       <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -160,7 +160,7 @@ export default function Portfolio() {
       </div>
 
       {/* Grid - 2 per line on desktop/tablet, compact styling */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <motion.div
@@ -178,7 +178,7 @@ export default function Portfolio() {
       </div>
 
       {/* Explore More Link */}
-      <div className="mt-8 text-center sm:text-right max-w-4xl mx-auto">
+      <div className="mt-8 text-center sm:text-right w-full">
         <Link
           to="/packages"
           className="apple-link text-xs sm:text-sm font-normal"

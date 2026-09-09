@@ -156,7 +156,7 @@ export default function Internship() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-8 sm:pt-12 md:pt-16 pb-24 max-w-[1024px] mx-auto px-4 sm:px-6">
+      <div className="min-h-screen pt-8 sm:pt-12 md:pt-16 pb-24 w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
         
         {/* Navigation / Apple Progress Indicator */}
         <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
