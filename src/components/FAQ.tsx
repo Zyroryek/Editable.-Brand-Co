@@ -43,39 +43,39 @@ export function FAQ() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="border-t border-ink/5 pt-12 pb-20 group"
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="border-t border-black/[0.06] dark:border-white/[0.08] pt-14 pb-20"
       id="faq-section"
     >
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
         {/* Title and Intro */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-accent/5 text-accent">
-              <HelpCircle size={24} />
+            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3]">
+              <HelpCircle size={20} />
             </div>
-            <h2 className="text-2xl font-display font-medium">FAQ</h2>
+            <h2 className="text-2xl font-semibold text-ink">Frequently Asked Questions</h2>
           </div>
-          <p className="text-sm opacity-70 leading-relaxed max-w-sm mt-3">
-            Have questions about our process, packages, or custom design templates? Read through our frequently asked questions. Still curious? Contact us anytime.
+          <p className="text-sm text-muted leading-relaxed mt-2">
+            Have questions about our process, packages, or custom design sprints? Read through our answers or connect with our team.
           </p>
         </div>
 
         {/* Accordion List */}
-        <div className="md:col-span-2 space-y-4">
+        <div className="md:col-span-2 space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={index}
-                className="glass-card transition-all duration-300 hover:border-accent/40"
+                className="rounded-[20px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.06] overflow-hidden transition-all duration-200"
               >
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full text-left p-6 md:p-8 flex items-center justify-between gap-4 font-display font-semibold text-lg text-ink hover:text-accent transition-colors focus:outline-none cursor-pointer"
+                  className="w-full text-left p-6 flex items-center justify-between gap-4 font-semibold text-base text-ink hover:text-[#0071e3] transition-colors focus:outline-none cursor-pointer"
                   aria-expanded={isOpen}
                   id={`faq-btn-${index}`}
                 >
@@ -83,9 +83,9 @@ export function FAQ() {
                   <motion.div
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="shrink-0 text-accent bg-accent/10 p-2 rounded-full"
+                    className="shrink-0 text-[#0071e3] bg-black/5 dark:bg-white/10 p-2 rounded-full"
                   >
-                    <ChevronDown size={18} />
+                    <ChevronDown size={16} />
                   </motion.div>
                 </button>
 
@@ -95,10 +95,10 @@ export function FAQ() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-6 md:px-8 md:pb-8 text-sm text-ink/75 leading-relaxed border-t border-ink/5 pt-4">
+                      <div className="px-6 pb-6 text-sm text-muted leading-relaxed border-t border-black/[0.04] dark:border-white/[0.06] pt-4">
                         {faq.answer}
                       </div>
                     </motion.div>

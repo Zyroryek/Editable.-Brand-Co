@@ -149,31 +149,31 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
     if (active && payload && payload.length) {
       const data = payload[0].payload as MonthlyTrendItem;
       return (
-        <div className="p-3.5 rounded-2xl bg-ink text-bg dark:bg-zinc-900 dark:text-white border border-ink/20 dark:border-white/20 shadow-xl backdrop-blur-md text-xs font-mono space-y-2 min-w-[190px]">
-          <div className="flex items-center justify-between border-b border-white/10 pb-1.5 font-bold">
+        <div className="p-3.5 rounded-[18px] bg-white/95 text-neutral-900 dark:bg-[#1c1c1e]/95 dark:text-white border border-black/[0.08] dark:border-white/[0.1] shadow-xl backdrop-blur-xl text-xs space-y-2 min-w-[200px]">
+          <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-1.5 font-medium">
             <span>{data.monthName}</span>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-accent/20 text-accent uppercase font-bold">
-              {data.total} Submissions
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] font-medium">
+              {data.total} Leads
             </span>
           </div>
-          <div className="space-y-1 text-[11px]">
-            <div className="flex justify-between items-center text-emerald-400">
+          <div className="space-y-1.5 text-[11px]">
+            <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400">
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-sm bg-emerald-500 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                 Package Deals:
               </span>
-              <span className="font-bold">{data.packageBookings}</span>
+              <span className="font-semibold">{data.packageBookings}</span>
             </div>
-            <div className="flex justify-between items-center text-amber-400">
+            <div className="flex justify-between items-center text-amber-600 dark:text-amber-400">
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-sm bg-amber-500 inline-block" />
+                <span className="w-2 h-2 rounded-full bg-amber-500 inline-block" />
                 General Inquiries:
               </span>
-              <span className="font-bold">{data.inquiries}</span>
+              <span className="font-semibold">{data.inquiries}</span>
             </div>
-            <div className="flex justify-between items-center text-ink/70 dark:text-white/70 pt-1 border-t border-white/10">
+            <div className="flex justify-between items-center text-neutral-500 dark:text-neutral-400 pt-1.5 border-t border-black/[0.06] dark:border-white/[0.08]">
               <span>Est. Pipeline:</span>
-              <span className="font-bold text-accent">₹{data.estimatedRevenue.toLocaleString("en-IN")}</span>
+              <span className="font-semibold text-[#0071e3]">₹{data.estimatedRevenue.toLocaleString("en-IN")}</span>
             </div>
           </div>
         </div>
@@ -183,15 +183,15 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
   };
 
   return (
-    <div className="p-6 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-5 shadow-xs">
+    <div className="p-6 sm:p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161617] space-y-6 shadow-xs">
       {/* Chart Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-neutral-100 dark:border-neutral-800/80 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.06] dark:border-white/[0.08] pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+            <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
               Telemetry &amp; Trends
             </span>
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-[2px] bg-accent/10 text-accent uppercase">
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3]">
               Live Chart
             </span>
           </div>
@@ -206,12 +206,12 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
         {/* View Mode & Timeframe Filters */}
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           {/* Timeframe switch */}
-          <div className="flex p-0.5 rounded-[2px] bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-700">
+          <div className="flex p-1 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-black/[0.04] dark:border-white/[0.06]">
             <button
               onClick={() => setTimeRange("6m")}
-              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                 timeRange === "6m"
-                  ? "bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white shadow-xs"
+                  ? "bg-white text-neutral-900 dark:bg-[#2c2c2e] dark:text-white shadow-xs font-medium"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -219,9 +219,9 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
             </button>
             <button
               onClick={() => setTimeRange("12m")}
-              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                 timeRange === "12m"
-                  ? "bg-white text-neutral-900 dark:bg-neutral-800 dark:text-white shadow-xs"
+                  ? "bg-white text-neutral-900 dark:bg-[#2c2c2e] dark:text-white shadow-xs font-medium"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -230,12 +230,12 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
           </div>
 
           {/* View Mode switch */}
-          <div className="flex p-0.5 rounded-[2px] bg-neutral-100 dark:bg-[#1f1f1f] border border-neutral-200 dark:border-neutral-700">
+          <div className="flex p-1 rounded-full bg-black/[0.05] dark:bg-white/[0.08] border border-black/[0.04] dark:border-white/[0.06]">
             <button
               onClick={() => setViewMode("stacked")}
-              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                 viewMode === "stacked"
-                  ? "bg-accent text-white shadow-xs"
+                  ? "bg-[#0071e3] text-white shadow-xs font-medium"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -243,9 +243,9 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
             </button>
             <button
               onClick={() => setViewMode("total")}
-              className={`px-3 py-1 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                 viewMode === "total"
-                  ? "bg-accent text-white shadow-xs"
+                  ? "bg-[#0071e3] text-white shadow-xs font-medium"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -257,7 +257,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
 
       {/* Snapshot KPI badges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+        <div className="p-4 rounded-[18px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#1d1d1f]">
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Total In Window
           </span>
@@ -266,16 +266,16 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
           </span>
         </div>
 
-        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+        <div className="p-4 rounded-[18px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#1d1d1f]">
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Peak Activity
           </span>
-          <span className="text-xl font-semibold text-accent mt-1 block">
+          <span className="text-xl font-semibold text-[#0071e3] mt-1 block">
             {peakMonth ? `${peakMonth.shortMonth} (${peakMonth.total})` : "N/A"}
           </span>
         </div>
 
-        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+        <div className="p-4 rounded-[18px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#1d1d1f]">
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Current Month Velocity
           </span>
@@ -284,7 +284,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
           </span>
         </div>
 
-        <div className="p-3.5 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40">
+        <div className="p-4 rounded-[18px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#1d1d1f]">
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Period Trajectory
           </span>

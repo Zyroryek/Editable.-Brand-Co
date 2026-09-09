@@ -217,22 +217,22 @@ export default function CustomerSubmissionsTable({
   return (
     <div className="space-y-6">
       {/* Search, Filter & Quick Export Toolbar */}
-      <div className="p-4 rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] space-y-3 shadow-xs">
+      <div className="p-4 sm:p-5 rounded-[20px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161617] space-y-3.5 shadow-xs">
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
+            <Search size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" />
             <input
               type="text"
               placeholder="Search customer name, email, phone, business, package..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-accent transition-colors text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
+              className="w-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full pl-10 pr-9 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 focus:border-[#0071e3] transition-colors text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm("")}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer"
               >
                 <X size={13} />
               </button>
@@ -243,7 +243,7 @@ export default function CustomerSubmissionsTable({
           <div className="flex items-center gap-2 self-end lg:self-auto">
             <button
               onClick={exportToCSV}
-              className="px-3.5 py-2 rounded-[2px] border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-[#1f1f1f] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-neutral-700 dark:text-neutral-300"
+              className="px-4 py-2 rounded-full border border-black/[0.08] dark:border-white/[0.1] bg-[#f5f5f7] dark:bg-[#1d1d1f] hover:bg-black/5 dark:hover:bg-white/10 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap text-neutral-800 dark:text-neutral-200 shadow-2xs"
             >
               <Download size={13} />
               <span>Export CSV ({filteredSubmissions.length})</span>
@@ -252,8 +252,8 @@ export default function CustomerSubmissionsTable({
         </div>
 
         {/* Filter Chips & Selectors */}
-        <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-neutral-100 dark:border-neutral-800/80 text-xs">
-          <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1 mr-1">
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-black/[0.04] dark:border-white/[0.06] text-xs">
+          <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 flex items-center gap-1 mr-1">
             <Filter size={11} /> Filters:
           </span>
 
@@ -261,7 +261,7 @@ export default function CustomerSubmissionsTable({
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as any)}
-            className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
+            className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
           >
             <option value="all">All Submissions ({bookings.length})</option>
             <option value="packages">Package Bookings ({bookings.filter(b => b.package).length})</option>
@@ -272,7 +272,7 @@ export default function CustomerSubmissionsTable({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
+            className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
@@ -286,7 +286,7 @@ export default function CustomerSubmissionsTable({
             <select
               value={packageFilter}
               onChange={(e) => setPackageFilter(e.target.value)}
-              className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
+              className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
             >
               <option value="all">All Package Types</option>
               {uniquePackages.map((pkg) => (
@@ -297,13 +297,13 @@ export default function CustomerSubmissionsTable({
 
           {/* Sort By selector */}
           <div className="ml-auto flex items-center gap-1.5">
-            <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
+            <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
               <ArrowUpDown size={11} /> Sort:
             </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-neutral-50 dark:bg-[#1a1a1a] border border-neutral-300 dark:border-neutral-700 rounded-[2px] px-2.5 py-1.5 text-xs font-medium focus:outline-none text-neutral-800 dark:text-neutral-200 cursor-pointer"
+              className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
             >
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
@@ -315,18 +315,18 @@ export default function CustomerSubmissionsTable({
       </div>
 
       {/* Clear Tabular List Container */}
-      <div className="rounded-[2px] border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#161616] overflow-hidden shadow-xs">
+      <div className="rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#161617] overflow-hidden shadow-xs">
         {filteredSubmissions.length === 0 ? (
           <div className="py-20 text-center space-y-3">
-            <div className="w-12 h-12 rounded-full border border-dashed border-ink/20 dark:border-white/20 mx-auto flex items-center justify-center text-ink/40 dark:text-white/40">
+            <div className="w-12 h-12 rounded-full border border-dashed border-black/15 dark:border-white/15 mx-auto flex items-center justify-center text-neutral-400 dark:text-neutral-500">
               <Search size={18} />
             </div>
-            <p className="text-xs font-mono font-bold uppercase tracking-wider text-ink/60 dark:text-white/60">
+            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
               No matching customer submissions found
             </p>
             <button
               onClick={() => { setSearchTerm(""); setTypeFilter("all"); setPackageFilter("all"); setStatusFilter("all"); }}
-              className="text-[11px] font-mono text-accent hover:underline uppercase font-bold"
+              className="text-xs text-[#0071e3] hover:underline font-medium"
             >
               Reset All Filters
             </button>
@@ -335,18 +335,18 @@ export default function CustomerSubmissionsTable({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1a1a1a] text-[11px] uppercase tracking-wider text-neutral-600 dark:text-neutral-400 font-semibold">
+                <tr className="border-b border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7]/80 dark:bg-[#1d1d1f]/80 text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-medium">
                   <th className="py-3 px-4 w-12 text-center">#</th>
-                  <th className="py-3 px-4 font-semibold">Date / Time</th>
-                  <th className="py-3 px-4 font-semibold">Customer & Organization</th>
-                  <th className="py-3 px-4 font-semibold">Contact Info</th>
-                  <th className="py-3 px-4 font-semibold">Package / Classification</th>
-                  <th className="py-3 px-4 font-semibold">Est. Pipeline</th>
-                  <th className="py-3 px-4 font-semibold">Status</th>
-                  <th className="py-3 px-4 text-right font-semibold">Actions</th>
+                  <th className="py-3 px-4 font-medium">Date / Time</th>
+                  <th className="py-3 px-4 font-medium">Customer & Organization</th>
+                  <th className="py-3 px-4 font-medium">Contact Info</th>
+                  <th className="py-3 px-4 font-medium">Package / Classification</th>
+                  <th className="py-3 px-4 font-medium">Est. Pipeline</th>
+                  <th className="py-3 px-4 font-medium">Status</th>
+                  <th className="py-3 px-4 text-right font-medium">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/70">
+              <tbody className="divide-y divide-black/[0.04] dark:divide-white/[0.04]">
                 {filteredSubmissions.map((sub, idx) => {
                   const isSelected = selectedSubmissionId === sub.id;
                   const statusKey = sub.status || "pending";
@@ -368,8 +368,8 @@ export default function CustomerSubmissionsTable({
                       onClick={() => onSelectSubmission(sub)}
                       className={`group transition-colors cursor-pointer ${
                         isSelected 
-                          ? "bg-accent/10 dark:bg-accent/15" 
-                          : "hover:bg-neutral-50/80 dark:hover:bg-neutral-800/40"
+                          ? "bg-[#0071e3]/10 dark:bg-[#0071e3]/15" 
+                          : "hover:bg-black/[0.02] dark:hover:bg-white/[0.03]"
                       }`}
                     >
                       {/* Row Index */}
@@ -476,24 +476,24 @@ export default function CustomerSubmissionsTable({
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => onSelectSubmission(sub)}
-                            className="p-1 rounded-[2px] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+                            className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
                             title="View Full Submission Details"
                           >
                             <Eye size={14} />
                           </button>
 
                           {deletingId === sub.id ? (
-                            <div className="flex items-center gap-1 bg-red-500/10 px-2 py-0.5 rounded-[2px] border border-red-500/20">
-                              <span className="text-[10px] uppercase font-bold text-red-500">Delete?</span>
+                            <div className="flex items-center gap-1 bg-red-500/10 px-2 py-0.5 rounded-full border border-red-500/20">
+                              <span className="text-[10px] font-medium text-red-500">Delete?</span>
                               <button
                                 onClick={() => { onDeleteSubmission(sub.id); setDeletingId(null); }}
-                                className="px-1.5 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded-[2px] text-[9px] font-bold"
+                                className="px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white rounded-full text-[10px] font-medium"
                               >
                                 Yes
                               </button>
                               <button
                                 onClick={() => setDeletingId(null)}
-                                className="px-1.5 py-0.5 bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 rounded-[2px] text-[9px] font-bold"
+                                className="px-2 py-0.5 bg-neutral-200 dark:bg-neutral-700 text-neutral-800 dark:text-neutral-200 rounded-full text-[10px] font-medium"
                               >
                                 No
                               </button>
@@ -501,14 +501,14 @@ export default function CustomerSubmissionsTable({
                           ) : (
                             <button
                               onClick={() => setDeletingId(sub.id)}
-                              className="p-1 rounded-[2px] hover:bg-red-500/10 text-neutral-400 hover:text-red-500 transition-colors cursor-pointer"
+                              className="p-1.5 rounded-full hover:bg-red-500/10 text-neutral-400 hover:text-red-500 transition-colors cursor-pointer"
                               title="Delete Submission"
                             >
                               <Trash2 size={14} />
                             </button>
                           )}
 
-                          <ChevronRight size={14} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-neutral-500" />
+                          <ChevronRight size={14} className="opacity-30 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-neutral-400" />
                         </div>
                       </td>
                     </tr>
@@ -520,13 +520,13 @@ export default function CustomerSubmissionsTable({
         )}
 
         {/* Tabular List Summary Footer */}
-        <div className="p-3.5 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/70 dark:bg-[#181818] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="p-3.5 border-t border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7]/60 dark:bg-[#1d1d1f]/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 dark:text-neutral-400">
           <div>
             Showing <span className="font-semibold text-neutral-900 dark:text-white">{filteredSubmissions.length}</span> of <span className="font-semibold text-neutral-900 dark:text-white">{bookings.length}</span> Total Customer Records
           </div>
           <div className="flex items-center gap-4">
             <div>
-              Active View Valuation: <span className="font-semibold text-accent font-mono">{formatINR(totalValueInView)}</span>
+              Active View Valuation: <span className="font-semibold text-[#0071e3] font-mono">{formatINR(totalValueInView)}</span>
             </div>
             <div className="w-2 h-2 rounded-full bg-emerald-500" title="Live Synced" />
           </div>

@@ -156,37 +156,36 @@ export default function Internship() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-4 sm:pt-8 md:pt-12 pb-16 sm:pb-32 max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="min-h-screen pt-8 sm:pt-12 md:pt-16 pb-24 max-w-[1024px] mx-auto px-4 sm:px-6">
         
-        {/* Navigation / Progress Indicator */}
-        <div className="mb-6 sm:mb-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
+        {/* Navigation / Apple Progress Indicator */}
+        <div className="mb-10 sm:mb-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {step > 1 && (
               <button 
                 onClick={() => setStep((prev) => (prev - 1) as any)}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass flex items-center justify-center hover:bg-white/20 transition-all cursor-pointer shadow-sm"
+                className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-ink hover:bg-black/10 dark:hover:bg-white/15 transition-all cursor-pointer"
                 title="Go Back"
               >
-                <ArrowLeft size={14} className="sm:w-4 sm:h-4" />
+                <ArrowLeft size={16} />
               </button>
             )}
             <div>
-              <div className="glass-badge mb-1">
-                <Sparkles className="w-3 h-3 text-accent animate-pulse" />
-                <span>Editable Studio Careers</span>
-              </div>
-              <h2 className="text-xs sm:text-sm font-medium opacity-60 mt-0.5 sm:mt-1">
-                {step === 1 && "Step 1: Choose Your Specialization"}
-                {step === 2 && "Step 2: Choose Commitment Type"}
-                {step === 3 && `Step 3: Direct Application for ${selectedRole}`}
-              </h2>
+              <span className="apple-badge mb-1">
+                Editable Studio Careers
+              </span>
+              <p className="text-xs sm:text-sm text-muted mt-1">
+                {step === 1 && "Step 1 of 3: Choose Your Specialization"}
+                {step === 2 && "Step 2 of 3: Choose Commitment Level"}
+                {step === 3 && `Step 3 of 3: Direct Application for ${selectedRole}`}
+              </p>
             </div>
           </div>
 
-          {/* Stepper bubbles */}
-          <div className="flex items-center gap-2 p-1.5 glass-pill">
+          {/* Stepper pills */}
+          <div className="flex items-center gap-1.5 p-1 rounded-full bg-black/5 dark:bg-white/10 border border-black/[0.04] dark:border-white/[0.06]">
             {[1, 2, 3].map((num) => (
-              <div 
+              <button 
                 key={num}
                 onClick={() => {
                   if (num === 1) {
@@ -197,16 +196,16 @@ export default function Internship() {
                     setStep(3);
                   }
                 }}
-                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-black cursor-pointer transition-all ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium cursor-pointer transition-all ${
                   step === num 
-                    ? "bg-accent text-white scale-105 shadow-md shadow-accent/20" 
+                    ? "bg-[#0071e3] text-white shadow-sm" 
                     : (num === 1 || (num === 2 && selectedRole) || (num === 3 && selectedRole && selectedType))
-                      ? "hover:bg-white/20 text-ink"
-                      : "opacity-30 cursor-not-allowed text-ink/40"
+                      ? "text-ink hover:bg-black/5 dark:hover:bg-white/10"
+                      : "opacity-40 cursor-not-allowed text-muted"
                 }`}
               >
                 {num}
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -220,18 +219,18 @@ export default function Internship() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="space-y-6 sm:space-y-12"
+              className="space-y-8 sm:space-y-12"
             >
               <div className="max-w-2xl">
-                <h1 className="text-3xl sm:text-5xl md:text-[5.5vw] font-display font-medium tracking-tight leading-none text-gradient-alt uppercase">
-                  Select Role.
+                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight">
+                  Choose your role.
                 </h1>
-                <p className="mt-2 sm:mt-4 text-sm sm:text-base md:text-lg text-ink/60">
-                  Select the path that matches your creative strengths. We are searching for visionary interns ready to make a significant impact.
+                <p className="mt-3 text-base sm:text-lg text-muted leading-relaxed font-normal">
+                  Select the discipline that matches your creative craft. We are looking for ambitious design talent to work on high-tempo client systems and brand projects.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 pt-2 sm:pt-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                 {/* Option A: Graphic/UI UX Designer */}
                 <motion.div 
                   whileHover={{ y: -4 }}
@@ -239,32 +238,32 @@ export default function Internship() {
                     setSelectedRole("Graphic/UI UX Designer");
                     setStep(2);
                   }}
-                  className={`p-6 sm:p-8 rounded-2xl cursor-pointer transition-all flex flex-col justify-between group min-h-[280px] sm:min-h-[350px] relative overflow-hidden glass-card ${
+                  className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[320px] border ${
                     selectedRole === "Graphic/UI UX Designer" 
-                      ? "border-accent shadow-xl shadow-accent/15" 
-                      : "hover:border-accent/50"
+                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-                  
-                  <div className="space-y-4 sm:space-y-6 relative z-10">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass flex items-center justify-center text-accent shadow-inner">
-                      <Monitor size={22} className="sm:w-7 sm:h-7" />
+                  <div className="space-y-5">
+                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <Monitor size={22} />
                     </div>
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-display font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
-                        Graphic/UI UX Design
+                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                        Design &amp; Systems
+                      </span>
+                      <h3 className="text-2xl font-semibold text-ink mt-1">
+                        Graphic / UI UX Design
                       </h3>
-                      <p className="text-[10px] sm:text-xs text-accent uppercase tracking-widest font-black mt-0.5 sm:mt-1 font-mono">Design & Interface Specialist</p>
                     </div>
-                    <p className="text-xs sm:text-sm md:text-base text-ink/70 font-light leading-relaxed">
+                    <p className="text-sm text-muted leading-relaxed">
                       Assist in drafting customizable social layouts and brand campaigns, sculpting premium digital interfaces (UI/UX) for websites, launching scalable Canva/Figma templates, and crafting beautifully cohesive user-centric assets.
                     </p>
                   </div>
 
-                  <div className="pt-4 sm:pt-6 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs uppercase tracking-widest font-bold text-ink/50 group-hover:text-accent transition-colors relative z-10">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
                     <span>Select this position</span>
-                    <ArrowRight size={12} className="sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </motion.div>
 
@@ -275,32 +274,32 @@ export default function Internship() {
                     setSelectedRole("Social Media Manager");
                     setStep(2);
                   }}
-                  className={`p-6 sm:p-8 rounded-2xl cursor-pointer transition-all flex flex-col justify-between group min-h-[280px] sm:min-h-[350px] relative overflow-hidden glass-card ${
+                  className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[320px] border ${
                     selectedRole === "Social Media Manager" 
-                      ? "border-accent shadow-xl shadow-accent/15" 
-                      : "hover:border-accent/50"
+                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-                  <div className="space-y-4 sm:space-y-6 relative z-10">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass flex items-center justify-center text-accent shadow-inner">
-                      <Instagram size={22} className="sm:w-7 sm:h-7" />
+                  <div className="space-y-5">
+                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <Instagram size={22} />
                     </div>
                     <div>
-                      <h3 className="text-xl sm:text-2xl font-display font-bold uppercase tracking-tight text-ink group-hover:text-accent transition-colors">
+                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                        Audience &amp; Growth
+                      </span>
+                      <h3 className="text-2xl font-semibold text-ink mt-1">
                         Social Media Manager
                       </h3>
-                      <p className="text-[10px] sm:text-xs text-accent uppercase tracking-widest font-black mt-0.5 sm:mt-1 font-mono">Audience & Branding Growth</p>
                     </div>
-                    <p className="text-xs sm:text-sm md:text-base text-ink/70 font-light leading-relaxed">
+                    <p className="text-sm text-muted leading-relaxed">
                       Lead content calendars, design custom social dissemination media kits, execute digital campaigns, draft trend audits, and optimize brand consistency across feed layouts.
                     </p>
                   </div>
 
-                  <div className="pt-4 sm:pt-6 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs uppercase tracking-widest font-bold text-ink/50 group-hover:text-accent transition-colors relative z-10">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
                     <span>Select this position</span>
-                    <ArrowRight size={12} className="sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </motion.div>
               </div>
@@ -315,19 +314,19 @@ export default function Internship() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="space-y-6 sm:space-y-12"
+              className="space-y-8 sm:space-y-12"
             >
               <div className="max-w-2xl">
-                <span className="text-[10px] sm:text-xs uppercase font-bold tracking-[0.2em] text-accent font-mono">Role: {selectedRole}</span>
-                <h1 className="text-3xl sm:text-5xl md:text-[5.5vw] font-display font-medium tracking-tight leading-none text-gradient-alt uppercase mt-1 sm:mt-2">
-                  Commitment.
+                <span className="apple-badge mb-2">Role: {selectedRole}</span>
+                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight mt-2">
+                  Dedication level.
                 </h1>
-                <p className="mt-2 sm:mt-4 text-sm sm:text-base md:text-lg text-ink/60">
-                  Select your available weekly dedication level. Both pathways offer complete certificates on completion and extensive executive mentorship.
+                <p className="mt-3 text-base sm:text-lg text-muted leading-relaxed font-normal">
+                  Select your available weekly hours. Both pathways offer verified completion certificates and direct mentorship from our leadership.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 pt-2 sm:pt-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                 {/* Part-Time choice */}
                 <motion.div 
                   whileHover={{ y: -4 }}
@@ -335,28 +334,30 @@ export default function Internship() {
                     setSelectedType("Part-time");
                     setStep(3);
                   }}
-                  className={`p-6 sm:p-8 rounded-2xl cursor-pointer transition-all flex flex-col justify-between group min-h-[200px] sm:min-h-[250px] relative overflow-hidden glass-card ${
+                  className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[260px] border ${
                     selectedType === "Part-time" 
-                      ? "border-accent shadow-xl shadow-accent/15" 
-                      : "hover:border-accent/50"
+                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass flex items-center justify-center text-accent">
-                      <Clock size={22} className="sm:w-6 sm:h-6" />
+                  <div className="space-y-4">
+                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <Clock size={22} />
                     </div>
                     <div>
-                      <h4 className="text-xl sm:text-2xl font-display font-bold uppercase text-ink group-hover:text-accent transition-all">Part-Time Internship</h4>
-                      <p className="text-[10px] sm:text-xs text-accent mt-0.5 sm:mt-1 uppercase tracking-widest font-mono font-bold">15 - 20 hours / week</p>
+                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                        15 – 20 hours / week
+                      </span>
+                      <h4 className="text-2xl font-semibold text-ink mt-1">Part-Time Internship</h4>
                     </div>
-                    <p className="text-xs sm:text-sm text-ink/70 font-light">
+                    <p className="text-sm text-muted leading-relaxed">
                       Ideal for contemporary students working around semester classes, or designers pursuing external certifications simultaneously. Fully remote.
                     </p>
                   </div>
                   
-                  <div className="pt-4 sm:pt-6 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs uppercase tracking-widest font-bold text-ink/50 group-hover:text-accent transition-colors">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
                     <span>Choose Part-Time</span>
-                    <ArrowRight size={12} className="sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </motion.div>
 
@@ -367,28 +368,30 @@ export default function Internship() {
                     setSelectedType("Full-time");
                     setStep(3);
                   }}
-                  className={`p-6 sm:p-8 rounded-2xl cursor-pointer transition-all flex flex-col justify-between group min-h-[200px] sm:min-h-[250px] relative overflow-hidden glass-card ${
+                  className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[260px] border ${
                     selectedType === "Full-time" 
-                      ? "border-accent shadow-xl shadow-accent/15" 
-                      : "hover:border-accent/50"
+                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl glass flex items-center justify-center text-accent">
-                      <Globe size={22} className="sm:w-6 sm:h-6" />
+                  <div className="space-y-4">
+                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <Globe size={22} />
                     </div>
                     <div>
-                      <h4 className="text-xl sm:text-2xl font-display font-bold uppercase text-ink group-hover:text-accent transition-all">Full-Time Internship</h4>
-                      <p className="text-[10px] sm:text-xs text-accent mt-0.5 sm:mt-1 uppercase tracking-widest font-mono font-bold">35 - 40 hours / week</p>
+                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                        35 – 40 hours / week
+                      </span>
+                      <h4 className="text-2xl font-semibold text-ink mt-1">Full-Time Internship</h4>
                     </div>
-                    <p className="text-xs sm:text-sm text-ink/70 font-light">
+                    <p className="text-sm text-muted leading-relaxed">
                       Immersive daily environment. Directly integrated with leadership, taking charge of robust key accounts. Outstanding acceleration path.
                     </p>
                   </div>
 
-                  <div className="pt-4 sm:pt-6 flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs uppercase tracking-widest font-bold text-ink/50 group-hover:text-accent transition-colors">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
                     <span>Choose Full-Time</span>
-                    <ArrowRight size={12} className="sm:w-3.5 sm:h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </motion.div>
               </div>
@@ -403,96 +406,94 @@ export default function Internship() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
-              className="space-y-6 sm:space-y-12"
+              className="space-y-10 sm:space-y-14"
             >
-              {/* Banner/Title */}
-              <header className="max-w-4xl">
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[10px] sm:text-xs uppercase font-bold tracking-[0.2em] sm:tracking-[0.25em] text-accent mb-2 sm:mb-4">
+              {/* Header */}
+              <header className="max-w-3xl">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0071e3] mb-3">
                   <span>Careers</span>
-                  <div className="w-1 h-1 rounded-full bg-accent/40" />
+                  <span>•</span>
                   <span>{selectedRole}</span>
-                  <div className="w-1 h-1 rounded-full bg-accent/40" />
-                  <span className="glass-badge py-0.5">{selectedType}</span>
+                  <span>•</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3]">{selectedType}</span>
                 </div>
-                <h1 className="text-3xl sm:text-5xl md:text-[6.5vw] font-display font-medium tracking-tight leading-none text-gradient-alt uppercase">
+                <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight">
                   {roleDetails.title}.
                 </h1>
-                <p className="mt-2 sm:mt-4 text-sm sm:text-base md:text-xl text-ink/60 max-w-2xl leading-relaxed">
-                  Join Editable Creative Studio as a remote <strong className="font-semibold text-ink">{selectedType}</strong> helper. Check out our description, prerequisites, and submit your application coordinates below.
+                <p className="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed font-normal">
+                  Join Editable Creative Studio as a remote <strong className="font-semibold text-ink">{selectedType}</strong> collaborator. Check out our scope, prerequisites, and submit your portfolio below.
                 </p>
               </header>
 
               {/* Content split */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-20">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 
                 {/* Details Column */}
-                <div className="lg:col-span-7 space-y-8 sm:space-y-16">
+                <div className="lg:col-span-7 space-y-10">
                   
                   {/* The Studio */}
-                  <section className="space-y-3 sm:space-y-6">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                      <div className="w-8 h-8 rounded-full glass flex items-center justify-center text-accent">
-                        <Sparkles size={14} className="sm:w-4 sm:h-4" />
+                  <section className="space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                        <Sparkles size={16} />
                       </div>
-                      <h2 className="text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] font-black opacity-40 font-mono">Company Description</h2>
+                      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Company Description</h2>
                     </div>
-                    <p className="text-sm sm:text-base md:text-lg text-ink/75 leading-relaxed font-light">
+                    <p className="text-sm sm:text-base text-muted leading-relaxed">
                       {companyDescription}
                     </p>
                   </section>
 
                   {/* The Role */}
-                  <section className="space-y-3 sm:space-y-6">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                      <div className="w-8 h-8 rounded-full glass flex items-center justify-center text-accent">
-                        <Briefcase size={14} className="sm:w-4 sm:h-4" />
+                  <section className="space-y-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                        <Briefcase size={16} />
                       </div>
-                      <h2 className="text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] font-black opacity-40 font-mono">Role Description</h2>
+                      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Role Description</h2>
                     </div>
-                    <p className="text-sm sm:text-base md:text-lg text-ink/75 leading-relaxed font-light">
+                    <p className="text-sm sm:text-base text-muted leading-relaxed">
                       {roleDetails.desc}
                     </p>
                   </section>
 
                   {/* Qualifications */}
-                  <section className="space-y-3 sm:space-y-6">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                      <div className="w-8 h-8 rounded-full glass flex items-center justify-center text-accent">
-                        <GraduationCap size={14} className="sm:w-4 sm:h-4" />
+                  <section className="space-y-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                        <GraduationCap size={16} />
                       </div>
-                      <h2 className="text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] font-black opacity-40 font-mono">Qualifications</h2>
+                      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Qualifications</h2>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {roleDetails.qualifications.map((qual, index) => (
-                        <motion.div 
+                        <div 
                           key={index}
-                          initial={{ opacity: 0, y: 10 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: index * 0.05 }}
-                          className="flex gap-2.5 sm:gap-3 items-start p-4 glass-card rounded-2xl shadow-sm transition-all hover:border-accent/40"
+                          className="flex gap-3 items-start p-4 rounded-[18px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.06]"
                         >
-                          <CheckCircle2 size={16} className="text-accent shrink-0 mt-0.5" />
-                          <span className="text-xs sm:text-sm text-ink/80 font-light">{qual}</span>
-                        </motion.div>
+                          <CheckCircle2 size={16} className="text-[#0071e3] shrink-0 mt-0.5" />
+                          <span className="text-xs sm:text-sm text-muted leading-relaxed">{qual}</span>
+                        </div>
                       ))}
                     </div>
                   </section>
 
                   {/* Benefits */}
-                  <section className="space-y-3 sm:space-y-6">
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                      <div className="w-8 h-8 rounded-full glass flex items-center justify-center text-accent">
-                        <Award size={14} className="sm:w-4 sm:h-4" />
+                  <section className="space-y-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                        <Award size={16} />
                       </div>
-                      <h2 className="text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] font-black opacity-40 font-mono">Program Perks</h2>
+                      <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Program Perks</h2>
                     </div>
-                    <div className="p-5 sm:p-6 glass-card border-accent/20 hover:border-accent rounded-2xl flex items-center gap-4 transition-all shadow-lg">
-                      <span className="text-3xl sm:text-4xl">🎓</span>
+                    <div className="p-6 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex items-center gap-5">
+                      <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl shrink-0">
+                        🎓
+                      </div>
                       <div>
-                        <h4 className="font-bold text-sm sm:text-base text-ink">Certificate of Completion</h4>
-                        <p className="text-xs sm:text-sm text-ink/70 font-light mt-0.5">
-                          A certified internship certificate is awarded to validate your stellar contributions and visual accomplishments upon successful completion of the period.
+                        <h4 className="font-semibold text-base text-ink">Certificate of Completion</h4>
+                        <p className="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+                          A certified internship certificate is awarded to validate your contributions and project deliveries upon successful completion of the period.
                         </p>
                       </div>
                     </div>
@@ -500,10 +501,9 @@ export default function Internship() {
                 </div>
 
                 {/* Form Column */}
-                <div className="lg:col-span-5 relative">
-                  <div className="sticky top-24 sm:top-28">
-                    <div className="glass-panel p-6 sm:p-8 md:p-10 rounded-2xl relative overflow-hidden shadow-2xl">
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
+                <div className="lg:col-span-5">
+                  <div className="sticky top-24">
+                    <div className="p-8 sm:p-10 rounded-[28px] border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617]">
                       
                       <AnimatePresence mode="wait">
                         {!isSubmitted ? (
@@ -513,28 +513,28 @@ export default function Internship() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="space-y-4 sm:space-y-5"
+                            className="space-y-5"
                           >
                             <div>
-                              <h3 className="text-xl sm:text-2xl font-display font-medium tracking-tight">Apply Online</h3>
-                              <p className="text-[10px] sm:text-xs text-ink/50 mt-0.5 sm:mt-1 uppercase tracking-widest font-bold font-mono">Submit Your Candidacy</p>
+                              <h3 className="text-xl font-semibold text-ink">Apply Online</h3>
+                              <p className="text-xs text-muted mt-0.5">Submit your coordinates &amp; portfolio link.</p>
                             </div>
 
                             {errorMsg && (
-                              <div className="p-3 sm:p-4 bg-rose-500/10 text-rose-500 rounded-xl text-xs sm:text-sm font-medium border border-rose-500/10">
+                              <div className="p-3 bg-rose-500/10 text-rose-500 rounded-[12px] text-xs font-medium border border-rose-500/20">
                                 {errorMsg}
                               </div>
                             )}
 
-                            <div className="space-y-3 sm:space-y-4">
+                            <div className="space-y-4">
                               {/* Name */}
                               <div>
-                                <label className="text-[9px] sm:text-[10px] uppercase tracking-widest text-ink/50 font-bold block mb-1 font-mono">Full Name *</label>
+                                <label className="text-xs font-medium text-ink block mb-1.5">Full Name *</label>
                                 <input 
                                   required
                                   type="text" 
-                                  placeholder="e.g. Robin Sen"
-                                  className="glass-input text-sm sm:text-base font-light"
+                                  placeholder="Robin Sen"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                                   value={form.fullName}
                                   onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                                 />
@@ -542,12 +542,12 @@ export default function Internship() {
 
                               {/* Email */}
                               <div>
-                                <label className="text-[9px] sm:text-[10px] uppercase tracking-widest text-ink/50 font-bold block mb-1 font-mono">Email Address *</label>
+                                <label className="text-xs font-medium text-ink block mb-1.5">Email Address *</label>
                                 <input 
                                   required
                                   type="email" 
                                   placeholder="name@example.com"
-                                  className="glass-input text-sm sm:text-base font-light"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                                   value={form.email}
                                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                                 />
@@ -555,12 +555,12 @@ export default function Internship() {
 
                               {/* Education */}
                               <div>
-                                <label className="text-[9px] sm:text-[10px] uppercase tracking-widest text-ink/50 font-bold block mb-1 font-mono">Education / Degree *</label>
+                                <label className="text-xs font-medium text-ink block mb-1.5">Education / Degree *</label>
                                 <input 
                                   required
                                   type="text" 
                                   placeholder="e.g. BFA in Graphic Design / Self-taught"
-                                  className="glass-input text-sm sm:text-base font-light"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                                   value={form.degree}
                                   onChange={(e) => setForm({ ...form, degree: e.target.value })}
                                 />
@@ -568,12 +568,12 @@ export default function Internship() {
 
                               {/* Portfolio */}
                               <div>
-                                <label className="text-[9px] sm:text-[10px] uppercase tracking-widest text-ink/50 font-bold block mb-1 font-mono">Portfolio / Drive / Behance Link *</label>
+                                <label className="text-xs font-medium text-ink block mb-1.5">Portfolio / Drive / Behance Link *</label>
                                 <input 
                                   required
                                   type="url" 
                                   placeholder="https://behance.net/work"
-                                  className="glass-input text-sm sm:text-base font-light"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                                   value={form.portfolioUrl}
                                   onChange={(e) => setForm({ ...form, portfolioUrl: e.target.value })}
                                 />
@@ -581,49 +581,47 @@ export default function Internship() {
 
                               {/* Canva Proficiency */}
                               <div>
-                                <label className="text-[9px] sm:text-[10px] uppercase tracking-widest text-ink/50 font-bold block mb-1 font-mono">Canva Experience Level *</label>
+                                <label className="text-xs font-medium text-ink block mb-1.5">Canva Experience Level *</label>
                                 <select 
-                                  className="glass-input text-sm sm:text-base font-light appearance-none cursor-pointer"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors cursor-pointer"
                                   value={form.canvaExperience}
                                   onChange={(e) => setForm({ ...form, canvaExperience: e.target.value })}
                                 >
-                                  <option value="Beginner" className="bg-slate-900 text-white">Beginner (Basic usage)</option>
-                                  <option value="Intermediate" className="bg-slate-900 text-white">Intermediate (Design custom templates)</option>
-                                  <option value="Advanced" className="bg-slate-900 text-white">Advanced (Expert Canva layout & features)</option>
-                                  <option value="None" className="bg-slate-900 text-white">None / Use other tools (e.g. Photoshop, Illustrator)</option>
+                                  <option value="Beginner">Beginner (Basic usage)</option>
+                                  <option value="Intermediate">Intermediate (Design custom templates)</option>
+                                  <option value="Advanced">Advanced (Expert Canva layout &amp; features)</option>
+                                  <option value="None">None / Use other tools (e.g. Figma, Photoshop)</option>
                                 </select>
                               </div>
 
                               {/* Cover Letter / Interest */}
                               <div>
-                                <label className="text-[9px] sm:text-[10px] uppercase tracking-widest text-ink/50 font-bold block mb-1 font-mono">Why do you want to join and brief background *</label>
+                                <label className="text-xs font-medium text-ink block mb-1.5">Why do you want to join? *</label>
                                 <textarea 
                                   required
                                   rows={4}
                                   placeholder="Share your experience and motivation to work with us..."
-                                  className="glass-input text-sm sm:text-base font-light resize-none"
+                                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] resize-none transition-colors"
                                   value={form.interest}
                                   onChange={(e) => setForm({ ...form, interest: e.target.value })}
                                 />
                               </div>
                             </div>
 
-                            <Magnetic>
-                              <button
-                                type="submit"
-                                disabled={isSubmitting}
-                                className="w-full py-4 bg-gradient-to-r from-accent to-accent-alt text-white rounded-xl font-bold uppercase tracking-[0.2em] text-[10px] sm:text-xs hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-2 sm:gap-3 disabled:opacity-30 mt-3 sm:mt-4 shadow-xl shadow-accent/20 cursor-pointer border border-white/20"
-                              >
-                                {isSubmitting ? (
-                                  "Sending application..."
-                                ) : (
-                                  <>
-                                    <span>Submit Application</span>
-                                    <Send size={14} />
-                                  </>
-                                )}
-                              </button>
-                            </Magnetic>
+                            <button
+                              type="submit"
+                              disabled={isSubmitting}
+                              className="apple-pill-btn w-full py-3 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                            >
+                              {isSubmitting ? (
+                                "Sending application..."
+                              ) : (
+                                <>
+                                  <span>Submit Application</span>
+                                  <Send size={15} />
+                                </>
+                              )}
+                            </button>
                           </motion.form>
                         ) : (
                           <motion.div 
@@ -631,28 +629,28 @@ export default function Internship() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                            className="text-center py-10 space-y-8"
+                            className="text-center py-8 space-y-5"
                           >
-                            <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto text-accent shadow-inner">
-                              <Flame className="w-10 h-10 animate-pulse" />
+                            <div className="w-16 h-16 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mx-auto">
+                              <CheckCircle2 size={32} />
                             </div>
                             
-                            <div className="space-y-3">
-                              <h3 className="text-3xl font-display font-bold text-gradient-alt uppercase tracking-tight">Application Sent</h3>
-                              <p className="text-base text-ink/70 leading-relaxed font-light">
-                                Thank you for applying, <span className="font-semibold text-ink">{form.fullName}</span>! We have successfully registered your candidacy in our database.
+                            <div className="space-y-2">
+                              <h3 className="text-2xl font-semibold text-ink">Application Sent</h3>
+                              <p className="text-sm text-muted leading-relaxed">
+                                Thank you for applying, <span className="font-semibold text-ink">{form.fullName}</span>! We have successfully registered your candidacy.
                               </p>
-                              <p className="text-sm text-ink/40 font-light mt-2">
+                              <p className="text-xs text-muted mt-2">
                                 Our directors will review your graphic portfolio and background details. We'll be in touch via <span className="text-ink font-semibold">{form.email}</span> within 3-5 business days.
                               </p>
                             </div>
 
-                            <div className="pt-6">
+                            <div className="pt-4">
                               <button 
                                 onClick={() => {
                                   _resetForm();
                                 }}
-                                className="px-8 py-3.5 glass hover:bg-white/20 rounded-xl text-[10px] uppercase tracking-widest font-bold transition-all cursor-pointer shadow-md"
+                                className="px-6 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.15] text-ink text-xs font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                               >
                                 Back to selection
                               </button>

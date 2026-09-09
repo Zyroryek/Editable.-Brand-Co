@@ -69,22 +69,19 @@ export default function Packages() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen pt-8 sm:pt-12 md:pt-16 pb-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col">
+      <div className="min-h-screen pt-12 sm:pt-16 pb-24 max-w-[1120px] mx-auto px-4 sm:px-6 flex flex-col">
         
-        {/* 1. Header & Overview */}
-        <header className="mb-10 text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span className="text-xs font-semibold tracking-normal text-neutral-800 dark:text-neutral-200">
-              Services &amp; Packages Pricing Guide
-            </span>
-          </div>
+        {/* 1. Apple Header & Overview */}
+        <header className="mb-14 text-center max-w-3xl mx-auto space-y-3">
+          <span className="apple-badge">
+            Pricing &amp; Engagements
+          </span>
 
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-[1.15]">
-            Productized Design &amp; Web Engagements
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.08]">
+            Productized Design &amp; Web Engagements.
           </h1>
 
-          <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mx-auto font-normal">
             Fixed scope, transparent pricing, and rapid sprint timelines for founders and fast-moving teams. Zero guesswork, zero agency bloat.
           </p>
         </header>
@@ -93,21 +90,21 @@ export default function Packages() {
         <BrandToWebsiteSystem />
 
         {/* 3. Engagements & Pricing Section */}
-        <section id="engagements" className="mt-8 space-y-8">
+        <section id="engagements" className="mt-8 space-y-10">
           
           {/* Tabs Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-black/[0.06] dark:border-white/[0.08]">
             <div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-ink">
                 Available Sprint Packages
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-muted mt-1">
                 Select an engagement category to review detailed deliverables and pricing.
               </p>
             </div>
 
-            {/* Microsoft Segmented Tab Switcher */}
-            <div className="inline-flex p-1 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 self-start sm:self-auto">
+            {/* Apple Segmented Tab Switcher */}
+            <div className="inline-flex p-1 rounded-full bg-black/[0.05] dark:bg-white/[0.1] self-start sm:self-auto">
               {[
                 { id: "sprints", label: "Launch Sprints", count: "4" },
                 { id: "specialized", label: "Specialized Add-ons", count: "3" },
@@ -118,14 +115,14 @@ export default function Packages() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as any)}
-                    className={`px-3 py-1.5 rounded-[2px] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-4 py-2 rounded-full text-xs transition-all cursor-pointer flex items-center gap-1.5 ${
                       isActive
-                        ? "bg-white dark:bg-[#1a1a1a] text-neutral-900 dark:text-white shadow-xs"
-                        : "text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white"
+                        ? "bg-white dark:bg-[#1d1d1f] text-ink shadow-xs font-medium"
+                        : "text-muted hover:text-ink font-normal"
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className={`text-[10px] px-1.5 py-0.2 rounded-[2px] ${isActive ? "bg-accent text-white" : "bg-neutral-200 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300"}`}>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full ${isActive ? "bg-[#0071e3] text-white" : "bg-black/10 dark:bg-white/10 text-muted"}`}>
                       {tab.count}
                     </span>
                   </button>
@@ -151,14 +148,14 @@ export default function Packages() {
           </div>
 
           {/* Micro Disclaimer Banner */}
-          <div className="p-4 rounded-[2px] bg-neutral-50 dark:bg-[#181818] border border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600 dark:text-neutral-300">
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={14} className="text-accent shrink-0" />
-              <span>All packages include initial consultation, production-ready code/assets, and warranty support.</span>
+          <div className="p-6 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div className="flex items-center gap-2.5">
+              <ShieldCheck size={16} className="text-[#0071e3] shrink-0" />
+              <span>All packages include initial consultation, production-ready code/assets, and full commercial IP transfer.</span>
             </div>
             <Link
               to="/contact"
-              className="text-accent font-semibold hover:underline flex items-center gap-1 shrink-0"
+              className="apple-link text-xs font-normal"
             >
               <span>Need custom enterprise scope?</span>
               <ChevronRight size={13} />
@@ -177,23 +174,23 @@ export default function Packages() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
             >
               <motion.div
-                initial={{ scale: 0.98, y: 10 }}
+                initial={{ scale: 0.96, y: 14 }}
                 animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.98, y: 10 }}
-                className="w-full max-w-lg bg-white dark:bg-[#181818] border border-neutral-200 dark:border-neutral-700 rounded-[2px] p-6 shadow-xl relative text-neutral-900 dark:text-white"
+                exit={{ scale: 0.96, y: 14 }}
+                className="w-full max-w-lg bg-white dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] rounded-[32px] p-8 shadow-2xl relative text-ink"
               >
-                <div className="flex items-start justify-between border-b border-neutral-200 dark:border-neutral-700 pb-3 mb-4">
+                <div className="flex items-start justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-4 mb-5">
                   <div>
-                    <span className="text-[11px] font-semibold text-accent block">
+                    <span className="text-xs font-semibold text-[#0071e3] block">
                       Sprint Request
                     </span>
-                    <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+                    <h3 className="text-xl font-semibold text-ink mt-0.5">
                       {quickBookingPackage.name}
                     </h3>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+                    <p className="text-xs text-muted mt-1">
                       Starting at {quickBookingPackage.price}{quickBookingPackage.pricePeriod || ""} • {quickBookingPackage.turnaround}
                     </p>
                   </div>
@@ -202,21 +199,21 @@ export default function Packages() {
                       setQuickBookingPackage(null);
                       setIsSuccess(false);
                     }}
-                    className="p-1.5 rounded-[2px] hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 cursor-pointer"
+                    className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-muted cursor-pointer transition-colors"
                   >
-                    <X size={16} />
+                    <X size={18} />
                   </button>
                 </div>
 
                 {isSuccess ? (
                   <div className="py-8 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
-                      <CheckCircle2 size={24} />
+                    <div className="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                      <CheckCircle2 size={28} />
                     </div>
-                    <h4 className="text-base font-semibold text-neutral-900 dark:text-white">
-                      Inquiry Received!
+                    <h4 className="text-lg font-semibold text-ink">
+                      Inquiry Received
                     </h4>
-                    <p className="text-xs text-neutral-600 dark:text-neutral-300 max-w-xs mx-auto">
+                    <p className="text-xs text-muted max-w-xs mx-auto">
                       Our studio lead will review your project requirements and follow up within 12 business hours.
                     </p>
                     <button
@@ -224,16 +221,16 @@ export default function Packages() {
                         setQuickBookingPackage(null);
                         setIsSuccess(false);
                       }}
-                      className="mt-3 px-4 py-2 bg-accent text-white text-xs font-semibold rounded-[2px]"
+                      className="mt-4 apple-pill-btn text-xs px-6 py-2.5 font-normal"
                     >
                       Close Window
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleQuickSubmit} className="space-y-3">
+                  <form onSubmit={handleQuickSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                        <label className="block text-xs font-medium text-ink mb-1.5">
                           Your Name *
                         </label>
                         <input
@@ -242,11 +239,11 @@ export default function Packages() {
                           value={quickForm.name}
                           onChange={(e) => setQuickForm({ ...quickForm, name: e.target.value })}
                           placeholder="Alex Morgan"
-                          className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-700 rounded-[2px] bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                        <label className="block text-xs font-medium text-ink mb-1.5">
                           Email Address *
                         </label>
                         <input
@@ -255,14 +252,14 @@ export default function Packages() {
                           value={quickForm.email}
                           onChange={(e) => setQuickForm({ ...quickForm, email: e.target.value })}
                           placeholder="alex@company.com"
-                          className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-700 rounded-[2px] bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                        <label className="block text-xs font-medium text-ink mb-1.5">
                           Phone / WhatsApp
                         </label>
                         <input
@@ -270,11 +267,11 @@ export default function Packages() {
                           value={quickForm.phone}
                           onChange={(e) => setQuickForm({ ...quickForm, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-700 rounded-[2px] bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                        <label className="block text-xs font-medium text-ink mb-1.5">
                           Company / Project Name
                         </label>
                         <input
@@ -282,13 +279,13 @@ export default function Packages() {
                           value={quickForm.businessName}
                           onChange={(e) => setQuickForm({ ...quickForm, businessName: e.target.value })}
                           placeholder="Acme Corp"
-                          className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-700 rounded-[2px] bg-white dark:bg-[#121212] focus:outline-none focus:border-accent"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1">
+                      <label className="block text-xs font-medium text-ink mb-1.5">
                         Brief Project Overview
                       </label>
                       <textarea
@@ -296,22 +293,22 @@ export default function Packages() {
                         value={quickForm.details}
                         onChange={(e) => setQuickForm({ ...quickForm, details: e.target.value })}
                         placeholder="Tell us what you are building, target timeline, and goals..."
-                        className="w-full px-3 py-2 text-xs border border-neutral-300 dark:border-neutral-700 rounded-[2px] bg-white dark:bg-[#121212] focus:outline-none focus:border-accent resize-none"
+                        className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors resize-none"
                       />
                     </div>
 
-                    <div className="pt-2 flex justify-end gap-2">
+                    <div className="pt-3 flex justify-end gap-3">
                       <button
                         type="button"
                         onClick={() => setQuickBookingPackage(null)}
-                        className="px-4 py-2 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-[2px] transition-colors"
+                        className="px-5 py-2.5 text-xs font-normal text-muted hover:text-ink rounded-full transition-colors"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="px-5 py-2 bg-accent hover:bg-accent-alt text-white text-xs font-semibold rounded-[2px] transition-colors disabled:opacity-50"
+                        className="apple-pill-btn text-xs px-6 py-2.5 font-normal disabled:opacity-50"
                       >
                         {isSubmitting ? "Submitting..." : "Send Sprint Request"}
                       </button>
@@ -328,7 +325,7 @@ export default function Packages() {
   );
 }
 
-// Sub-Component: Engagement Card in Microsoft Fluent Design
+// Sub-Component: Engagement Card in Apple Design
 interface EngagementCardProps {
   key?: React.Key;
   item: PackageItem;
@@ -340,10 +337,10 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
 
   return (
     <article
-      className={`p-6 rounded-[2px] flex flex-col justify-between transition-all bg-white dark:bg-[#1a1a1a] ${
+      className={`p-7 rounded-[28px] flex flex-col justify-between transition-all duration-300 ${
         isFeatured
-          ? "border-2 border-accent shadow-sm relative"
-          : "border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 hover:shadow-sm"
+          ? "border-2 border-[#0071e3] shadow-lg bg-white dark:bg-[#1c1c1e] relative"
+          : "border border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:shadow-md"
       }`}
     >
       <div className="space-y-4">
@@ -351,55 +348,55 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
         {/* Header: Badge & Turnaround */}
         <div className="flex items-center justify-between gap-2">
           {item.badge ? (
-            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[2px] bg-accent text-white">
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3] text-white">
               {item.badge.split("•")[0]}
             </span>
           ) : (
-            <span className="text-[11px] text-neutral-400 font-semibold">
+            <span className="text-xs text-neutral-400 font-medium">
               {item.num}
             </span>
           )}
-          <span className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-1">
-            <Clock size={11} />
+          <span className="text-xs text-muted flex items-center gap-1">
+            <Clock size={12} />
             <span>{item.turnaround}</span>
           </span>
         </div>
 
         {/* Title & Target */}
         <div>
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-white group-hover:text-accent transition-colors">
+          <h3 className="text-lg font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
             {item.name}
           </h3>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+          <p className="text-xs text-muted mt-0.5">
             For {item.target}
           </p>
         </div>
 
         {/* Price Row */}
-        <div className="py-2 border-y border-neutral-100 dark:border-neutral-800/80 flex items-baseline gap-1.5">
-          <span className="text-xs text-neutral-500">Starting at</span>
-          <span className="text-2xl font-bold text-neutral-900 dark:text-white">
+        <div className="py-2.5 border-y border-black/[0.06] dark:border-white/[0.08] flex items-baseline gap-1.5">
+          <span className="text-xs text-muted">Starting at</span>
+          <span className="text-2xl font-bold text-ink">
             {item.price}
           </span>
           {item.pricePeriod && (
-            <span className="text-xs text-neutral-500">{item.pricePeriod}</span>
+            <span className="text-xs text-muted">{item.pricePeriod}</span>
           )}
         </div>
 
         {/* Brief Narrative */}
-        <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+        <p className="text-xs text-muted leading-relaxed">
           {item.desc}
         </p>
 
         {/* Inclusions */}
         <div className="space-y-2 pt-1">
-          <span className="text-[11px] font-semibold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider block">
+          <span className="text-[11px] font-semibold text-ink uppercase tracking-wider block">
             What&apos;s Included
           </span>
-          <ul className="space-y-1.5">
+          <ul className="space-y-2">
             {item.includes.map((inc, i) => (
               <li key={i} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-                <CheckCircle2 size={13} className="text-accent shrink-0 mt-0.5" />
+                <CheckCircle2 size={14} className="text-[#0071e3] shrink-0 mt-0.5" />
                 <span className="leading-snug">{inc}</span>
               </li>
             ))}
@@ -409,23 +406,23 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
       </div>
 
       {/* Buttons */}
-      <div className="pt-6 mt-6 border-t border-neutral-200 dark:border-neutral-800 space-y-2">
+      <div className="pt-6 mt-6 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2.5">
         <Link
           to={`/contact?package=${item.ctaParam}`}
-          className={`w-full py-2.5 px-4 rounded-[2px] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`w-full py-2.5 px-4 rounded-full text-xs font-normal transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
             isFeatured
-              ? "bg-accent hover:bg-accent-alt text-white shadow-xs"
-              : "bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
+              ? "apple-pill-btn"
+              : "apple-pill-btn-secondary"
           }`}
         >
           <span>{item.ctaText}</span>
-          <ArrowRight size={13} />
+          <ChevronRight size={13} />
         </Link>
 
         <button
           type="button"
           onClick={() => onQuickBook(item)}
-          className="w-full py-1.5 text-xs text-neutral-500 hover:text-accent dark:hover:text-accent transition-colors flex items-center justify-center gap-1 cursor-pointer"
+          className="w-full py-1 text-xs text-muted hover:text-[#0071e3] transition-colors flex items-center justify-center gap-1 cursor-pointer font-normal"
         >
           <span>Instant Inquire</span>
           <ChevronRight size={12} />

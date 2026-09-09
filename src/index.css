@@ -3,25 +3,27 @@
 @variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: Georgia, serif;
-  --font-mono: "Cascadia Code", "Cascadia Mono", "Segoe UI Mono", Consolas, "Courier New", monospace;
-  --color-accent: #0067b8;
-  --color-accent-alt: #005da6;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "New York", Georgia, serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  --color-accent: #0071e3;
+  --color-accent-alt: #0077ed;
   --color-bg: #ffffff;
-  --color-surface: #f4f4f5;
-  --color-ink: #111111;
-  --color-muted: #505050;
-  --color-border: #e4e4e7;
+  --color-surface: #f5f5f7;
+  --color-surface-hover: #ebebee;
+  --color-ink: #1d1d1f;
+  --color-muted: #86868b;
+  --color-border: rgba(0, 0, 0, 0.08);
 }
 
 .dark {
-  --color-bg: #111111;
-  --color-surface: #1c1c1c;
-  --color-ink: #ffffff;
-  --color-muted: #9e9e9e;
-  --color-border: #2e2e2e;
+  --color-bg: #000000;
+  --color-surface: #161617;
+  --color-surface-hover: #1d1d1f;
+  --color-ink: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-border: rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
@@ -31,11 +33,10 @@
   }
 
   body {
-    @apply text-ink selection:bg-accent selection:text-white font-sans antialiased bg-bg;
+    @apply text-ink selection:bg-[#0071e3] selection:text-white font-sans antialiased bg-bg;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
@@ -43,28 +44,27 @@
     @apply bg-bg;
   }
 
-  /* Microsoft-inspired clean headings system with precise optical metrics */
+  /* Apple-inspired clean headings system with precise optical metrics */
   h1, h2, h3, h4, h5, h6 {
     @apply font-display text-ink;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
   }
 
   h1 {
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.08;
     letter-spacing: -0.025em;
   }
 
   h2 {
     font-weight: 600;
-    line-height: 1.22;
+    line-height: 1.15;
     letter-spacing: -0.02em;
   }
 
   h3 {
     font-weight: 600;
-    line-height: 1.28;
+    line-height: 1.25;
     letter-spacing: -0.015em;
   }
 
@@ -85,42 +85,36 @@
 }
 
 @layer utilities {
-  .text-watermark {
-    font-size: clamp(4rem, 16vw, 18rem);
-    line-height: 0.8;
-    font-weight: 800;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(0, 0, 0, 0.08);
-    user-select: none;
-    pointer-events: none;
+  .apple-hero-headline {
+    @apply text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight leading-[1.05] text-ink;
   }
 
-  .dark .text-watermark {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  .apple-subheadline {
+    @apply text-lg sm:text-xl md:text-2xl text-muted font-normal leading-relaxed;
   }
 
-  .editorial-border {
-    @apply border-ink/10 dark:border-white/10;
+  .apple-card {
+    @apply bg-surface border border-black/[0.06] dark:border-white/[0.08] rounded-[28px] transition-all duration-300;
   }
 
-  .glass-badge {
-    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono uppercase font-semibold tracking-wider bg-ink/5 dark:bg-white/10 border border-ink/10 dark:border-white/15;
+  .apple-card-elevated {
+    @apply bg-white dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] rounded-[28px] shadow-sm hover:shadow-md transition-all duration-300;
   }
 
-  .glass-pill {
-    @apply bg-ink/[0.03] dark:bg-white/[0.05] border border-ink/10 dark:border-white/15 rounded-full;
+  .apple-pill-btn {
+    @apply bg-[#0071e3] hover:bg-[#0077ed] text-white rounded-full px-5 py-2 text-sm font-normal transition-all inline-flex items-center justify-center gap-1.5 shadow-xs cursor-pointer;
   }
 
-  .glass-card {
-    @apply bg-white dark:bg-[#121215] border border-ink/10 dark:border-white/10 rounded-2xl transition-all duration-300;
+  .apple-pill-btn-secondary {
+    @apply bg-[#e8e8ed] dark:bg-[#2c2c2e] hover:bg-[#d8d8dd] dark:hover:bg-[#3a3a3c] text-[#1d1d1f] dark:text-[#f5f5f7] rounded-full px-5 py-2 text-sm font-normal transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer;
   }
 
-  .glass-panel {
-    @apply bg-white/80 dark:bg-[#121215]/80 backdrop-blur-xl border border-ink/10 dark:border-white/10 rounded-3xl;
+  .apple-link {
+    @apply text-[#0071e3] hover:underline inline-flex items-center gap-1 text-sm sm:text-base font-normal;
   }
 
-  .glass-input {
-    @apply bg-ink/[0.02] dark:bg-white/[0.04] border border-ink/10 dark:border-white/15 rounded-xl px-4 py-3.5 text-ink focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all;
+  .apple-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-black/[0.04] dark:bg-white/[0.08] text-muted;
   }
 }
 

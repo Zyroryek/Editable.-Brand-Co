@@ -63,43 +63,43 @@ interface PortfolioCardProps {
 
 const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
   return (
-    <div className="group bg-white dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 rounded-[2px] overflow-hidden hover:shadow-md hover:border-neutral-300 dark:hover:border-neutral-700 transition-all flex flex-col justify-between h-full">
+    <div className="group bg-white dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] rounded-[20px] overflow-hidden hover:shadow-lg hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between h-full">
       
-      {/* Image Viewport */}
-      <div className="relative w-full aspect-[4/3] overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+      {/* Image Viewport - Sleeker aspect ratio for compact 2-in-a-line layout */}
+      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f5f5f7] dark:bg-[#1d1d1f] border-b border-black/[0.04] dark:border-white/[0.06]">
         <img
           src={project.image}
           alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           onError={(e) => {
             const target = e.currentTarget;
             target.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop";
           }}
         />
         <div className="absolute top-2.5 left-2.5">
-          <span className="text-[11px] font-semibold bg-white/95 dark:bg-black/90 text-neutral-800 dark:text-neutral-200 px-2 py-0.5 rounded-[2px] border border-neutral-200/50 dark:border-neutral-700/50 shadow-xs">
+          <span className="text-[10px] font-medium bg-white/85 dark:bg-black/75 backdrop-blur-md text-neutral-800 dark:text-neutral-200 px-2.5 py-0.5 rounded-full border border-black/5 dark:border-white/10 shadow-2xs">
             {project.categoryLabel}
           </span>
         </div>
       </div>
 
-      {/* Card Content */}
-      <div className="p-5 flex-grow flex flex-col justify-between space-y-3">
+      {/* Card Content - Compact & Refined */}
+      <div className="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="text-sm font-semibold text-neutral-900 dark:text-white group-hover:text-accent transition-colors">
+            <h3 className="text-sm sm:text-base font-semibold text-ink group-hover:text-[#0071e3] transition-colors leading-tight">
               {project.title}
             </h3>
-            <span className="text-xs text-neutral-400 font-normal">{project.year}</span>
+            <span className="text-[11px] text-neutral-400 font-normal shrink-0">{project.year}</span>
           </div>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-muted line-clamp-2 leading-relaxed">
             {project.description}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-xs font-semibold text-accent">
-          <span className="hover:underline flex items-center gap-1">
-            <span>View case study</span>
+        <div className="pt-3 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs">
+          <span className="text-[#0071e3] group-hover:underline flex items-center gap-1 font-normal text-xs">
+            <span>Case Study</span>
             <ChevronRight size={13} />
           </span>
           <span className="text-[11px] text-neutral-400 font-normal">{project.studio}</span>
@@ -119,32 +119,32 @@ export default function Portfolio() {
   });
 
   return (
-    <section id="portfolio-section" className="py-16 md:py-20 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+    <section id="portfolio-section" className="py-16 max-w-[1024px] mx-auto px-4 sm:px-6">
       {/* Top Header */}
       <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1">
-            Portfolio Showcase
+          <span className="apple-badge mb-2">
+            Selected Artifacts
           </span>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-            Selected Work &amp; Case Studies
+          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-ink">
+            Crafted with uncompromising precision.
           </h2>
         </div>
 
-        {/* Microsoft-Style Tab Switcher */}
-        <div className="inline-flex items-center gap-1 p-1 bg-neutral-100 dark:bg-neutral-800 rounded-[2px] border border-neutral-200 dark:border-neutral-700 self-start sm:self-auto">
+        {/* Apple Segmented Pill Switcher */}
+        <div className="inline-flex items-center gap-1 p-1 bg-black/[0.05] dark:bg-white/[0.1] rounded-full self-start sm:self-auto">
           {([
-            { id: "all", label: "All Projects" },
+            { id: "all", label: "All Works" },
             { id: "logo", label: "Brand Identity" },
-            { id: "poster", label: "Visual Design" }
+            { id: "poster", label: "Visual Systems" }
           ] as const).map((tab) => (
             <button
               key={tab.id}
               onClick={() => setFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-[2px] text-xs font-semibold transition-all cursor-pointer ${
+              className={`px-3.5 py-1 rounded-full text-xs font-normal transition-all cursor-pointer ${
                 filter === tab.id
-                  ? "bg-white dark:bg-[#1a1a1a] text-neutral-900 dark:text-white shadow-xs"
-                  : "text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white"
+                  ? "bg-white dark:bg-[#1d1d1f] text-ink shadow-xs font-medium"
+                  : "text-muted hover:text-ink"
               }`}
             >
               {tab.label}
@@ -153,17 +153,17 @@ export default function Portfolio() {
         </div>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Grid - 2 per line on desktop/tablet, compact styling */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.25 }}
             >
               <PortfolioCard project={project} />
             </motion.div>
@@ -172,12 +172,12 @@ export default function Portfolio() {
       </div>
 
       {/* Explore More Link */}
-      <div className="mt-8 text-center sm:text-right">
+      <div className="mt-8 text-center sm:text-right max-w-4xl mx-auto">
         <Link
           to="/packages"
-          className="text-xs font-semibold text-accent hover:underline inline-flex items-center gap-1"
+          className="apple-link text-xs sm:text-sm font-normal"
         >
-          <span>Need custom work like this? Explore engagements</span>
+          <span>Explore all studio sprints and creative capabilities</span>
           <ChevronRight size={14} />
         </Link>
       </div>

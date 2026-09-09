@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import PageTransition from "../components/PageTransition";
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronRight,
   Sparkles,
   Rocket,
@@ -14,7 +13,11 @@ import {
   ShieldCheck,
   Zap,
   CheckCircle2,
-  Clock
+  Clock,
+  ArrowUpRight,
+  Building2,
+  Users,
+  Code2
 } from "lucide-react";
 import Portfolio from "../components/Portfolio";
 import { PRODUCTIZED_SPRINTS, SPECIALIZED_OFFERINGS, EDITABLE_CARE_TIERS } from "../data/studioData";
@@ -30,7 +33,7 @@ const FEATURED_ENGAGEMENTS = [
   EDITABLE_CARE_TIERS[1], // Growth Care (Recurring)
 ];
 
-// Microsoft-style quick capability tiles
+// Apple-style capability tiles
 const QUICK_TILES = [
   {
     icon: Rocket,
@@ -75,120 +78,125 @@ export default function Home() {
     <PageTransition>
       <div className="relative w-full">
 
-        {/* 1. HERO BANNER (Microsoft Modern Minimalist Style) */}
-        <section className="pt-8 sm:pt-12 md:pt-16 pb-12 md:pb-16 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Clear, High-Contrast Typography & CTAs */}
-            <div className="lg:col-span-6 space-y-5">
+        {/* 1. APPLE KEYNOTE HERO BANNER */}
+        <section className="pt-12 sm:pt-16 md:pt-20 pb-16 max-w-[1024px] mx-auto px-4 sm:px-6 text-center">
+          
+          {/* Eyebrow badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-3"
+          >
+            <span className="text-xs sm:text-sm font-semibold tracking-tight text-neutral-500 dark:text-neutral-400">
+              Creative Technology Studio
+            </span>
+          </motion.div>
+
+          {/* Confident Apple Display Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.06] max-w-4xl mx-auto"
+          >
+            We build iconic brands and digital experiences.
+          </motion.h1>
+
+          {/* Elegant Subhead */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-4 sm:mt-5 text-lg sm:text-2xl text-muted font-normal leading-relaxed max-w-2xl mx-auto"
+          >
+            Bridging Brand Strategy, Modern Interface Design, High-Speed Code, and Kinetic Motion into one cohesive digital system.
+          </motion.p>
+
+          {/* Apple Dual Action Row (Pill + Text Link) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center justify-center gap-4 pt-6"
+          >
+            <Link
+              to="/packages"
+              className="apple-pill-btn text-sm px-6 py-2.5 font-normal tracking-tight shadow-sm hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>Explore Packages</span>
+            </Link>
+
+            <Link
+              to="/contact?package=startup-launch-kit"
+              className="apple-pill-btn-secondary text-sm px-6 py-2.5 font-normal tracking-tight hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>Book Studio Kickoff</span>
+              <ChevronRight size={15} />
+            </Link>
+          </motion.div>
+
+          {/* Micro Specs Ribbon */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-400 font-normal"
+          >
+            <div className="flex items-center gap-1.5">
+              <Clock size={13} className="text-[#0071e3]" />
+              <span>2–4 Week Turnarounds</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <ShieldCheck size={13} className="text-[#0071e3]" />
+              <span>Fixed-Price Guarantee</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 size={13} className="text-[#0071e3]" />
+              <span>100% Commercial IP Ownership</span>
+            </div>
+          </motion.div>
+
+          {/* Apple Studio Display Showcase Frame */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-12 sm:mt-16 w-full"
+          >
+            <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] shadow-2xl group">
+              <img
+                src={heroDeskWorkspace}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.includes("unsplash")) {
+                    target.src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop";
+                  }
+                }}
+                alt="Editable Creative Studio - Modern Workspace"
+                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.01]"
+                referrerPolicy="no-referrer"
+                loading="eager"
+              />
               
-              {/* Category Pill Tag */}
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                <span className="text-xs font-semibold tracking-normal text-neutral-800 dark:text-neutral-200">
-                  Creative Technology Studio
+              {/* Apple Glass Bottom Ribbon */}
+              <div className="p-4 sm:p-5 bg-white/80 dark:bg-[#161617]/80 backdrop-blur-xl border-t border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center text-xs">
+                <div className="flex items-center gap-2 font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Production Design &amp; Web Engine</span>
+                </div>
+                <span className="text-neutral-500 dark:text-neutral-400 text-[11px]">
+                  Editable 2026 Edition
                 </span>
               </div>
-
-              {/* Confident Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-white leading-[1.12]"
-              >
-                We build iconic brands and digital experiences that people remember.
-              </motion.h1>
-
-              {/* Concise Description */}
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-xl"
-              >
-                Bridging Brand Strategy, Modern Interface Design, High-Speed Code, and Kinetic Motion into one cohesive digital system for ambitious founders.
-              </motion.p>
-
-              {/* Microsoft-Style CTA Row */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap items-center gap-4 pt-2"
-              >
-                <Link
-                  to="/packages"
-                  className="px-5 py-2.5 bg-accent hover:bg-accent-alt text-white font-semibold text-sm rounded-[2px] transition-colors shadow-xs inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <span>Explore Packages</span>
-                  <ArrowRight size={14} />
-                </Link>
-
-                <Link
-                  to="/contact?package=startup-launch-kit"
-                  className="text-accent hover:underline font-semibold text-sm inline-flex items-center gap-1 group py-2"
-                >
-                  <span>Book Studio Kickoff</span>
-                  <ChevronRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </motion.div>
-
-              {/* Trust Metric Micro-Row */}
-              <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center gap-6 text-xs text-neutral-500 dark:text-neutral-400">
-                <div className="flex items-center gap-1.5">
-                  <Clock size={13} className="text-accent" />
-                  <span>2–4 Week Turnarounds</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <ShieldCheck size={13} className="text-accent" />
-                  <span>Fixed-Price Guarantee</span>
-                </div>
-              </div>
-
             </div>
+          </motion.div>
 
-            {/* Right Column: Clean Workspace Photography Preview */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-6 w-full"
-            >
-              <div className="relative overflow-hidden rounded-[2px] bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-md group">
-                <img
-                  src={heroDeskWorkspace}
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (!target.src.includes("unsplash")) {
-                      target.src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop";
-                    }
-                  }}
-                  alt="Editable Creative Studio - Modern Workspace"
-                  className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                />
-                
-                {/* Clean Bottom Overlay Bar */}
-                <div className="p-3 bg-white/95 dark:bg-[#1c1c1c]/95 backdrop-blur-md border-t border-neutral-200 dark:border-neutral-800 flex justify-between items-center text-xs">
-                  <div className="flex items-center gap-2 font-medium text-neutral-800 dark:text-neutral-200">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span>Brand &amp; Web Production Suite</span>
-                  </div>
-                  <span className="text-neutral-500 dark:text-neutral-400 text-[11px]">
-                    2026 Edition
-                  </span>
-                </div>
-              </div>
-            </motion.div>
-
-          </div>
         </section>
 
-        {/* 2. SIGNATURE MICROSOFT QUICK ACCESS TILES */}
-        <section className="py-8 bg-neutral-100/50 dark:bg-[#161616]/50 border-y border-neutral-200 dark:border-neutral-800">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        {/* 2. SIGNATURE APPLE QUICK CAPABILITY TILES */}
+        <section className="py-12 bg-[#f5f5f7] dark:bg-[#161617]/60 border-y border-black/[0.06] dark:border-white/[0.08]">
+          <div className="max-w-[1024px] mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
               {QUICK_TILES.map((tile, i) => {
                 const IconComponent = tile.icon;
@@ -196,20 +204,20 @@ export default function Home() {
                   <Link
                     key={i}
                     to={tile.link}
-                    className="p-4 bg-white dark:bg-[#1e1e1e] border border-neutral-200 dark:border-neutral-800 rounded-[2px] hover:shadow-sm hover:border-accent dark:hover:border-accent transition-all group flex flex-col justify-between"
+                    className="p-5 bg-white dark:bg-[#1d1d1f] rounded-[20px] border border-black/[0.04] dark:border-white/[0.06] hover:shadow-md hover:scale-[1.02] transition-all group flex flex-col justify-between"
                   >
-                    <div className="space-y-2">
-                      <div className="w-8 h-8 rounded-[2px] bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors">
-                        <IconComponent size={16} />
+                    <div className="space-y-2.5">
+                      <div className="w-9 h-9 rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] flex items-center justify-center text-[#0071e3] group-hover:bg-[#0071e3] group-hover:text-white transition-colors">
+                        <IconComponent size={18} />
                       </div>
-                      <h3 className="text-xs font-semibold text-neutral-900 dark:text-white group-hover:text-accent transition-colors leading-tight">
+                      <h3 className="text-xs font-semibold text-ink leading-tight">
                         {tile.title}
                       </h3>
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-snug line-clamp-2">
+                      <p className="text-[11px] text-muted leading-snug line-clamp-2">
                         {tile.desc}
                       </p>
                     </div>
-                    <div className="pt-3 text-[11px] font-semibold text-accent flex items-center gap-1 group-hover:underline">
+                    <div className="pt-3 text-[11px] font-normal text-[#0071e3] flex items-center gap-0.5 group-hover:underline">
                       <span>Learn more</span>
                       <ChevronRight size={12} />
                     </div>
@@ -221,39 +229,162 @@ export default function Home() {
         </section>
 
         {/* 3. SELECTED WORK SHOWCASE */}
-        <div id="portfolio-section">
+        <div id="portfolio-section" className="py-8">
           <Portfolio />
         </div>
 
-        {/* 4. FEATURED PACKAGES & SERVICES (Microsoft-style Bento Cards) */}
-        <section className="py-16 md:py-20 border-t border-neutral-200 dark:border-neutral-800 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-          
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
-            <div>
-              <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1">
-                Productized Sprints
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-                Engineered for rapid growth and clear ROI
-              </h2>
+        {/* 3.5 ABOUT THE STUDIO / COMPANY SPOTLIGHT */}
+        <section className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] max-w-[1024px] mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span className="apple-badge">
+              About The Studio
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
+              Where bespoke design meets production code.
+            </h2>
+            <p className="text-base text-muted max-w-xl mx-auto font-normal">
+              Editable Creative Studio was founded to eliminate traditional agency bloat. We engineer living brand identities, scalable web architectures, and kinetic digital experiences.
+            </p>
+          </div>
+
+          {/* Company Bento Grid */}
+          <div className="space-y-4">
+            
+            {/* Top Row: Main Ethos Card & Quick Studio Metrics */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              {/* Main Ethos Card */}
+              <div className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex flex-col justify-between space-y-6">
+                <div className="space-y-4">
+                  <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+                    <Building2 size={20} />
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+                    Built to be adaptable. Engineered to scale.
+                  </h3>
+                  <p className="text-sm sm:text-base text-muted leading-relaxed font-normal">
+                    Most digital agencies hand over static mockups or fragile templates that crumble as your product evolves. We do things differently. At Editable, we create modular design tokens, production-ready React and TypeScript codebases, and brand systems that your team can effortlessly edit, adapt, and scale.
+                  </p>
+                </div>
+
+                <div className="pt-2 flex items-center gap-4">
+                  <Link
+                    to="/about"
+                    className="apple-pill-btn text-xs sm:text-sm px-5 py-2.5 font-normal inline-flex items-center gap-2"
+                  >
+                    <span>Read Our Studio Story</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-[#0071e3] dark:hover:text-[#0071e3] font-normal transition-colors"
+                  >
+                    Meet the Team &rarr;
+                  </Link>
+                </div>
+              </div>
+
+              {/* Studio Key Metrics Card */}
+              <div className="p-8 sm:p-10 rounded-[28px] bg-white dark:bg-[#1c1c1e] border border-black/[0.06] dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-6">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block mb-1">
+                    Studio Vital Stats
+                  </span>
+                  <h4 className="text-xl font-semibold text-ink">
+                    Predictable Delivery
+                  </h4>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4 divide-y sm:divide-y-0 divide-black/[0.06] dark:divide-white/[0.08]">
+                  <div>
+                    <span className="text-2xl sm:text-3xl font-semibold text-ink block font-mono">2–4 Wks</span>
+                    <span className="text-xs text-muted block mt-0.5">Average sprint turnaround</span>
+                  </div>
+                  <div>
+                    <span className="text-2xl sm:text-3xl font-semibold text-[#0071e3] block font-mono">100%</span>
+                    <span className="text-xs text-muted block mt-0.5">Commercial IP transferred</span>
+                  </div>
+                  <div className="pt-3 sm:pt-0">
+                    <span className="text-2xl sm:text-3xl font-semibold text-ink block font-mono">Zero</span>
+                    <span className="text-xs text-muted block mt-0.5">Middlemen or account reps</span>
+                  </div>
+                  <div className="pt-3 sm:pt-0">
+                    <span className="text-2xl sm:text-3xl font-semibold text-emerald-600 dark:text-emerald-400 block font-mono">Chennai</span>
+                    <span className="text-xs text-muted block mt-0.5">HQ, serving global clients</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <Link
-              to="/packages"
-              className="text-sm font-semibold text-accent hover:underline flex items-center gap-1 shrink-0"
-            >
-              <span>View all packages &amp; pricing</span>
-              <ChevronRight size={16} />
-            </Link>
+
+            {/* Bottom Row: 3 Core Studio Pillars */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              
+              {/* Pillar 1 */}
+              <div className="p-7 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+                <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+                  <Users size={18} />
+                </div>
+                <h4 className="text-base font-semibold text-ink">
+                  Direct Founder Access
+                </h4>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
+                  Work directly with lead designers and technologists from kickoff to launch. No junior account buffers or fragmented communication.
+                </p>
+              </div>
+
+              {/* Pillar 2 */}
+              <div className="p-7 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+                <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+                  <Code2 size={18} />
+                </div>
+                <h4 className="text-base font-semibold text-ink">
+                  Code &amp; Canvas Harmony
+                </h4>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
+                  We don&apos;t just deliver static Figma artboards. We engineer modern, responsive web applications with TypeScript, Tailwind CSS, and smooth motion.
+                </p>
+              </div>
+
+              {/* Pillar 3 */}
+              <div className="p-7 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+                <div className="w-9 h-9 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+                  <ShieldCheck size={18} />
+                </div>
+                <h4 className="text-base font-semibold text-ink">
+                  Full IP Ownership
+                </h4>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
+                  Every asset, logo vector, component library, and repository line is 100% yours upon sprint completion. Zero hidden license traps.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        {/* 4. APPLE BENTO LINEUP: PRODUCTIZED SPRINTS */}
+        <section className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] max-w-[1024px] mx-auto px-4 sm:px-6">
+          
+          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <span className="apple-badge">
+              Sprint Lineup
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink">
+              Engineered for rapid growth and clear ROI.
+            </h2>
+            <p className="text-base text-muted max-w-xl mx-auto">
+              Transparent, fixed pricing. Senior hands-on craft. Zero agency retainers.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {FEATURED_ENGAGEMENTS.map((pkg) => (
               <div
                 key={pkg.id}
-                className={`p-6 sm:p-7 border rounded-[2px] flex flex-col justify-between transition-all bg-white dark:bg-[#1a1a1a] ${
+                className={`p-7 rounded-[28px] flex flex-col justify-between transition-all ${
                   pkg.isFeatured
-                    ? "border-accent shadow-sm ring-1 ring-accent/30 relative"
-                    : "border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 hover:shadow-sm"
+                    ? "bg-white dark:bg-[#1c1c1e] border-2 border-[#0071e3] shadow-lg relative"
+                    : "bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] hover:shadow-md"
                 }`}
               >
                 <div className="space-y-4">
@@ -262,34 +393,34 @@ export default function Home() {
                   <div className="flex justify-between items-start gap-2">
                     <div className="flex items-center gap-2">
                       {pkg.badge && (
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[2px] bg-accent text-white">
+                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3] text-white">
                           {pkg.badge.split("•")[0]}
                         </span>
                       )}
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">
+                      <span className="text-xs text-muted">
                         {pkg.turnaround}
                       </span>
                     </div>
-                    <span className="text-sm font-bold text-neutral-900 dark:text-white">
+                    <span className="text-base font-semibold text-ink">
                       {pkg.price}{pkg.pricePeriod || ""}
                     </span>
                   </div>
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className="text-lg font-semibold text-neutral-900 dark:text-white group-hover:text-accent transition-colors">
+                    <h3 className="text-xl font-semibold text-ink">
                       {pkg.name}
                     </h3>
-                    <p className="text-xs text-neutral-600 dark:text-neutral-300 mt-1 leading-relaxed">
+                    <p className="text-xs text-muted mt-1.5 leading-relaxed">
                       {pkg.desc}
                     </p>
                   </div>
 
                   {/* Deliverables Checklist */}
-                  <ul className="space-y-1.5 pt-3 border-t border-neutral-100 dark:border-neutral-800/80">
+                  <ul className="space-y-2 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
                     {pkg.includes.slice(0, 4).map((item, idx) => (
                       <li key={idx} className="text-xs text-neutral-600 dark:text-neutral-300 flex items-center gap-2">
-                        <CheckCircle2 size={13} className="text-accent shrink-0" />
+                        <CheckCircle2 size={14} className="text-[#0071e3] shrink-0" />
                         <span className="line-clamp-1">{item}</span>
                       </li>
                     ))}
@@ -297,42 +428,53 @@ export default function Home() {
 
                 </div>
 
-                {/* Bottom Action Links */}
-                <div className="pt-6 mt-6 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+                {/* Bottom Action Pill & Details */}
+                <div className="pt-6 mt-6 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
                   <Link
                     to={`/contact?package=${pkg.ctaParam}`}
-                    className="text-xs font-semibold text-accent hover:underline flex items-center gap-1"
+                    className="apple-pill-btn text-xs px-4 py-2 font-normal"
                   >
                     <span>{pkg.ctaText}</span>
-                    <ChevronRight size={14} />
+                    <ChevronRight size={13} />
                   </Link>
 
                   <Link
                     to="/packages"
-                    className="text-xs text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 transition-colors"
+                    className="text-xs text-muted hover:text-ink transition-colors"
                   >
-                    Details
+                    View details
                   </Link>
                 </div>
               </div>
             ))}
           </div>
 
+          <div className="mt-12 text-center">
+            <Link
+              to="/packages"
+              className="apple-link text-base font-medium"
+            >
+              <span>Compare all sprint scopes and retainer packages</span>
+              <ChevronRight size={16} />
+            </Link>
+          </div>
+
         </section>
 
-        {/* 5. ENTERPRISE BANNER / STUDIO STATEMENT (Microsoft Copilot Banner Style) */}
-        <section className="py-16 md:py-20 bg-neutral-900 text-white border-y border-neutral-800">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-6">
+        {/* 5. CINEMATIC APPLE KEYNOTE BANNER */}
+        <section className="py-24 bg-black text-white border-y border-neutral-900 relative overflow-hidden">
+          <div className="absolute inset-0 bg-radial from-neutral-800/30 to-transparent pointer-events-none" />
+          <div className="max-w-[1024px] mx-auto px-4 sm:px-6 text-center space-y-6 relative z-10">
             <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 block">
-              Studio Philosophy
+              Studio Manifesto
             </span>
-            <h3 className="text-2xl sm:text-4xl md:text-5xl font-semibold max-w-4xl mx-auto leading-tight tracking-tight text-neutral-100">
-              &ldquo;We design digital artifacts that endure. Zero clutter. Zero template boilerplate. Just pure intention.&rdquo;
+            <h3 className="text-3xl sm:text-5xl md:text-6xl font-semibold max-w-4xl mx-auto leading-tight tracking-tight text-white">
+              &ldquo;We design digital artifacts that endure. Zero clutter. Zero boilerplate. Just pure intention.&rdquo;
             </h3>
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-accent hover:bg-accent-alt text-white text-sm font-semibold rounded-[2px] transition-colors shadow-xs"
+                className="apple-pill-btn text-sm px-6 py-2.5 font-normal"
               >
                 <span>Read our studio manifesto</span>
                 <ArrowRight size={14} />
@@ -341,52 +483,55 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. WHY CHOOSE EDITABLE (Microsoft 3-Column Value System) */}
-        <section className="py-16 md:py-24 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+        {/* 6. APPLE VALUE PILLARS (Why Editable) */}
+        <section className="py-24 max-w-[1024px] mx-auto px-4 sm:px-6">
           
-          <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold text-neutral-900 dark:text-white">
-              Why founders partner with Editable
+          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+            <span className="apple-badge">
+              The Editable Advantage
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+              Why ambitious founders partner with Editable.
             </h2>
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              Direct access to senior creative technologists. Transparent sprint scopes with no agency fluff.
+            <p className="text-base text-muted">
+              Direct collaboration with senior creative technologists. Zero agency fluff.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
-            <div className="p-6 bg-white dark:bg-[#1a1a1a] border border-neutral-200 dark:border-neutral-800 rounded-[2px] space-y-3">
-              <div className="w-8 h-8 rounded-[2px] bg-accent/10 text-accent flex items-center justify-center font-bold text-sm">
+            <div className="p-8 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 text-ink flex items-center justify-center font-semibold text-sm">
                 01
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-xl font-semibold text-ink">
                 Strategic Minimalism
               </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                We strip away decorative distraction to find the core purpose of your brand. Purposeful aesthetics that command customer trust and enterprise credibility.
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                We strip away decorative distraction to reveal the core purpose of your brand. Purposeful aesthetics that command customer trust and enterprise credibility.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-[#1a1a1a] border border-neutral-200 dark:border-neutral-800 rounded-[2px] space-y-3">
-              <div className="w-8 h-8 rounded-[2px] bg-accent/10 text-accent flex items-center justify-center font-bold text-sm">
+            <div className="p-8 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 text-ink flex items-center justify-center font-semibold text-sm">
                 02
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-xl font-semibold text-ink">
                 High-Converting UI/UX
               </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
-                Every layout, button hierarchy, and visual micro-interaction is engineered to hold user attention and convert visitors into active customers.
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                Every layout, visual hierarchy, and micro-interaction is engineered to engage user attention and convert visitors into active customers.
               </p>
             </div>
 
-            <div className="p-6 bg-white dark:bg-[#1a1a1a] border border-neutral-200 dark:border-neutral-800 rounded-[2px] space-y-3">
-              <div className="w-8 h-8 rounded-[2px] bg-accent/10 text-accent flex items-center justify-center font-bold text-sm">
+            <div className="p-8 rounded-[28px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
+              <div className="w-10 h-10 rounded-full bg-black/5 dark:bg-white/10 text-ink flex items-center justify-center font-semibold text-sm">
                 03
               </div>
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-xl font-semibold text-ink">
                 Rapid Sprint Velocity
               </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed">
                 Fixed timelines and agile 2-to-4 week sprints. We take your requirements and deliver a production-ready website and design system in record time.
               </p>
             </div>
