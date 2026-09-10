@@ -87,7 +87,7 @@ export default function QuickSearchModal({ isOpen, onClose }: QuickSearchModalPr
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
+                    <span className="text-sm font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
                       {pkg.name}
                     </span>
                     <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-muted font-mono">
@@ -98,7 +98,7 @@ export default function QuickSearchModal({ isOpen, onClose }: QuickSearchModalPr
                     {pkg.desc}
                   </p>
                 </div>
-                <ArrowRight size={14} className="text-muted group-hover:text-[#0071e3] group-hover:translate-x-1 transition-all shrink-0 ml-3" />
+                <ArrowRight size={14} className="text-muted group-hover:text-[#ff5500] group-hover:translate-x-1 transition-all shrink-0 ml-3" />
               </button>
             ))}
 
@@ -121,12 +121,12 @@ export default function QuickSearchModal({ isOpen, onClose }: QuickSearchModalPr
                     className="w-full p-2.5 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-left transition-colors flex items-center justify-between group block"
                   >
                     <div>
-                      <span className="text-xs font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
+                      <span className="text-xs font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
                         {p.label}
                       </span>
                       <p className="text-[11px] text-muted">{p.desc}</p>
                     </div>
-                    <ArrowRight size={13} className="text-muted group-hover:text-[#0071e3] group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight size={13} className="text-muted group-hover:text-[#ff5500] group-hover:translate-x-0.5 transition-all" />
                   </Link>
                 ))}
               </>
@@ -136,7 +136,7 @@ export default function QuickSearchModal({ isOpen, onClose }: QuickSearchModalPr
           {/* Footer Ribbon */}
           <div className="px-4 py-2 bg-black/[0.02] dark:bg-white/[0.02] border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-[11px] text-muted font-mono">
             <span>Press ESC to close</span>
-            <span className="text-[#0071e3]">Direct Senior Studio</span>
+            <span className="text-[#ff5500]">Direct Senior Studio</span>
           </div>
 
         </motion.div>

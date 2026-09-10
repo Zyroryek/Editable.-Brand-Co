@@ -124,7 +124,7 @@ export default function Booking() {
                     <input 
                       type="text" 
                       placeholder="Alex Taylor"
-                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                     />
@@ -135,7 +135,7 @@ export default function Booking() {
                     <input 
                       type="email" 
                       placeholder="alex@example.com"
-                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                     />
@@ -146,7 +146,7 @@ export default function Booking() {
                     <input 
                       type="tel" 
                       placeholder="+91 98765 43210"
-                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     />
@@ -156,7 +156,7 @@ export default function Booking() {
                     <label className="text-xs font-medium text-ink block mb-1.5">Selected Package / Service *</label>
                     <div className="relative">
                       <select 
-                        className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors appearance-none cursor-pointer pr-10"
+                        className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors appearance-none cursor-pointer pr-10"
                         value={form.package}
                         onChange={(e) => setForm({ ...form, package: e.target.value })}
                       >
@@ -183,7 +183,7 @@ export default function Booking() {
                     <textarea 
                       placeholder="Briefly describe your objectives, timeline, or links..."
                       rows={4}
-                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] resize-none transition-colors"
+                      className="w-full px-4 py-3 text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] resize-none transition-colors"
                       value={form.details}
                       onChange={(e) => setForm({ ...form, details: e.target.value })}
                     />

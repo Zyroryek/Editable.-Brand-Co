@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Shield,
   ChevronRight,
+  ChevronDown,
   Search,
   ArrowUp
 } from "lucide-react";
@@ -117,11 +118,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }, [location.pathname]);
 
   const navLinks = [
-    { to: "/", label: "Home" },
-    { to: "/packages", label: "Services & Packages" },
-    { to: "/about", label: "About" },
+    { to: "/packages", label: "Packages", hasDropdown: true },
+    { to: "/about", label: "Studio" },
     { to: "/internship", label: "Internship" },
-    { to: "/contact", label: "Contact" },
+    { to: "/contact", label: "Contact us" },
     { to: "/admin", label: "Admin" },
   ];
 
@@ -130,39 +130,52 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Quick Search Spotlight Modal */}
       <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
 
-      {/* Subtle Top Scroll Progress Line */}
+      {/* Payway Orange Top Scroll Progress Line */}
       <motion.div
-        className="fixed top-0 left-0 h-[2px] z-[100] origin-left bg-accent"
+        className="fixed top-0 left-0 h-[2.5px] z-[100] origin-left bg-[#ff5500]"
         style={{ scaleX: scrollProgress }}
       />
 
-      {/* Modern Apple-style Frosted Global Navigation Bar */}
-      <header className="sticky top-0 z-40 w-full bg-white/80 dark:bg-[#07090e]/80 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/[0.08] transition-colors">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-14 flex items-center justify-between gap-4">
+      {/* Payway-style Frosted Global Navigation Bar */}
+      <header className="sticky top-0 z-40 w-full bg-[#fafaf9]/90 dark:bg-[#0c0d12]/90 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/[0.08] transition-colors">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-15 flex items-center justify-between gap-4">
           
-          {/* Left: Apple-Style Brand Mark */}
+          {/* Left: Deloitte-Style Typographic Brandmark (No Logo) */}
           <div className="flex items-center justify-start flex-1 min-w-0">
             <Link
               to="/"
               onClick={playNavigationSound}
-              className="flex items-center gap-2.5 text-ink hover:opacity-80 transition-opacity group shrink-0"
-              title="Editable Creative Studio - Home"
+              className="inline-flex items-baseline group shrink-0 select-none py-1 transition-opacity hover:opacity-85"
+              title="Editable - Home"
             >
-              <div className="w-6 h-6 rounded-[7px] overflow-hidden bg-black dark:bg-white flex items-center justify-center shrink-0 shadow-xs ring-1 ring-black/10 dark:ring-white/20">
-                <img
-                  src="/logo.jpg"
-                  alt="Editable"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <span className="font-semibold text-sm tracking-tight text-ink font-sans">
+              <span className="text-[22px] sm:text-[24px] font-bold tracking-[-0.035em] text-neutral-950 dark:text-white font-sans">
                 Editable
               </span>
+              <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#ff5500] inline-block mb-[3px] sm:mb-[4px] ml-1 shrink-0" />
             </Link>
           </div>
 
-          {/* Centered Apple-Style Nav Links */}
+          {/* Centered Payway-Style Nav Links */}
           <nav className="hidden md:flex items-center justify-center gap-6 lg:gap-8 flex-shrink-0">
+            <Link
+              to="/"
+              onClick={playNavigationSound}
+              className={cn(
+                "text-[13px] font-medium transition-colors relative py-1",
+                location.pathname === "/"
+                  ? "text-ink dark:text-white font-semibold"
+                  : "text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white"
+              )}
+            >
+              Home
+              {location.pathname === "/" && (
+                <motion.div
+                  layoutId="activeNavIndicator"
+                  className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#ff5500] rounded-full"
+                />
+              )}
+            </Link>
+
             {navLinks.map((link) => {
               const isHash = link.to.includes("#");
               const isActive = !isHash && location.pathname === link.to;
@@ -173,9 +186,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     key={link.label}
                     href={link.to}
                     onClick={playNavigationSound}
-                    className="text-[13px] font-normal text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors"
+                    className="text-[13px] font-medium text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors inline-flex items-center gap-1 group"
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {link.hasDropdown && (
+                      <ChevronDown size={13} className="text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-200 transition-colors" />
+                    )}
                   </a>
                 );
               }
@@ -186,17 +202,20 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   to={link.to}
                   onClick={playNavigationSound}
                   className={cn(
-                    "text-[13px] transition-colors relative py-1",
+                    "text-[13px] font-medium transition-colors relative py-1 inline-flex items-center gap-1 group",
                     isActive
-                      ? "text-ink dark:text-white font-medium"
+                      ? "text-ink dark:text-white font-semibold"
                       : "text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white"
                   )}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {link.hasDropdown && (
+                    <ChevronDown size={13} className="text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-200 transition-colors" />
+                  )}
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute -bottom-1.5 left-0 right-0 h-[1.5px] bg-[#0071e3] rounded-full"
+                      className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#ff5500] rounded-full"
                     />
                   )}
                 </Link>
@@ -204,7 +223,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          {/* Right Controls: Search, Theme, Audio, Admin, CTA Pill */}
+          {/* Right Controls: Search, Theme, Audio, Payway Orange CTA Pill */}
           <div className="flex items-center justify-end gap-2 sm:gap-3 flex-1 min-w-0">
             {/* Quick Search Spotlight Button */}
             <button
@@ -240,7 +259,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     exit={{ opacity: 0, scale: 0.8 }}
                     transition={{ duration: 0.15 }}
                   >
-                    <Sun size={14} className="text-amber-300" />
+                    <Sun size={14} className="text-amber-400" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -257,11 +276,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
             </button>
 
-            {/* Apple Style Blue Pill CTA */}
+            {/* Payway Signature Vibrant Orange CTA Pill Button */}
             <Link
               to="/packages"
               onClick={playNavigationSound}
-              className="apple-pill-btn text-xs px-3.5 py-1.5 font-normal tracking-tight shadow-xs whitespace-nowrap"
+              className="rounded-[14px] sm:rounded-[16px] px-4 sm:px-5 py-2 bg-[#ff5500] hover:bg-[#ff4000] text-white font-semibold text-xs sm:text-sm shadow-[0_3px_12px_rgba(255,85,0,0.3)] transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap inline-flex items-center gap-1.5"
             >
               <span>Start a project</span>
             </Link>
@@ -282,7 +301,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Mobile Dropdown with Apple Frosted Glass Style */}
+        {/* Mobile Dropdown with Payway Frosted Style */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
@@ -290,9 +309,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="md:hidden overflow-hidden border-t border-black/[0.06] dark:border-white/[0.08] bg-white/95 dark:bg-black/95 backdrop-blur-2xl px-6 py-6"
+              className="md:hidden overflow-hidden border-t border-black/[0.06] dark:border-white/[0.08] bg-[#fafaf9]/98 dark:bg-[#0c0d12]/98 backdrop-blur-2xl px-6 py-6"
             >
               <div className="flex flex-col space-y-3">
+                <Link
+                  to="/"
+                  onClick={() => {
+                    playNavigationSound();
+                    setIsMenuOpen(false);
+                  }}
+                  className={cn(
+                    "text-base font-medium transition-colors block py-1.5",
+                    location.pathname === "/" ? "text-[#ff5500] font-semibold" : "text-neutral-700 dark:text-neutral-300 hover:text-[#ff5500]"
+                  )}
+                >
+                  Home
+                </Link>
+
                 {navLinks.map((link) => {
                   const isHash = link.to.includes("#");
                   const isActive = !isHash && location.pathname === link.to;
@@ -306,7 +339,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                             playNavigationSound();
                             setIsMenuOpen(false);
                           }}
-                          className="text-base font-medium text-neutral-600 dark:text-neutral-300 hover:text-[#0071e3] transition-colors block py-1.5"
+                          className="text-base font-medium text-neutral-600 dark:text-neutral-300 hover:text-[#ff5500] transition-colors block py-1.5"
                         >
                           {link.label}
                         </a>
@@ -319,7 +352,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                           }}
                           className={cn(
                             "text-base font-medium transition-colors block py-1.5",
-                            isActive ? "text-[#0071e3] font-semibold" : "text-neutral-700 dark:text-neutral-300 hover:text-[#0071e3]"
+                            isActive ? "text-[#ff5500] font-semibold" : "text-neutral-700 dark:text-neutral-300 hover:text-[#ff5500]"
                           )}
                         >
                           {link.label}
@@ -498,7 +531,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </a>
                 </li>
                 <li>
-                  <Link to="/admin" className="hover:text-[#0071e3] transition-colors">
+                  <Link to="/admin" className="hover:text-[#ff5500] transition-colors">
                     Admin Portal
                   </Link>
                 </li>

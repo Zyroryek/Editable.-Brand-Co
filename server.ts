@@ -546,6 +546,57 @@ async function startServer() {
     });
   });
 
+  // Explicit Search Engine Crawl Endpoints
+  app.get("/sitemap.xml", (req, res) => {
+    const sitemapFile = path.join(process.cwd(), "public", "sitemap.xml");
+    if (fs.existsSync(sitemapFile)) {
+      res.setHeader("Content-Type", "application/xml; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      res.sendFile(sitemapFile);
+    } else {
+      res.status(404).send("Sitemap not found");
+    }
+  });
+
+  app.get("/robots.txt", (req, res) => {
+    const robotsFile = path.join(process.cwd(), "public", "robots.txt");
+    if (fs.existsSync(robotsFile)) {
+      res.setHeader("Content-Type", "text/plain; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=3600");
+      res.sendFile(robotsFile);
+    } else {
+      res.status(404).send("robots.txt not found");
+    }
+  });
+
+  const SERVER_SEO_METADATA: Record<string, { title: string; description: string; canonical: string }> = {
+    "/": {
+      title: "Editable Creative Studio | Digital Brand & High-Performance Web Sprints",
+      description: "We build brands and digital experiences that people remember. Rapid 2–4 week sprints for ambitious startups and enterprises across brand identity, React codebases, and kinetic motion.",
+      canonical: "https://editablecompany.co.in/"
+    },
+    "/internship": {
+      title: "Creative Tech & Design Internship | Editable Creative Studio",
+      description: "Apply for the Editable Creative Studio Internship. Live client sprints in modern React, TypeScript, UI/UX brand systems, motion design, and industry mentorship.",
+      canonical: "https://editablecompany.co.in/internship"
+    },
+    "/packages": {
+      title: "Studio Sprint Packages & Transparent Pricing | Editable Creative Studio",
+      description: "Explore our fixed-price sprint packages: Startup Launch Kit, Brand Starter Sprint, Digital Web Launch, and Product UI/UX. 2–4 week delivery with 100% IP transfer.",
+      canonical: "https://editablecompany.co.in/packages"
+    },
+    "/about": {
+      title: "About Editable Creative Studio | Craft, Philosophy & Leadership",
+      description: "Discover the craft and story behind Editable Creative Studio. Led by founder Bharanidharan, bridging modular design systems and production-grade code.",
+      canonical: "https://editablecompany.co.in/about"
+    },
+    "/contact": {
+      title: "Contact & Book Studio Kickoff | Editable Creative Studio",
+      description: "Ready to launch an unforgettable digital brand? Connect with Editable Creative Studio to schedule your discovery call, request a custom sprint quote, or kickoff your project.",
+      canonical: "https://editablecompany.co.in/contact"
+    }
+  };
+
   // Serve static files / Vite middleware
   if (isDev) {
     const viteModuleName = "vite";
@@ -564,7 +615,21 @@ async function startServer() {
     app.get("*all", (req, res) => {
       const indexPath = path.join(distPath, "index.html");
       if (fs.existsSync(indexPath)) {
-        res.sendFile(indexPath);
+        let html = fs.readFileSync(indexPath, "utf8");
+        const cleanPath = req.path.toLowerCase().replace(/\/$/, "") || "/";
+        const meta = SERVER_SEO_METADATA[cleanPath] || SERVER_SEO_METADATA["/"];
+        if (meta) {
+          html = html.replace(/<title>.*?<\/title>/i, `<title>${meta.title}</title>`);
+          html = html.replace(/<meta name="description" content=".*?" \/>/i, `<meta name="description" content="${meta.description}" />`);
+          html = html.replace(/<link rel="canonical" href=".*?" \/>/i, `<link rel="canonical" href="${meta.canonical}" />`);
+          html = html.replace(/<meta property="og:title" content=".*?" \/>/i, `<meta property="og:title" content="${meta.title}" />`);
+          html = html.replace(/<meta property="og:description" content=".*?" \/>/i, `<meta property="og:description" content="${meta.description}" />`);
+          html = html.replace(/<meta property="og:url" content=".*?" \/>/i, `<meta property="og:url" content="${meta.canonical}" />`);
+          html = html.replace(/<meta name="twitter:title" content=".*?" \/>/i, `<meta name="twitter:title" content="${meta.title}" />`);
+          html = html.replace(/<meta name="twitter:description" content=".*?" \/>/i, `<meta name="twitter:description" content="${meta.description}" />`);
+        }
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.send(html);
       } else {
         res.status(404).send("Application static files not found.");
       }

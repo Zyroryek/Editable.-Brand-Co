@@ -51,7 +51,7 @@ export default function BrandToWebsiteSystem() {
 
         <Link
           to="/contact?pkg=startup-launch-kit"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[14px] bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-medium shadow-sm transition-all hover:scale-[1.02] self-start md:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[14px] bg-[#ff5500] hover:bg-[#ff661a] text-white text-xs font-medium shadow-sm transition-all hover:scale-[1.02] self-start md:self-auto"
         >
           <span>Request Pipeline Brief</span>
           <ArrowRight size={13} />
@@ -69,15 +69,15 @@ export default function BrandToWebsiteSystem() {
               onClick={() => setActiveStepIndex(idx)}
               className={`p-3.5 rounded-[18px] text-left transition-all border flex flex-col justify-between h-24 ${
                 isActive
-                  ? "bg-white dark:bg-[#1a1f2e] border-[#0071e3]/40 shadow-sm ring-2 ring-[#0071e3]/20"
+                  ? "bg-white dark:bg-[#1a1f2e] border-[#ff5500]/40 shadow-sm ring-2 ring-[#ff5500]/20"
                   : "bg-black/[0.02] dark:bg-white/[0.03] border-black/[0.05] dark:border-white/[0.06] hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
               }`}
             >
               <div className="flex items-center justify-between w-full">
-                <span className={`text-[10px] font-mono font-medium ${isActive ? "text-[#0071e3]" : "text-muted"}`}>
+                <span className={`text-[10px] font-mono font-medium ${isActive ? "text-[#ff5500]" : "text-muted"}`}>
                   PHASE {step.step}
                 </span>
-                <Icon size={14} className={isActive ? "text-[#0071e3]" : "text-muted"} />
+                <Icon size={14} className={isActive ? "text-[#ff5500]" : "text-muted"} />
               </div>
               <div>
                 <p className={`text-xs font-semibold leading-tight line-clamp-1 ${isActive ? "text-ink" : "text-muted"}`}>
@@ -104,11 +104,11 @@ export default function BrandToWebsiteSystem() {
         >
           <div className="lg:col-span-7 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full bg-[#ff5500]/10 text-[#ff5500] flex items-center justify-center">
                 <StepIcon size={20} />
               </div>
               <div>
-                <span className="text-[11px] font-mono text-[#0071e3] uppercase tracking-wider font-semibold">
+                <span className="text-[11px] font-mono text-[#ff5500] uppercase tracking-wider font-semibold">
                   Phase {activeStep.step} • {activeStep.subtitle}
                 </span>
                 <h3 className="text-xl sm:text-2xl font-semibold text-ink">
@@ -128,7 +128,7 @@ export default function BrandToWebsiteSystem() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {activeStep.deliverables.map((item, i) => (
                   <div key={i} className="flex items-center gap-2 text-xs text-ink/90 font-normal">
-                    <CheckCircle2 size={13} className="text-[#0071e3] shrink-0" />
+                    <CheckCircle2 size={13} className="text-[#ff5500] shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}

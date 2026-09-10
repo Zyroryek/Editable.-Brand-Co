@@ -1,8 +1,9 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence } from "motion/react";
 import React, { useEffect } from "react";
 import Layout from "./components/Layout";
 import { BackgroundWaves } from "./components/BackgroundWaves";
+import SEO from "./components/SEO";
 import Home from "./pages/Home";
 import Packages from "./pages/Packages";
 import Profile from "./pages/Profile";
@@ -23,18 +24,23 @@ function AnimatedRoutes() {
   }, [location.pathname]);
   
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/packages" element={<Packages />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/internship" element={<Internship />} />
-        <Route path="/book" element={<Booking />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/admin" element={<Admin />} />
-      </Routes>
-    </AnimatePresence>
+    <>
+      <SEO />
+      <AnimatePresence mode="wait">
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/packages" element={<Packages />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/internship" element={<Internship />} />
+          <Route path="/book" element={<Booking />} />
+          <Route path="/booking" element={<Navigate to="/contact" replace />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AnimatePresence>
+    </>
   );
 }
 

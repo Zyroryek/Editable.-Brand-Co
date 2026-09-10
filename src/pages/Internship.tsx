@@ -198,7 +198,7 @@ export default function Internship() {
                 }}
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium cursor-pointer transition-all ${
                   step === num 
-                    ? "bg-[#0071e3] text-white shadow-sm" 
+                    ? "bg-[#ff5500] text-white shadow-sm" 
                     : (num === 1 || (num === 2 && selectedRole) || (num === 3 && selectedRole && selectedType))
                       ? "text-ink hover:bg-black/5 dark:hover:bg-white/10"
                       : "opacity-40 cursor-not-allowed text-muted"
@@ -240,16 +240,16 @@ export default function Internship() {
                   }}
                   className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[320px] border ${
                     selectedRole === "Graphic/UI UX Designer" 
-                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      ? "border-[#ff5500] ring-2 ring-[#ff5500]/20 bg-white dark:bg-[#1f1f21]" 
                       : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
                   <div className="space-y-5">
-                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                    <div className="w-12 h-12 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                       <Monitor size={22} />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider block">
                         Design &amp; Systems
                       </span>
                       <h3 className="text-2xl font-semibold text-ink mt-1">
@@ -261,7 +261,7 @@ export default function Internship() {
                     </p>
                   </div>
 
-                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#ff5500] group-hover:underline">
                     <span>Select this position</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -276,16 +276,16 @@ export default function Internship() {
                   }}
                   className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[320px] border ${
                     selectedRole === "Social Media Manager" 
-                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      ? "border-[#ff5500] ring-2 ring-[#ff5500]/20 bg-white dark:bg-[#1f1f21]" 
                       : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
                   <div className="space-y-5">
-                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                    <div className="w-12 h-12 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                       <Instagram size={22} />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider block">
                         Audience &amp; Growth
                       </span>
                       <h3 className="text-2xl font-semibold text-ink mt-1">
@@ -297,7 +297,7 @@ export default function Internship() {
                     </p>
                   </div>
 
-                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#ff5500] group-hover:underline">
                     <span>Select this position</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -336,16 +336,16 @@ export default function Internship() {
                   }}
                   className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[260px] border ${
                     selectedType === "Part-time" 
-                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      ? "border-[#ff5500] ring-2 ring-[#ff5500]/20 bg-white dark:bg-[#1f1f21]" 
                       : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
                   <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                    <div className="w-12 h-12 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                       <Clock size={22} />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider block">
                         15 – 20 hours / week
                       </span>
                       <h4 className="text-2xl font-semibold text-ink mt-1">Part-Time Internship</h4>
@@ -355,7 +355,7 @@ export default function Internship() {
                     </p>
                   </div>
                   
-                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#ff5500] group-hover:underline">
                     <span>Choose Part-Time</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -370,16 +370,16 @@ export default function Internship() {
                   }}
                   className={`p-8 sm:p-10 rounded-[28px] cursor-pointer transition-all flex flex-col justify-between group min-h-[260px] border ${
                     selectedType === "Full-time" 
-                      ? "border-[#0071e3] ring-2 ring-[#0071e3]/20 bg-white dark:bg-[#1f1f21]" 
+                      ? "border-[#ff5500] ring-2 ring-[#ff5500]/20 bg-white dark:bg-[#1f1f21]" 
                       : "border-black/[0.06] dark:border-white/[0.08] bg-[#f5f5f7] dark:bg-[#161617] hover:border-black/20 dark:hover:border-white/20"
                   }`}
                 >
                   <div className="space-y-4">
-                    <div className="w-12 h-12 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                    <div className="w-12 h-12 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                       <Globe size={22} />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider block">
                         35 – 40 hours / week
                       </span>
                       <h4 className="text-2xl font-semibold text-ink mt-1">Full-Time Internship</h4>
@@ -389,7 +389,7 @@ export default function Internship() {
                     </p>
                   </div>
 
-                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#0071e3] group-hover:underline">
+                  <div className="pt-6 flex items-center gap-2 text-xs font-semibold text-[#ff5500] group-hover:underline">
                     <span>Choose Full-Time</span>
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -410,12 +410,12 @@ export default function Internship() {
             >
               {/* Header */}
               <header className="max-w-3xl">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#0071e3] mb-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#ff5500] mb-3">
                   <span>Careers</span>
                   <span>•</span>
                   <span>{selectedRole}</span>
                   <span>•</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3]">{selectedType}</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#ff5500]/10 text-[#ff5500]">{selectedType}</span>
                 </div>
                 <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-tight">
                   {roleDetails.title}.
@@ -434,7 +434,7 @@ export default function Internship() {
                   {/* The Studio */}
                   <section className="space-y-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <div className="w-8 h-8 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                         <Sparkles size={16} />
                       </div>
                       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Company Description</h2>
@@ -447,7 +447,7 @@ export default function Internship() {
                   {/* The Role */}
                   <section className="space-y-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <div className="w-8 h-8 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                         <Briefcase size={16} />
                       </div>
                       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Role Description</h2>
@@ -460,7 +460,7 @@ export default function Internship() {
                   {/* Qualifications */}
                   <section className="space-y-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <div className="w-8 h-8 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                         <GraduationCap size={16} />
                       </div>
                       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Qualifications</h2>
@@ -468,10 +468,10 @@ export default function Internship() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {roleDetails.qualifications.map((qual, index) => (
                         <div 
-                          key={index}
+                           key={index}
                           className="flex gap-3 items-start p-4 rounded-[18px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.04] dark:border-white/[0.06]"
                         >
-                          <CheckCircle2 size={16} className="text-[#0071e3] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={16} className="text-[#ff5500] shrink-0 mt-0.5" />
                           <span className="text-xs sm:text-sm text-muted leading-relaxed">{qual}</span>
                         </div>
                       ))}
@@ -481,7 +481,7 @@ export default function Internship() {
                   {/* Benefits */}
                   <section className="space-y-4">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-[#0071e3]/10 flex items-center justify-center text-[#0071e3]">
+                      <div className="w-8 h-8 rounded-full bg-[#ff5500]/10 flex items-center justify-center text-[#ff5500]">
                         <Award size={16} />
                       </div>
                       <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Program Perks</h2>
@@ -534,7 +534,7 @@ export default function Internship() {
                                   required
                                   type="text" 
                                   placeholder="Robin Sen"
-                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                                   value={form.fullName}
                                   onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                                 />
@@ -547,7 +547,7 @@ export default function Internship() {
                                   required
                                   type="email" 
                                   placeholder="name@example.com"
-                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                                   value={form.email}
                                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                                 />
@@ -560,7 +560,7 @@ export default function Internship() {
                                   required
                                   type="text" 
                                   placeholder="e.g. BFA in Graphic Design / Self-taught"
-                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                                   value={form.degree}
                                   onChange={(e) => setForm({ ...form, degree: e.target.value })}
                                 />
@@ -573,7 +573,7 @@ export default function Internship() {
                                   required
                                   type="url" 
                                   placeholder="https://behance.net/work"
-                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                                   value={form.portfolioUrl}
                                   onChange={(e) => setForm({ ...form, portfolioUrl: e.target.value })}
                                 />
@@ -583,7 +583,7 @@ export default function Internship() {
                               <div>
                                 <label className="text-xs font-medium text-ink block mb-1.5">Canva Experience Level *</label>
                                 <select 
-                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors cursor-pointer"
+                                  className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors cursor-pointer"
                                   value={form.canvaExperience}
                                   onChange={(e) => setForm({ ...form, canvaExperience: e.target.value })}
                                 >
@@ -601,7 +601,7 @@ export default function Internship() {
                                   required
                                   rows={4}
                                   placeholder="Share your experience and motivation to work with us..."
-                                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] resize-none transition-colors"
+                                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] resize-none transition-colors"
                                   value={form.interest}
                                   onChange={(e) => setForm({ ...form, interest: e.target.value })}
                                 />

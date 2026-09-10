@@ -152,7 +152,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
         <div className="p-3.5 rounded-[18px] bg-white/95 text-neutral-900 dark:bg-[#1c1c1e]/95 dark:text-white border border-black/[0.08] dark:border-white/[0.1] shadow-xl backdrop-blur-xl text-xs space-y-2 min-w-[200px]">
           <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-1.5 font-medium">
             <span>{data.monthName}</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] font-medium">
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#ff5500]/10 text-[#ff5500] font-medium">
               {data.total} Leads
             </span>
           </div>
@@ -173,7 +173,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
             </div>
             <div className="flex justify-between items-center text-neutral-500 dark:text-neutral-400 pt-1.5 border-t border-black/[0.06] dark:border-white/[0.08]">
               <span>Est. Pipeline:</span>
-              <span className="font-semibold text-[#0071e3]">₹{data.estimatedRevenue.toLocaleString("en-IN")}</span>
+              <span className="font-semibold text-[#ff5500]">₹{data.estimatedRevenue.toLocaleString("en-IN")}</span>
             </div>
           </div>
         </div>
@@ -191,7 +191,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
             <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
               Telemetry &amp; Trends
             </span>
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3]">
+            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#ff5500]/10 text-[#ff5500]">
               Live Chart
             </span>
           </div>
@@ -235,7 +235,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
               onClick={() => setViewMode("stacked")}
               className={`px-3 py-1 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                 viewMode === "stacked"
-                  ? "bg-[#0071e3] text-white shadow-xs font-medium"
+                  ? "bg-[#ff5500] text-white shadow-xs font-medium"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -245,7 +245,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
               onClick={() => setViewMode("total")}
               className={`px-3 py-1 rounded-full text-xs font-normal transition-colors cursor-pointer ${
                 viewMode === "total"
-                  ? "bg-[#0071e3] text-white shadow-xs font-medium"
+                  ? "bg-[#ff5500] text-white shadow-xs font-medium"
                   : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
               }`}
             >
@@ -270,7 +270,7 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
           <span className="text-[11px] font-medium text-neutral-500 dark:text-neutral-400 block">
             Peak Activity
           </span>
-          <span className="text-xl font-semibold text-[#0071e3] mt-1 block">
+          <span className="text-xl font-semibold text-[#ff5500] mt-1 block">
             {peakMonth ? `${peakMonth.shortMonth} (${peakMonth.total})` : "N/A"}
           </span>
         </div>

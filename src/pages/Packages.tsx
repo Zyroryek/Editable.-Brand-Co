@@ -134,7 +134,7 @@ export default function Packages() {
                     }`}
                   >
                     <span>{tab.label}</span>
-                    <span className={`text-[10px] px-2 py-0.5 rounded-full ${isActive ? "bg-[#0071e3] text-white" : "bg-black/10 dark:bg-white/10 text-muted"}`}>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full ${isActive ? "bg-[#ff5500] text-white" : "bg-black/10 dark:bg-white/10 text-muted"}`}>
                       {tab.count}
                     </span>
                   </button>
@@ -162,7 +162,7 @@ export default function Packages() {
           {/* Micro Disclaimer Banner */}
           <div className="p-6 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck size={16} className="text-[#0071e3] shrink-0" />
+              <ShieldCheck size={16} className="text-[#ff5500] shrink-0" />
               <span>All packages include initial consultation, production-ready code/assets, and full commercial IP transfer.</span>
             </div>
             <Link
@@ -196,7 +196,7 @@ export default function Packages() {
               >
                 <div className="flex items-start justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-4 mb-5">
                   <div>
-                    <span className="text-xs font-semibold text-[#0071e3] block">
+                    <span className="text-xs font-semibold text-[#ff5500] block">
                       Sprint Request
                     </span>
                     <h3 className="text-xl font-semibold text-ink mt-0.5">
@@ -251,7 +251,7 @@ export default function Packages() {
                           value={quickForm.name}
                           onChange={(e) => setQuickForm({ ...quickForm, name: e.target.value })}
                           placeholder="Alex Morgan"
-                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                         />
                       </div>
                       <div>
@@ -264,7 +264,7 @@ export default function Packages() {
                           value={quickForm.email}
                           onChange={(e) => setQuickForm({ ...quickForm, email: e.target.value })}
                           placeholder="alex@company.com"
-                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                         />
                       </div>
                     </div>
@@ -279,7 +279,7 @@ export default function Packages() {
                           value={quickForm.phone}
                           onChange={(e) => setQuickForm({ ...quickForm, phone: e.target.value })}
                           placeholder="+91 98765 43210"
-                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                         />
                       </div>
                       <div>
@@ -291,7 +291,7 @@ export default function Packages() {
                           value={quickForm.businessName}
                           onChange={(e) => setQuickForm({ ...quickForm, businessName: e.target.value })}
                           placeholder="Acme Corp"
-                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                          className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                         />
                       </div>
                     </div>
@@ -305,7 +305,7 @@ export default function Packages() {
                         value={quickForm.details}
                         onChange={(e) => setQuickForm({ ...quickForm, details: e.target.value })}
                         placeholder="Tell us what you are building, target timeline, and goals..."
-                        className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#0071e3] transition-colors resize-none"
+                        className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.1] text-ink focus:outline-none focus:border-[#ff5500] transition-colors resize-none"
                       />
                     </div>
 
@@ -351,7 +351,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
     <article
       className={`p-7 rounded-[28px] flex flex-col justify-between transition-all duration-300 ${
         isFeatured
-          ? "border-2 border-[#0071e3] shadow-md shadow-blue-500/[0.08] bg-white dark:bg-[#151924] relative"
+          ? "border-2 border-[#ff5500] shadow-md shadow-orange-500/[0.1] bg-white dark:bg-[#151924] relative"
           : "border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] hover:shadow-md"
       }`}
     >
@@ -360,7 +360,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
         {/* Header: Badge & Turnaround */}
         <div className="flex items-center justify-between gap-2">
           {item.badge ? (
-            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3] text-white shadow-xs">
+            <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#ff5500] text-white shadow-xs">
               {item.badge.split("•")[0]}
             </span>
           ) : (
@@ -376,7 +376,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
 
         {/* Title & Target */}
         <div>
-          <h3 className="text-lg font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
+          <h3 className="text-lg font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
             {item.name}
           </h3>
           <p className="text-xs text-muted mt-0.5">
@@ -408,7 +408,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
           <ul className="space-y-2">
             {item.includes.map((inc, i) => (
               <li key={i} className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-                <CheckCircle2 size={14} className="text-[#0071e3] shrink-0 mt-0.5" />
+                <CheckCircle2 size={14} className="text-[#ff5500] shrink-0 mt-0.5" />
                 <span className="leading-snug">{inc}</span>
               </li>
             ))}
@@ -434,7 +434,7 @@ function EngagementCard({ item, onQuickBook }: EngagementCardProps) {
         <button
           type="button"
           onClick={() => onQuickBook(item)}
-          className="w-full py-1 text-xs text-muted hover:text-[#0071e3] transition-colors flex items-center justify-center gap-1 cursor-pointer font-normal"
+          className="w-full py-1 text-xs text-muted hover:text-[#ff5500] transition-colors flex items-center justify-center gap-1 cursor-pointer font-normal"
         >
           <span>Instant Inquire</span>
           <ChevronRight size={12} />

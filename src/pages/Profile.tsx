@@ -73,7 +73,7 @@ export default function Profile() {
             
             <header className="space-y-3">
               <span className="apple-badge mx-auto">
-                <User size={12} className="text-[#0071e3]" />
+                <User size={12} className="text-[#ff5500]" />
                 <span>Client Access</span>
               </span>
               <h1 className="text-3xl sm:text-4xl font-semibold text-ink tracking-tight">Welcome Back.</h1>
@@ -89,7 +89,7 @@ export default function Profile() {
             </button>
 
             <p className="text-xs text-center text-muted leading-relaxed font-normal">
-              Authorized clients have exclusive dashboard access. Need support? Email us at <a href="mailto:editablecreativestudio@gmail.com" className="text-[#0071e3] hover:underline">editablecreativestudio@gmail.com</a>.
+              Authorized clients have exclusive dashboard access. Need support? Email us at <a href="mailto:editablecreativestudio@gmail.com" className="text-[#ff5500] hover:underline">editablecreativestudio@gmail.com</a>.
             </p>
           </div>
         </div>
@@ -130,15 +130,15 @@ export default function Profile() {
               
               <div className="space-y-3">
                 {projects.length > 0 ? projects.map(project => (
-                   <div key={project.id} className="p-6 rounded-[22px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center group hover:border-[#0071e3]/40 transition-all cursor-pointer">
+                   <div key={project.id} className="p-6 rounded-[22px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] flex justify-between items-center group hover:border-[#ff5500]/40 transition-all cursor-pointer">
                       <div className="space-y-1.5">
-                          <span className="text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3]">
+                          <span className="text-[10px] uppercase font-semibold px-2.5 py-0.5 rounded-full bg-[#ff5500]/10 text-[#ff5500]">
                             {project.status?.replace('_', ' ')}
                           </span>
-                          <h3 className="text-xl font-semibold text-ink group-hover:text-[#0071e3] transition-colors">{project.title}</h3>
+                          <h3 className="text-xl font-semibold text-ink group-hover:text-[#ff5500] transition-colors">{project.title}</h3>
                           <p className="text-xs text-muted">{project.description || "Studio design & development package"}</p>
                       </div>
-                      <ChevronRight size={20} className="text-muted group-hover:text-[#0071e3] group-hover:translate-x-1 transition-all" />
+                      <ChevronRight size={20} className="text-muted group-hover:text-[#ff5500] group-hover:translate-x-1 transition-all" />
                    </div>
                 )) : (
                   <div className="p-8 rounded-[24px] bg-[#f5f5f7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] text-center space-y-2">

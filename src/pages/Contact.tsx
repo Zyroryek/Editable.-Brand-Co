@@ -133,10 +133,10 @@ export default function Contact() {
 
         {/* Selected Package Banner */}
         {selectedPackageItem && (
-          <div className="mb-10 max-w-6xl mx-auto w-full p-5 rounded-[20px] border border-[#0071e3]/20 bg-[#0071e3]/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mb-10 max-w-6xl mx-auto w-full p-5 rounded-[20px] border border-[#ff5500]/20 bg-[#ff5500]/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-[#0071e3] uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[#ff5500] uppercase tracking-wider">
                   Selected Sprint:
                 </span>
                 <span className="text-sm font-semibold text-ink">
@@ -151,7 +151,7 @@ export default function Contact() {
             <div className="flex items-center gap-3 self-end sm:self-auto">
               <Link
                 to="/packages"
-                className="text-xs font-medium text-[#0071e3] hover:underline"
+                className="text-xs font-medium text-[#ff5500] hover:underline"
               >
                 Change tier
               </Link>
@@ -193,7 +193,7 @@ export default function Contact() {
                   </div>
                   <div className="flex justify-between">
                     <span>Package:</span>
-                    <span className="font-semibold text-[#0071e3]">{form.packageId}</span>
+                    <span className="font-semibold text-[#ff5500]">{form.packageId}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Response SLA:</span>
@@ -255,7 +255,7 @@ export default function Contact() {
                       placeholder="Alex Morgan"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                     />
                   </div>
                   <div>
@@ -268,7 +268,7 @@ export default function Contact() {
                       placeholder="alex@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                     />
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export default function Contact() {
                       placeholder="+91 98765 43210"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                     />
                   </div>
                   <div>
@@ -297,7 +297,7 @@ export default function Contact() {
                       placeholder="Acme Labs"
                       value={form.businessName}
                       onChange={(e) => setForm({ ...form, businessName: e.target.value })}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                     />
                   </div>
                 </div>
@@ -311,7 +311,7 @@ export default function Contact() {
                     <select
                       value={form.packageId}
                       onChange={handlePackageSelect}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                     >
                       <option value="startup-launch-kit">Startup Launch Kit (₹75,000)</option>
                       <option value="brand-starter">Brand Starter Sprint (₹15,000)</option>
@@ -329,7 +329,7 @@ export default function Contact() {
                     <select
                       value={form.timeline}
                       onChange={(e) => setForm({ ...form, timeline: e.target.value })}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] transition-colors"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] transition-colors"
                     >
                       <option value="Immediate (This week)">Immediate (This week)</option>
                       <option value="2–4 Weeks">2–4 Weeks (Standard Sprint)</option>
@@ -349,7 +349,7 @@ export default function Contact() {
                     value={form.details}
                     onChange={(e) => setForm({ ...form, details: e.target.value })}
                     placeholder="Tell us what you're building, key milestones, existing links, or brand references..."
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#0071e3] resize-none transition-colors"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[12px] border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-[#1f1f21] text-ink focus:outline-none focus:border-[#ff5500] resize-none transition-colors"
                   />
                 </div>
 
@@ -377,9 +377,9 @@ export default function Contact() {
               <div className="space-y-4 text-xs sm:text-sm">
                 <a
                   href="mailto:editablecreativestudio@gmail.com"
-                  className="flex items-start gap-3 text-muted hover:text-[#0071e3] transition-colors"
+                  className="flex items-start gap-3 text-muted hover:text-[#ff5500] transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-blue-500/10 text-[#0071e3] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#ff5500]/10 text-[#ff5500] flex items-center justify-center shrink-0">
                     <Mail size={16} />
                   </div>
                   <div>
@@ -392,7 +392,7 @@ export default function Contact() {
                   href="https://wa.me/917604969891"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-start gap-3 text-muted hover:text-[#0071e3] transition-colors"
+                  className="flex items-start gap-3 text-muted hover:text-[#ff5500] transition-colors"
                 >
                   <div className="w-8 h-8 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <Phone size={16} />
@@ -407,7 +407,7 @@ export default function Contact() {
                   href="https://www.instagram.com/editablecompany.co.in"
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-start gap-3 text-muted hover:text-[#0071e3] transition-colors"
+                  className="flex items-start gap-3 text-muted hover:text-[#ff5500] transition-colors"
                 >
                   <div className="w-8 h-8 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 font-bold text-xs">
                     @
@@ -428,7 +428,7 @@ export default function Contact() {
               
               <ul className="space-y-3 text-xs sm:text-sm text-muted">
                 <li className="flex items-start gap-3">
-                  <Clock size={16} className="text-[#0071e3] shrink-0 mt-0.5" />
+                  <Clock size={16} className="text-[#ff5500] shrink-0 mt-0.5" />
                   <span>24-hour turnaround on project proposals &amp; scopes.</span>
                 </li>
                 <li className="flex items-start gap-3">

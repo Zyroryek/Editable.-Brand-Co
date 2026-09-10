@@ -14,7 +14,7 @@ const Section = ({ title, children, icon: Icon }: { title: string; children: Rea
   <ScrollSection className="border-t border-black/[0.06] dark:border-white/[0.08] pt-12 pb-16" yOffset={22}>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div className="flex items-center sm:items-start gap-3">
-        <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
+        <div className="w-10 h-10 rounded-full bg-[#ff5500]/10 text-[#ff5500] flex items-center justify-center shrink-0">
           <Icon size={18} />
         </div>
         <ScrollTypography as="h2" text={title} className="text-2xl font-semibold text-ink" />
@@ -33,7 +33,7 @@ export default function About() {
         
         {/* Apple Hero Section */}
         <div className="mb-16 text-center max-w-3xl mx-auto space-y-4">
-          <span className="theme-pill-azure">
+          <span className="theme-pill-amber">
             Studio Story &amp; Philosophy
           </span>
 
@@ -82,7 +82,7 @@ export default function About() {
             
             <ScrollStaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-5" staggerDelay={0.06}>
               <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
-                <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-[#0071e3] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-[#ff5500] flex items-center justify-center">
                   <Palette size={16} />
                 </div>
                 <div>
@@ -94,7 +94,7 @@ export default function About() {
               </div>
 
               <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
-                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                   <Rocket size={16} />
                 </div>
                 <div>
@@ -118,7 +118,7 @@ export default function About() {
               </div>
 
               <div className="p-7 rounded-[24px] border border-black/[0.06] dark:border-white/[0.08] bg-surface dark:bg-[#151924] space-y-2.5">
-                <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-orange-500/10 text-[#ff5500] flex items-center justify-center">
                   <Target size={16} />
                 </div>
                 <div>
@@ -141,7 +141,7 @@ export default function About() {
                 "Seek enterprise-grade quality without the slow overhead of traditional agencies."
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300">
-                  <CheckCircle2 size={16} className="text-[#0071e3] shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#ff5500] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}

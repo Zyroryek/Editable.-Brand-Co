@@ -227,7 +227,7 @@ export default function CustomerSubmissionsTable({
               placeholder="Search customer name, email, phone, business, package..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full pl-10 pr-9 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 focus:border-[#0071e3] transition-colors text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
+              className="w-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full pl-10 pr-9 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#ff5500]/30 focus:border-[#ff5500] transition-colors text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500"
             />
             {searchTerm && (
               <button
@@ -261,7 +261,7 @@ export default function CustomerSubmissionsTable({
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as any)}
-            className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
+            className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#ff5500]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
           >
             <option value="all">All Submissions ({bookings.length})</option>
             <option value="packages">Package Bookings ({bookings.filter(b => b.package).length})</option>
@@ -272,7 +272,7 @@ export default function CustomerSubmissionsTable({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
+            className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#ff5500]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
@@ -286,7 +286,7 @@ export default function CustomerSubmissionsTable({
             <select
               value={packageFilter}
               onChange={(e) => setPackageFilter(e.target.value)}
-              className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
+              className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#ff5500]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
             >
               <option value="all">All Package Types</option>
               {uniquePackages.map((pkg) => (
@@ -303,7 +303,7 @@ export default function CustomerSubmissionsTable({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#0071e3]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
+              className="bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-black/[0.06] dark:border-white/[0.08] rounded-full px-3 py-1.5 text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#ff5500]/30 text-neutral-800 dark:text-neutral-200 cursor-pointer"
             >
               <option value="newest">Newest First</option>
               <option value="oldest">Oldest First</option>
@@ -326,7 +326,7 @@ export default function CustomerSubmissionsTable({
             </p>
             <button
               onClick={() => { setSearchTerm(""); setTypeFilter("all"); setPackageFilter("all"); setStatusFilter("all"); }}
-              className="text-xs text-[#0071e3] hover:underline font-medium"
+              className="text-xs text-[#ff5500] hover:underline font-medium"
             >
               Reset All Filters
             </button>
@@ -368,7 +368,7 @@ export default function CustomerSubmissionsTable({
                       onClick={() => onSelectSubmission(sub)}
                       className={`group transition-colors cursor-pointer ${
                         isSelected 
-                          ? "bg-[#0071e3]/10 dark:bg-[#0071e3]/15" 
+                          ? "bg-[#ff5500]/10 dark:bg-[#ff5500]/15" 
                           : "hover:bg-black/[0.02] dark:hover:bg-white/[0.03]"
                       }`}
                     >
@@ -526,7 +526,7 @@ export default function CustomerSubmissionsTable({
           </div>
           <div className="flex items-center gap-4">
             <div>
-              Active View Valuation: <span className="font-semibold text-[#0071e3] font-mono">{formatINR(totalValueInView)}</span>
+              Active View Valuation: <span className="font-semibold text-[#ff5500] font-mono">{formatINR(totalValueInView)}</span>
             </div>
             <div className="w-2 h-2 rounded-full bg-emerald-500" title="Live Synced" />
           </div>

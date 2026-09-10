@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { PRODUCTIZED_SPRINTS, SPECIALIZED_OFFERINGS, EDITABLE_CARE_TIERS } from "../data/studioData";
 import heroDeskWorkspace from "../assets/images/hero_desk_workspace_1786799868803.jpg";
+import PaywayHero from "../components/PaywayHero";
 import {
   ScrollSection,
   ScrollTypography,
@@ -45,7 +46,7 @@ const QUICK_TILES = [
     title: "Startup Launch Kit",
     desc: "Complete 0-to-1 brand & web platform",
     link: "/contact?package=startup-launch-kit",
-    iconStyle: "bg-blue-500/[0.08] text-[#0071e3] group-hover:bg-[#0071e3] group-hover:text-white border border-blue-500/10"
+    iconStyle: "bg-orange-500/[0.08] text-[#ff5500] group-hover:bg-[#ff5500] group-hover:text-white border border-orange-500/15"
   },
   {
     icon: Palette,
@@ -66,14 +67,14 @@ const QUICK_TILES = [
     title: "Product & SaaS UI/UX",
     desc: "Application design systems & prototypes",
     link: "/contact?package=saas-ui-ux-sprint",
-    iconStyle: "bg-sky-500/[0.08] text-sky-600 dark:text-sky-400 group-hover:bg-sky-500 group-hover:text-white border border-sky-500/10"
+    iconStyle: "bg-blue-500/[0.08] text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white border border-blue-500/10"
   },
   {
     icon: Zap,
     title: "48-Hour UX Audit",
     desc: "Rapid conversion teardown & roadmap",
     link: "/contact?package=ux-audit",
-    iconStyle: "bg-orange-500/[0.08] text-orange-600 dark:text-orange-400 group-hover:bg-orange-500 group-hover:text-white border border-orange-500/10"
+    iconStyle: "bg-amber-500/[0.08] text-amber-600 dark:text-amber-400 group-hover:bg-amber-500 group-hover:text-white border border-amber-500/10"
   },
   {
     icon: ShieldCheck,
@@ -89,114 +90,8 @@ export default function Home() {
     <PageTransition>
       <div className="relative w-full">
 
-        {/* 1. APPLE KEYNOTE HERO BANNER */}
-        <section className="pt-12 sm:pt-16 md:pt-20 pb-16 w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 text-center">
-          
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-3"
-          >
-            <span className="theme-pill-azure">
-              Creative Technology Studio
-            </span>
-          </motion.div>
-
-          {/* Confident Apple Display Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-ink leading-[1.06] max-w-4xl lg:max-w-5xl mx-auto"
-          >
-            We build iconic brands and digital experiences.
-          </motion.h1>
-
-          {/* Elegant Subhead */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 sm:mt-5 text-lg sm:text-2xl text-muted font-normal leading-relaxed max-w-2xl lg:max-w-3xl mx-auto"
-          >
-            Bridging Brand Strategy, Modern Interface Design, High-Speed Code, and Kinetic Motion into one cohesive digital system.
-          </motion.p>
-
-          {/* Apple Dual Action Row (Pill + Text Link) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center justify-center gap-4 pt-6"
-          >
-            <Link
-              to="/packages"
-              className="apple-pill-btn text-sm px-6 py-2.5 font-normal tracking-tight shadow-sm hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>Explore Packages</span>
-            </Link>
-
-            <Link
-              to="/contact?package=startup-launch-kit"
-              className="apple-pill-btn-secondary text-sm px-6 py-2.5 font-normal tracking-tight hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>Book Studio Kickoff</span>
-              <ChevronRight size={15} />
-            </Link>
-          </motion.div>
-
-          {/* Micro Specs Ribbon with thematic subtle tints */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-normal"
-          >
-            <div className="theme-pill-amber">
-              <Clock size={13} className="text-amber-600 dark:text-amber-400" />
-              <span>2–4 Week Turnarounds</span>
-            </div>
-            <div className="theme-pill-azure">
-              <ShieldCheck size={13} className="text-[#0071e3]" />
-              <span>Fixed-Price Guarantee</span>
-            </div>
-            <div className="theme-pill-sage">
-              <CheckCircle2 size={13} className="text-emerald-600 dark:text-emerald-400" />
-              <span>100% Commercial IP Ownership</span>
-            </div>
-          </motion.div>
-
-          {/* Studio Workspace Showcase Image */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-12 sm:mt-16 w-full relative"
-          >
-            <div className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden border border-black/[0.08] dark:border-white/[0.1] shadow-2xl shadow-black/10 dark:shadow-black/50 bg-black/5 dark:bg-white/5 w-full">
-              <img
-                src={heroDeskWorkspace}
-                alt="Editable Creative Studio Workspace"
-                className="w-full h-[380px] sm:h-[500px] md:h-[620px] lg:h-[720px] xl:h-[820px] object-cover object-center transform hover:scale-[1.01] transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between pointer-events-none text-white">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
-                  <span className="text-[11px] sm:text-xs font-medium tracking-wide drop-shadow-md">
-                    Editable Creative Studio • Bangalore &amp; Remote Global
-                  </span>
-                </div>
-                <span className="hidden sm:inline-block text-[11px] font-mono text-white/80 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-                  EST. 2024
-                </span>
-              </div>
-            </div>
-          </motion.div>
-
-        </section>
+        {/* 1. PAYWAY-STYLE EXPRESSIVE HERO */}
+        <PaywayHero />
 
         {/* 2. SIGNATURE APPLE QUICK CAPABILITY TILES */}
         <ScrollSection className="py-12 bg-surface/70 border-y border-black/[0.06] dark:border-white/[0.08]" yOffset={20}>
@@ -221,7 +116,7 @@ export default function Home() {
                         {tile.desc}
                       </p>
                     </div>
-                    <div className="pt-3 text-[11px] font-normal text-[#0071e3] flex items-center gap-0.5 group-hover:underline">
+                    <div className="pt-3 text-[11px] font-normal text-[#ff5500] flex items-center gap-0.5 group-hover:underline">
                       <span>Learn more</span>
                       <ChevronRight size={12} />
                     </div>
@@ -253,15 +148,15 @@ export default function Home() {
             </ScrollTypography>
           </div>
 
-          {/* Company Bento Grid with subtle thematic tints */}
+          {/* Company Bento Grid with Payway warm tints */}
           <div className="space-y-4">
             
             {/* Top Row: Main Ethos Card & Quick Studio Metrics */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               {/* Main Ethos Card */}
-              <ScrollRevealBox delay={0.05} className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-gradient-to-br from-blue-50/40 via-surface to-indigo-50/25 dark:from-[#0d1527]/50 dark:via-[#131926] dark:to-[#0c121e] border border-blue-100/60 dark:border-blue-900/30 flex flex-col justify-between space-y-6">
+              <ScrollRevealBox delay={0.05} className="lg:col-span-2 p-8 sm:p-10 rounded-[28px] bg-gradient-to-br from-orange-50/40 via-surface to-amber-50/20 dark:from-[#1c120c]/40 dark:via-[#14151c] dark:to-[#0c0d12] border border-orange-200/50 dark:border-orange-900/30 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="w-10 h-10 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center border border-[#0071e3]/15">
+                  <div className="w-10 h-10 rounded-full bg-[#ff5500]/10 text-[#ff5500] flex items-center justify-center border border-[#ff5500]/20">
                     <Building2 size={20} />
                   </div>
                   <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
@@ -282,7 +177,7 @@ export default function Home() {
                   </Link>
                   <Link
                     to="/contact"
-                    className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-[#0071e3] dark:hover:text-[#0071e3] font-normal transition-colors"
+                    className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-[#ff5500] dark:hover:text-[#ff5500] font-normal transition-colors"
                   >
                     Meet the Team &rarr;
                   </Link>
@@ -306,7 +201,7 @@ export default function Home() {
                     <span className="text-xs text-muted block mt-0.5">Average sprint turnaround</span>
                   </div>
                   <div>
-                    <span className="text-2xl sm:text-3xl font-semibold text-[#0071e3] dark:text-[#2997ff] block font-mono">100%</span>
+                    <span className="text-2xl sm:text-3xl font-semibold text-[#ff5500] dark:text-[#ff6a1a] block font-mono">100%</span>
                     <span className="text-xs text-muted block mt-0.5">Commercial IP transferred</span>
                   </div>
                   <div className="pt-3 sm:pt-0">
@@ -338,11 +233,11 @@ export default function Home() {
               </div>
 
               {/* Pillar 2 */}
-              <div className="p-7 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-blue-500/30 transition-all space-y-3 group">
-                <div className="w-9 h-9 rounded-full bg-blue-500/[0.1] text-[#0071e3] dark:text-[#2997ff] flex items-center justify-center border border-blue-500/15">
+              <div className="p-7 rounded-[24px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-orange-500/30 transition-all space-y-3 group">
+                <div className="w-9 h-9 rounded-full bg-orange-500/[0.1] text-[#ff5500] flex items-center justify-center border border-orange-500/15">
                   <Code2 size={18} />
                 </div>
-                <h4 className="text-base font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
+                <h4 className="text-base font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
                   Code &amp; Canvas Harmony
                 </h4>
                 <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
@@ -395,7 +290,7 @@ export default function Home() {
                 key={pkg.id}
                 className={`p-7 sm:p-8 rounded-[28px] flex flex-col justify-between transition-all ${
                   pkg.isFeatured
-                    ? "bg-white dark:bg-[#151924] border-2 border-[#0071e3] shadow-md shadow-blue-500/[0.08] relative"
+                    ? "bg-white dark:bg-[#151924] border-2 border-[#ff5500] shadow-md shadow-orange-500/[0.1] relative"
                     : "bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:shadow-md"
                 }`}
               >
@@ -405,7 +300,7 @@ export default function Home() {
                   <div className="flex justify-between items-start gap-2">
                     <div className="flex items-center gap-2">
                       {pkg.badge && (
-                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3] text-white">
+                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#ff5500] text-white">
                           {pkg.badge.split("•")[0]}
                         </span>
                       )}
@@ -433,7 +328,7 @@ export default function Home() {
                   <ul className="space-y-2 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
                     {pkg.includes.slice(0, 4).map((item, idx) => (
                       <li key={idx} className="text-xs text-neutral-600 dark:text-neutral-300 flex items-center gap-2">
-                        <CheckCircle2 size={14} className="text-[#0071e3] shrink-0" />
+                        <CheckCircle2 size={14} className="text-[#ff5500] shrink-0" />
                         <span className="line-clamp-1">{item}</span>
                       </li>
                     ))}
@@ -475,10 +370,10 @@ export default function Home() {
         </ScrollSection>
 
         {/* 5. CINEMATIC APPLE KEYNOTE BANNER */}
-        <ScrollSection className="py-24 bg-gradient-to-b from-[#0a0d16] via-[#06080e] to-[#020306] text-white border-y border-neutral-800/80 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,113,227,0.12),transparent_70%)] pointer-events-none" />
+        <ScrollSection className="py-24 bg-gradient-to-b from-[#120f0e] via-[#0c0d12] to-[#06070a] text-white border-y border-neutral-800/80 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,85,0,0.12),transparent_70%)] pointer-events-none" />
           <div className="w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 text-center space-y-6 relative z-10">
-            <span className="text-xs font-semibold uppercase tracking-wider text-sky-400 block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-orange-400 block">
               Studio Manifesto
             </span>
             <ScrollTypography
@@ -490,7 +385,7 @@ export default function Home() {
             <ScrollRevealBox delay={0.25} className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/about"
-                className="apple-pill-btn text-sm px-6 py-2.5 font-normal shadow-lg shadow-blue-600/20"
+                className="apple-pill-btn text-sm px-6 py-2.5 font-normal shadow-lg shadow-orange-600/20"
               >
                 <span>Read our studio manifesto</span>
                 <ArrowRight size={14} />
@@ -522,11 +417,11 @@ export default function Home() {
 
           <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8" staggerDelay={0.08}>
             
-            <div className="p-8 rounded-[28px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-blue-500/20 transition-all space-y-3 group">
-              <div className="w-10 h-10 rounded-full bg-blue-500/[0.08] text-[#0071e3] dark:text-[#2997ff] border border-blue-500/15 flex items-center justify-center font-semibold text-sm">
+            <div className="p-8 rounded-[28px] bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-orange-500/20 transition-all space-y-3 group">
+              <div className="w-10 h-10 rounded-full bg-orange-500/[0.08] text-[#ff5500] border border-orange-500/15 flex items-center justify-center font-semibold text-sm">
                 01
               </div>
-              <h3 className="text-xl font-semibold text-ink group-hover:text-[#0071e3] transition-colors">
+              <h3 className="text-xl font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
                 Strategic Minimalism
               </h3>
               <p className="text-xs sm:text-sm text-muted leading-relaxed">

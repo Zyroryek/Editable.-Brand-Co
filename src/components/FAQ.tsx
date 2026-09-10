@@ -54,7 +54,7 @@ export function FAQ() {
         {/* Title and Intro */}
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-[#0071e3]/10 text-[#0071e3]">
+            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-[#ff5500]/10 text-[#ff5500]">
               <HelpCircle size={20} />
             </div>
             <h2 className="text-2xl font-semibold text-ink">Frequently Asked Questions</h2>
@@ -75,7 +75,7 @@ export function FAQ() {
               >
                 <button
                   onClick={() => toggleFAQ(index)}
-                  className="w-full text-left p-6 flex items-center justify-between gap-4 font-semibold text-base text-ink hover:text-[#0071e3] transition-colors focus:outline-none cursor-pointer"
+                  className="w-full text-left p-6 flex items-center justify-between gap-4 font-semibold text-base text-ink hover:text-[#ff5500] transition-colors focus:outline-none cursor-pointer"
                   aria-expanded={isOpen}
                   id={`faq-btn-${index}`}
                 >
@@ -83,7 +83,7 @@ export function FAQ() {
                   <motion.div
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="shrink-0 text-[#0071e3] bg-black/5 dark:bg-white/10 p-2 rounded-full"
+                    className="shrink-0 text-[#ff5500] bg-black/5 dark:bg-white/10 p-2 rounded-full"
                   >
                     <ChevronDown size={16} />
                   </motion.div>

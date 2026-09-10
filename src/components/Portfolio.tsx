@@ -65,7 +65,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
   const isBrand = project.category === "logo";
 
   return (
-    <div className="group bg-white dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-[#0071e3]/30 dark:hover:border-[#0071e3]/30 rounded-[20px] overflow-hidden hover:shadow-lg hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between h-full">
+    <div className="group bg-white dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:border-[#ff5500]/30 dark:hover:border-[#ff5500]/30 rounded-[20px] overflow-hidden hover:shadow-lg hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between h-full">
       
       {/* Image Viewport - Sleeker aspect ratio for compact 2-in-a-line layout */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-surface dark:bg-[#181d2a] border-b border-black/[0.04] dark:border-white/[0.06]">
@@ -81,8 +81,8 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
         <div className="absolute top-2.5 left-2.5">
           <span className={`text-[10px] font-medium backdrop-blur-md px-2.5 py-0.5 rounded-full border shadow-2xs ${
             isBrand
-              ? "bg-blue-50/90 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border-blue-200/60 dark:border-blue-800/40"
-              : "bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border-indigo-200/60 dark:border-indigo-800/40"
+              ? "bg-orange-500/10 dark:bg-orange-500/20 text-[#ff5500] border-orange-500/30"
+              : "bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/30"
           }`}>
             {project.categoryLabel}
           </span>
@@ -93,7 +93,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
       <div className="p-4 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <h3 className="text-sm sm:text-base font-semibold text-ink group-hover:text-[#0071e3] transition-colors leading-tight">
+            <h3 className="text-sm sm:text-base font-semibold text-ink group-hover:text-[#ff5500] transition-colors leading-tight">
               {project.title}
             </h3>
             <span className="text-[11px] text-neutral-400 font-normal shrink-0">{project.year}</span>
@@ -104,7 +104,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({ project }) => {
         </div>
 
         <div className="pt-3 border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-xs">
-          <span className="text-[#0071e3] group-hover:underline flex items-center gap-1 font-normal text-xs">
+          <span className="text-[#ff5500] group-hover:underline flex items-center gap-1 font-normal text-xs">
             <span>Case Study</span>
             <ChevronRight size={13} />
           </span>

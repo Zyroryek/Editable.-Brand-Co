@@ -30,7 +30,7 @@ export default function EditableLabsSection() {
 
         <Link
           to="/contact?pkg=custom"
-          className="text-xs font-normal text-[#0071e3] hover:underline flex items-center gap-1 self-start sm:self-auto"
+          className="text-xs font-normal text-[#ff5500] hover:underline flex items-center gap-1 self-start sm:self-auto"
         >
           <span>Partner on an R&amp;D Project</span>
           <ArrowRight size={13} />
@@ -78,7 +78,7 @@ export default function EditableLabsSection() {
               <span className="text-muted text-[11px]">Lab Prototype</span>
               <Link
                 to="/contact?pkg=custom"
-                className="text-[#0071e3] font-normal hover:underline flex items-center gap-1"
+                className="text-[#ff5500] font-normal hover:underline flex items-center gap-1"
               >
                 <span>Request Early Access</span>
                 <ExternalLink size={11} />
