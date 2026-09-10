@@ -79,12 +79,14 @@ export default function SEO({ title, description, canonicalPath, type = "website
     setMeta("property", "og:title", finalTitle);
     setMeta("property", "og:description", finalDescription);
     setMeta("property", "og:url", finalCanonical);
+    setMeta("property", "og:image", "https://editablecompany.co.in/logo.png");
     setMeta("property", "og:type", type);
     setMeta("property", "og:site_name", "Editable Creative Studio");
 
     // 6. Update Twitter Card Tags
     setMeta("name", "twitter:title", finalTitle);
     setMeta("name", "twitter:description", finalDescription);
+    setMeta("name", "twitter:image", "https://editablecompany.co.in/logo.png");
   }, [finalTitle, finalDescription, finalCanonical, type]);
 
   return null;

@@ -21,6 +21,7 @@ import Lenis from "lenis";
 import Magnetic from "./Magnetic";
 import { playNavigationSound, getSoundEnabled, setSoundEnabled } from "../lib/audio";
 import QuickSearchModal from "./QuickSearchModal";
+import EditableBrandText from "./EditableBrandText";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -140,18 +141,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 w-full bg-[#fafaf9]/90 dark:bg-[#0c0d12]/90 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/[0.08] transition-colors">
         <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-15 flex items-center justify-between gap-4">
           
-          {/* Left: Deloitte-Style Typographic Brandmark (No Logo) */}
+          {/* Left: Clean Brandmark Wordmark */}
           <div className="flex items-center justify-start flex-1 min-w-0">
             <Link
               to="/"
               onClick={playNavigationSound}
-              className="inline-flex items-baseline group shrink-0 select-none py-1 transition-opacity hover:opacity-85"
+              className="inline-flex items-center group shrink-0 select-none py-1 transition-opacity hover:opacity-90"
               title="Editable - Home"
             >
-              <span className="text-[22px] sm:text-[24px] font-bold tracking-[-0.035em] text-neutral-950 dark:text-white font-sans">
-                Editable
-              </span>
-              <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#ff5500] inline-block mb-[3px] sm:mb-[4px] ml-1 shrink-0" />
+              {/* Text Editable with orange dot in the i */}
+              <EditableBrandText size="md" />
             </Link>
           </div>
 

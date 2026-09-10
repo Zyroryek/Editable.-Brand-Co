@@ -102,10 +102,10 @@ function getSMTPOptions(): SMTPOptions {
 async function startServer() {
   const app = express();
 
-  // In development, the dev server runs behind the local Nginx proxy on port 3000.
-  // In production (Cloud Run deployments), the app must listen on process.env.PORT (defaults to 8080).
-  const isDev = process.env.NODE_ENV !== "production" && Boolean(process.env.CONTROL_PLANE_PORT);
-  const PORT = isDev ? 3000 : (process.env.PORT ? parseInt(String(process.env.PORT).trim(), 10) : 3000);
+  // Port 3000 is required by the infrastructure nginx reverse proxy
+  const PORT = 3000;
+  const isProduction = process.env.NODE_ENV === "production" || (typeof __filename !== "undefined" && __filename.includes("server.cjs"));
+  const isDev = !isProduction;
 
   // Parse JSON bodies
   app.use(express.json());
@@ -639,20 +639,6 @@ async function startServer() {
   app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server fully operational on http://0.0.0.0:${PORT}`);
   });
-
-  // When deployed in Cloud Run with a custom PORT (e.g. 8080), also bind port 3000 as secondary
-  if (!isDev && PORT !== 3000) {
-    try {
-      const secondaryServer = app.listen(3000, "0.0.0.0", () => {
-        console.log("Secondary listener operational on http://0.0.0.0:3000");
-      });
-      secondaryServer.on("error", (err: any) => {
-        console.log("Port 3000 secondary listener skipped:", err.message);
-      });
-    } catch (err: any) {
-      console.log("Port 3000 secondary listener error:", err.message);
-    }
-  }
 }
 
 startServer();

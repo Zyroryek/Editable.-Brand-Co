@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#ffffff"/>
+  <!-- Bold Letter E -->
+  <path d="M 273 282 H 604 V 379 H 394 V 451 H 563 V 548 H 394 V 625 H 604 V 722 H 273 Z" fill="#000000"/>
+  <!-- Vibrant Orange Deloitte-style Dot -->
+  <circle cx="712" cy="660" r="82" fill="#ff5500"/>
+</svg>
