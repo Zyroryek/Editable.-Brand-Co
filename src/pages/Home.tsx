@@ -22,6 +22,7 @@ import {
 import { PRODUCTIZED_SPRINTS, SPECIALIZED_OFFERINGS, EDITABLE_CARE_TIERS } from "../data/studioData";
 import heroDeskWorkspace from "../assets/images/hero_desk_workspace_1786799868803.jpg";
 import PaywayHero from "../components/PaywayHero";
+import PackagesOrbit3D from "../components/PackagesOrbit3D";
 import {
   ScrollSection,
   ScrollTypography,
@@ -263,111 +264,8 @@ export default function Home() {
           </div>
         </ScrollSection>
 
-        {/* 4. APPLE BENTO LINEUP: PRODUCTIZED SPRINTS */}
-        <ScrollSection className="py-20 border-t border-black/[0.06] dark:border-white/[0.08] w-full max-w-[1600px] 2xl:max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="theme-pill-indigo">
-              Sprint Lineup
-            </span>
-            <ScrollTypography
-              as="h2"
-              staggerWords
-              text="Engineered for rapid growth and clear ROI."
-              className="text-3xl sm:text-5xl font-semibold tracking-tight text-ink"
-            />
-            <ScrollTypography
-              as="p"
-              delay={0.12}
-              className="text-base text-muted max-w-xl mx-auto"
-            >
-              Transparent, fixed pricing. Senior hands-on craft. Zero agency retainers.
-            </ScrollTypography>
-          </div>
-
-          <ScrollStaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" staggerDelay={0.08}>
-            {FEATURED_ENGAGEMENTS.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`p-7 sm:p-8 rounded-[28px] flex flex-col justify-between transition-all ${
-                  pkg.isFeatured
-                    ? "bg-white dark:bg-[#151924] border-2 border-[#ff5500] shadow-md shadow-orange-500/[0.1] relative"
-                    : "bg-surface dark:bg-[#151924] border border-black/[0.06] dark:border-white/[0.08] hover:shadow-md"
-                }`}
-              >
-                <div className="space-y-4">
-                  
-                  {/* Card Header: Tag & Price */}
-                  <div className="flex justify-between items-start gap-2">
-                    <div className="flex items-center gap-2">
-                      {pkg.badge && (
-                        <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#ff5500] text-white">
-                          {pkg.badge.split("•")[0]}
-                        </span>
-                      )}
-                      <span className="text-xs text-muted flex items-center gap-1">
-                        <Clock size={12} className="text-neutral-400" />
-                        <span>{pkg.turnaround}</span>
-                      </span>
-                    </div>
-                    <span className="text-base font-semibold text-ink font-mono">
-                      {pkg.price}{pkg.pricePeriod || ""}
-                    </span>
-                  </div>
-
-                  {/* Title & Description */}
-                  <div>
-                    <h3 className="text-xl font-semibold text-ink">
-                      {pkg.name}
-                    </h3>
-                    <p className="text-xs text-muted mt-1.5 leading-relaxed">
-                      {pkg.desc}
-                    </p>
-                  </div>
-
-                  {/* Deliverables Checklist */}
-                  <ul className="space-y-2 pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
-                    {pkg.includes.slice(0, 4).map((item, idx) => (
-                      <li key={idx} className="text-xs text-neutral-600 dark:text-neutral-300 flex items-center gap-2">
-                        <CheckCircle2 size={14} className="text-[#ff5500] shrink-0" />
-                        <span className="line-clamp-1">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                </div>
-
-                {/* Bottom Action Pill & Details */}
-                <div className="pt-6 mt-6 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between">
-                  <Link
-                    to={`/contact?package=${pkg.ctaParam}`}
-                    className="apple-pill-btn text-xs px-4 py-2 font-normal"
-                  >
-                    <span>{pkg.ctaText}</span>
-                    <ChevronRight size={13} />
-                  </Link>
-
-                  <Link
-                    to="/packages"
-                    className="text-xs text-muted hover:text-ink transition-colors"
-                  >
-                    View details
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </ScrollStaggerGroup>
-
-          <ScrollRevealBox delay={0.2} className="mt-12 text-center">
-            <Link
-              to="/packages"
-              className="apple-link text-base font-medium"
-            >
-              <span>Compare all sprint scopes and retainer packages</span>
-              <ChevronRight size={16} />
-            </Link>
-          </ScrollRevealBox>
-
-        </ScrollSection>
+        {/* 4. 3D INTERACTIVE ORBIT ROTATION: PACKAGES & PRODUCTIZED SPRINTS */}
+        <PackagesOrbit3D />
 
         {/* 5. CINEMATIC APPLE KEYNOTE BANNER */}
         <ScrollSection className="py-24 bg-gradient-to-b from-[#120f0e] via-[#0c0d12] to-[#06070a] text-white border-y border-neutral-800/80 relative overflow-hidden">
