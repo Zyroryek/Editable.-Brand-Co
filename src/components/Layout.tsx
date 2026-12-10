@@ -1,615 +1,627 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useState, useEffect, useCallback } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Menu,
   X,
-  Moon,
   Sun,
-  Volume2,
-  VolumeX,
+  Moon,
   ArrowUpRight,
-  ArrowRight,
-  Shield,
-  ChevronRight,
-  ChevronDown,
-  Search,
-  ArrowUp
+  Mail,
+  Phone,
+  Instagram,
+  Linkedin,
+  MessageCircle,
+  MapPin,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "motion/react";
 import Lenis from "lenis";
-import Magnetic from "./Magnetic";
-import { playNavigationSound, getSoundEnabled, setSoundEnabled } from "../lib/audio";
-import QuickSearchModal from "./QuickSearchModal";
 import EditableBrandText from "./EditableBrandText";
+import { COMPANY_INFO, PORTFOLIO_PROJECTS, STUDIO_SERVICES } from "../data/studioData";
+
+interface NavItem {
+  label: string;
+  sectionId?: string;
+  path: string;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { label: "Home", sectionId: "home", path: "/" },
+  { label: "Services", sectionId: "services", path: "/#services" },
+  { label: "Works", sectionId: "our-works", path: "/#our-works" },
+  { label: "About", sectionId: "about-us", path: "/about" },
+  { label: "Contact", path: "/contact" },
+];
+
+type LegalModalType = "privacy" | "terms" | null;
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
-  const [soundEnabled, setSoundEnabledState] = useState(getSoundEnabled());
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const location = useLocation();
-  const lenisRef = useRef<Lenis | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [legalModal, setLegalModal] = useState<LegalModalType>(null);
+  const [activeSection, setActiveSection] = useState<string>("home");
+  const [scrolled, setScrolled] = useState(false);
 
-  const toggleTheme = () => {
-    playNavigationSound();
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
-
-  const toggleSound = () => {
-    const nextVal = !soundEnabled;
-    setSoundEnabledState(nextVal);
-    setSoundEnabled(nextVal);
-    if (nextVal) {
-      setTimeout(() => {
-        playNavigationSound();
-      }, 30);
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("theme") === "dark" ? "dark" : "light";
     }
-  };
+    return "light";
+  });
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Sync theme to <html>
   useEffect(() => {
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  }, []);
+
+  // Gentle Lenis smooth scrolling (honoring prefers-reduced-motion)
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
-      gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
     });
 
-    lenisRef.current = lenis;
-
+    let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-
-    requestAnimationFrame(raf);
-
-    const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const currentScroll = window.scrollY;
-      setScrollProgress(totalScroll > 0 ? currentScroll / totalScroll : 0);
-    };
-
-    lenis.on("scroll", handleScroll);
-
-    // Cmd+K shortcut
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setIsSearchOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
-      window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
-  const scrollToTop = () => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
+  // Route & hash scroll sync
   useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+    setMobileMenuOpen(false);
+    const hash = location.hash?.replace("#", "");
+    if (hash) {
+      const timer = setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+      return () => clearTimeout(timer);
     }
-  }, [theme]);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [location.pathname, location.hash]);
 
+  // Subtle header elevation on scroll
   useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo({ top: 0 });
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Active section spy on Homepage
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      if (location.pathname === "/packages") setActiveSection("services");
+      else if (location.pathname === "/about") setActiveSection("about-us");
+      else if (location.pathname === "/contact" || location.pathname === "/book")
+        setActiveSection("contact");
+      else setActiveSection("");
+      return;
     }
-    setIsMenuOpen(false);
+
+    const sectionIds = ["home", "services", "our-works", "about-us"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-22% 0px -58% 0px", threshold: [0.05, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, [location.pathname]);
 
-  const navLinks = [
-    { to: "/packages", label: "Packages", hasDropdown: true },
-    { to: "/about", label: "Studio" },
-    { to: "/internship", label: "Internship" },
-    { to: "/contact", label: "Contact us" },
-    { to: "/admin", label: "Admin" },
-  ];
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+        setLegalModal(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const handleNavClick = (item: NavItem) => {
+    setMobileMenuOpen(false);
+    if (item.label === "Contact") {
+      navigate("/contact");
+      return;
+    }
+    if (item.sectionId && location.pathname === "/") {
+      const target = document.getElementById(item.sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveSection(item.sectionId);
+        return;
+      }
+    }
+    if (item.sectionId === "services" || item.sectionId === "our-works") {
+      navigate(`/#${item.sectionId}`);
+      return;
+    }
+    navigate(item.path);
+  };
+
+  const isNavItemActive = (item: NavItem) => {
+    if (item.label === "Contact") {
+      return location.pathname === "/contact" || location.pathname === "/book";
+    }
+    if (location.pathname === "/") {
+      return item.sectionId === activeSection;
+    }
+    if (item.label === "Services") return location.pathname === "/packages";
+    if (item.label === "About") return location.pathname === "/about";
+    return false;
+  };
+
+  const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
+    "Hello Editable Creative Studio, I would like to discuss a project."
+  )}`;
 
   return (
-    <div className="relative min-h-screen bg-bg text-ink flex flex-col font-sans transition-colors duration-300">
-      {/* Quick Search Spotlight Modal */}
-      <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+    <div className="relative min-h-screen flex flex-col bg-bg text-ink isolate">
+      {/* Refined Multi-Tone Atmospheric Colour Canvas (refracted by Liquid Glass tiles) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      >
+        {/* Top-left Apple Sapphire & Glacier Sky Wash */}
+        <div className="xr-ambient-orb-a absolute -top-[14%] -left-[10%] w-[58vw] max-w-[820px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,rgba(0,113,227,0.22)_0%,rgba(56,189,248,0.12)_42%,transparent_72%)] dark:bg-[radial-gradient(circle_at_center,rgba(41,151,255,0.26)_0%,rgba(14,165,233,0.13)_45%,transparent_74%)] blur-3xl" />
 
-      {/* Payway Orange Top Scroll Progress Line */}
-      <motion.div
-        className="fixed top-0 left-0 h-[2.5px] z-[100] origin-left bg-[#ff5500]"
-        style={{ scaleX: scrollProgress }}
-      />
+        {/* Top-right Soft Iris & Lavender Wash */}
+        <div className="xr-ambient-orb-b absolute top-[4%] -right-[12%] w-[54vw] max-w-[760px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,rgba(129,140,248,0.2)_0%,rgba(192,132,252,0.11)_44%,transparent_72%)] dark:bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.24)_0%,rgba(168,85,247,0.12)_46%,transparent_74%)] blur-3xl" />
 
-      {/* Payway-style Frosted Global Navigation Bar */}
-      <header className="sticky top-0 z-40 w-full bg-[#fafaf9]/90 dark:bg-[#0c0d12]/90 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/[0.08] transition-colors">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 h-15 flex items-center justify-between gap-4">
-          
-          {/* Left: Clean Brandmark Wordmark */}
-          <div className="flex items-center justify-start flex-1 min-w-0">
+        {/* Mid-right Warm Champagne & Apricot Studio Glow */}
+        <div className="xr-ambient-orb-c absolute top-[42%] right-[6%] w-[46vw] max-w-[660px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,rgba(251,146,60,0.16)_0%,rgba(244,114,182,0.09)_46%,transparent_74%)] dark:bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.14)_0%,rgba(236,72,153,0.1)_45%,transparent_74%)] blur-3xl" />
+
+        {/* Lower-left Glacier Teal & Cobalt Depth */}
+        <div className="xr-ambient-orb-a absolute bottom-[-10%] left-[4%] w-[52vw] max-w-[740px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,rgba(45,212,191,0.18)_0%,rgba(0,113,227,0.1)_46%,transparent_74%)] dark:bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.19)_0%,rgba(41,151,255,0.12)_48%,transparent_74%)] blur-3xl" />
+      </div>
+
+      {/* Minimal Floating Liquid Glass Header (DO XR inspired 3-zone balance) */}
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+        <div
+          className={`pointer-events-auto max-w-[1280px] mx-auto xr-glass-nav rounded-full px-4 sm:px-6 transition-all duration-300 ${
+            scrolled ? "py-2" : "py-2.5"
+          }`}
+        >
+          <div className="flex items-center justify-between gap-4 sm:gap-8">
+            {/* Zone 1: Single-line Brand Wordmark */}
             <Link
               to="/"
-              onClick={playNavigationSound}
-              className="inline-flex items-center group shrink-0 select-none py-1 transition-opacity hover:opacity-90"
-              title="Editable - Home"
+              className="flex items-center py-1 shrink-0"
+              aria-label="Editable Creative Studio Home"
             >
-              {/* Text Editable with orange dot in the i */}
-              <EditableBrandText size="md" />
-            </Link>
-          </div>
-
-          {/* Centered Payway-Style Nav Links */}
-          <nav className="hidden md:flex items-center justify-center gap-6 lg:gap-8 flex-shrink-0">
-            <Link
-              to="/"
-              onClick={playNavigationSound}
-              className={cn(
-                "text-[13px] font-medium transition-colors relative py-1",
-                location.pathname === "/"
-                  ? "text-ink dark:text-white font-semibold"
-                  : "text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white"
-              )}
-            >
-              Home
-              {location.pathname === "/" && (
-                <motion.div
-                  layoutId="activeNavIndicator"
-                  className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#ff5500] rounded-full"
-                />
-              )}
+              <EditableBrandText className="text-[1.3rem] sm:text-[1.42rem]" />
             </Link>
 
-            {navLinks.map((link) => {
-              const isHash = link.to.includes("#");
-              const isActive = !isHash && location.pathname === link.to;
-
-              if (isHash) {
+            {/* Zone 2: Minimal Single-Line Navigation Links */}
+            <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6">
+              {NAV_ITEMS.map((item) => {
+                const active = isNavItemActive(item);
                 return (
-                  <a
-                    key={link.label}
-                    href={link.to}
-                    onClick={playNavigationSound}
-                    className="text-[13px] font-medium text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors inline-flex items-center gap-1 group"
+                  <button
+                    key={item.label}
+                    type="button"
+                    onClick={() => handleNavClick(item)}
+                    className={`relative py-1.5 text-[13.5px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer ${
+                      active ? "text-ink" : "text-muted hover:text-ink"
+                    }`}
                   >
-                    <span>{link.label}</span>
-                    {link.hasDropdown && (
-                      <ChevronDown size={13} className="text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-200 transition-colors" />
+                    <span>{item.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="xr-nav-underline"
+                        transition={{ type: "spring", stiffness: 460, damping: 36 }}
+                        className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#0071e3] dark:bg-[#2997ff] rounded-full"
+                      />
                     )}
-                  </a>
+                  </button>
                 );
-              }
+              })}
+            </nav>
 
-              return (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  onClick={playNavigationSound}
-                  className={cn(
-                    "text-[13px] font-medium transition-colors relative py-1 inline-flex items-center gap-1 group",
-                    isActive
-                      ? "text-ink dark:text-white font-semibold"
-                      : "text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white"
-                  )}
-                >
-                  <span>{link.label}</span>
-                  {link.hasDropdown && (
-                    <ChevronDown size={13} className="text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-200 transition-colors" />
-                  )}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavIndicator"
-                      className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-[#ff5500] rounded-full"
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Right Controls: Search, Theme, Audio, Payway Orange CTA Pill */}
-          <div className="flex items-center justify-end gap-2 sm:gap-3 flex-1 min-w-0">
-            {/* Quick Search Spotlight Button */}
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="px-2.5 py-1 rounded-full text-neutral-500 hover:text-ink dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors flex items-center gap-1.5 cursor-pointer text-xs"
-              title="Quick Search (Cmd+K)"
-            >
-              <Search size={14} />
-              <span className="hidden lg:inline text-[11px] font-mono text-muted">⌘K</span>
-            </button>
-
-            <button
-              onClick={toggleTheme}
-              className="w-7 h-7 flex items-center justify-center rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-            >
-              <AnimatePresence mode="wait">
-                {theme === "light" ? (
-                  <motion.div
-                    key="light"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <Moon size={14} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="dark"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <Sun size={14} className="text-amber-400" />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </button>
-
-            <button
-              onClick={toggleSound}
-              className={cn(
-                "w-7 h-7 hidden sm:flex items-center justify-center rounded-full text-neutral-600 dark:text-neutral-300 hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer",
-                !soundEnabled && "opacity-35"
-              )}
-              title={soundEnabled ? "Mute interactive audio" : "Enable interactive audio"}
-            >
-              {soundEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
-            </button>
-
-            {/* Payway Signature Vibrant Orange CTA Pill Button */}
-            <Link
-              to="/packages"
-              onClick={playNavigationSound}
-              className="rounded-[14px] sm:rounded-[16px] px-4 sm:px-5 py-2 bg-[#ff5500] hover:bg-[#ff4000] text-white font-semibold text-xs sm:text-sm shadow-[0_3px_12px_rgba(255,85,0,0.3)] transition-all hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap inline-flex items-center gap-1.5"
-            >
-              <span>Start a project</span>
-            </Link>
-
-            {/* Mobile Hamburger Toggle */}
-            <div className="md:hidden flex items-center">
+            {/* Zone 3: Theme Toggle + Primary Action + Compact Mobile Menu Trigger */}
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <button
-                onClick={() => {
-                  playNavigationSound();
-                  setIsMenuOpen(!isMenuOpen);
-                }}
-                className="w-8 h-8 flex items-center justify-center rounded-full text-ink hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="Toggle menu"
+                type="button"
+                onClick={toggleTheme}
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full text-ink/80 hover:text-ink hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
-                {isMenuOpen ? <X size={16} /> : <Menu size={16} />}
+                {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+
+              <Link
+                to="/contact"
+                className="hidden sm:inline-flex xr-btn-primary px-5 py-2 min-h-[38px] text-[13px]"
+              >
+                Get Started
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={mobileMenuOpen}
+                className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Dropdown with Payway Frosted Style */}
+        {/* Compact, Intentional Mobile Floating Sheet */}
         <AnimatePresence>
-          {isMenuOpen && (
+          {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="md:hidden overflow-hidden border-t border-black/[0.06] dark:border-white/[0.08] bg-[#fafaf9]/98 dark:bg-[#0c0d12]/98 backdrop-blur-2xl px-6 py-6"
+              initial={{ opacity: 0, y: -8, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-auto lg:hidden mt-2.5 max-w-[1280px] mx-auto xr-glass-nav rounded-[24px] p-4"
             >
-              <div className="flex flex-col space-y-3">
-                <Link
-                  to="/"
-                  onClick={() => {
-                    playNavigationSound();
-                    setIsMenuOpen(false);
-                  }}
-                  className={cn(
-                    "text-base font-medium transition-colors block py-1.5",
-                    location.pathname === "/" ? "text-[#ff5500] font-semibold" : "text-neutral-700 dark:text-neutral-300 hover:text-[#ff5500]"
-                  )}
-                >
-                  Home
-                </Link>
-
-                {navLinks.map((link) => {
-                  const isHash = link.to.includes("#");
-                  const isActive = !isHash && location.pathname === link.to;
-
+              <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-1">
+                {NAV_ITEMS.map((item) => {
+                  const active = isNavItemActive(item);
                   return (
-                    <div key={link.label}>
-                      {isHash ? (
-                        <a
-                          href={link.to}
-                          onClick={() => {
-                            playNavigationSound();
-                            setIsMenuOpen(false);
-                          }}
-                          className="text-base font-medium text-neutral-600 dark:text-neutral-300 hover:text-[#ff5500] transition-colors block py-1.5"
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link
-                          to={link.to}
-                          onClick={() => {
-                            playNavigationSound();
-                            setIsMenuOpen(false);
-                          }}
-                          className={cn(
-                            "text-base font-medium transition-colors block py-1.5",
-                            isActive ? "text-[#ff5500] font-semibold" : "text-neutral-700 dark:text-neutral-300 hover:text-[#ff5500]"
-                          )}
-                        >
-                          {link.label}
-                        </Link>
-                      )}
-                    </div>
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={() => handleNavClick(item)}
+                      className={`text-left px-4 py-3 min-h-[44px] rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                        active
+                          ? "bg-black/[0.06] dark:bg-white/[0.1] text-ink"
+                          : "text-muted hover:text-ink hover:bg-black/[0.03] dark:hover:bg-white/[0.05]"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
                   );
                 })}
+              </nav>
 
-                {/* Mobile CTA Button */}
-                <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08]">
-                  <Link
-                    to="/packages"
-                    onClick={() => {
-                      playNavigationSound();
-                      setIsMenuOpen(false);
-                    }}
-                    className="apple-pill-btn w-full text-sm py-2.5"
-                  >
-                    <span>Start a project</span>
-                    <ArrowRight size={14} />
-                  </Link>
-                </div>
+              <div className="mt-3 pt-3 border-t xr-divider flex items-center justify-between gap-3">
+                <Link
+                  to="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="xr-btn-primary w-full min-h-[46px] text-sm"
+                >
+                  <span>Get Started</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
-      {/* Main App Content */}
-      <main className="app-content flex-grow w-full">
-        {children}
-      </main>
+      {/* Page Body */}
+      <main className="relative z-10 flex-1 w-full">{children}</main>
 
-      {/* Modern Apple-style Directory Footer */}
-      <footer className="relative pt-12 pb-10 bg-[#f5f5f7] dark:bg-[#161617] text-[#86868b] dark:text-[#a1a1a6] text-[12px] leading-normal border-t border-black/[0.06] dark:border-white/[0.08] transition-colors">
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-          
-          {/* Apple-style Small Print Footnotes */}
-          <div className="pb-6 mb-8 border-b border-black/[0.08] dark:border-white/[0.08] space-y-2 text-[11px] leading-relaxed text-neutral-500 dark:text-neutral-400">
-            <p>
-              1. Sprint turnaround estimates (2–4 weeks) begin upon receipt of initial brief inputs and scheduled studio kick-off confirmation. Deliverables include commercial ownership transfer and production code repositories.
-            </p>
-            <p>
-              2. Productized sprint pricing is transparent and guaranteed with zero recurring agency overhead. Custom enterprise requirements, micro-service architectures, and specialized integrations are scoped via studio consultation.
-            </p>
-            <p>
-              3. Client administrative access is strictly managed via secure passkey credentials for verified Editable partners.
-            </p>
-          </div>
-
-          {/* Apple Directory Columns */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-6 sm:gap-8 mb-10">
-            
-            {/* Column 1: Sprints & Solutions */}
-            <div className="space-y-3">
-              <h3 className="text-[12px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                Productized Sprints
-              </h3>
-              <ul className="space-y-2 text-[12px]">
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Startup Launch Kit
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Brand Starter Sprint
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Digital Web Launch
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Product &amp; SaaS UI/UX
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    48-Hour UX Audit
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Editable Care Retainer
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 2: Studio */}
-            <div className="space-y-3">
-              <h3 className="text-[12px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                Studio
-              </h3>
-              <ul className="space-y-2 text-[12px]">
-                <li>
-                  <Link to="/about" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    About Editable
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/profile" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Client Space
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Studio Philosophy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Brand-to-Website
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Talent & Careers */}
-            <div className="space-y-3">
-              <h3 className="text-[12px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                Talent &amp; Programs
-              </h3>
-              <ul className="space-y-2 text-[12px]">
-                <li>
-                  <Link to="/internship" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    UI/UX Internship
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/internship" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Social &amp; Growth Track
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/internship" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Mentorship Curriculum
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Studio Values
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 4: Connect & Account */}
-            <div className="space-y-3">
-              <h3 className="text-[12px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                Connect &amp; Account
-              </h3>
-              <ul className="space-y-2 text-[12px]">
-                <li>
-                  <Link to="/contact" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Schedule Kickoff
-                  </Link>
-                </li>
-                <li>
-                  <a href="mailto:editablecreativestudio@gmail.com" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Studio Mail
-                  </a>
-                </li>
-                <li>
-                  <a href="https://wa.me/917604969891" target="_blank" rel="noreferrer" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    WhatsApp Direct
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.instagram.com/editablecompany.co.in" target="_blank" rel="noreferrer" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <Link to="/admin" className="hover:text-[#ff5500] transition-colors">
-                    Admin Portal
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 5: Apple Values / Craft Statement */}
-            <div className="col-span-2 sm:col-span-4 lg:col-span-1 space-y-3">
-              <h3 className="text-[12px] font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
-                About Editable
-              </h3>
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                Design-led studio uniting Brand Identity, High-Performance Code, and Kinetic Motion for ambitious companies worldwide.
+      {/* Minimal Architectural Gallery Footer (DO XR dark footer-ground aesthetic) */}
+      <footer className="relative z-10 bg-[#0d1018]/95 backdrop-blur-xl text-[#f3f4f7] border-t border-white/[0.1]">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-white/[0.1]">
+            {/* Brand & Introduction */}
+            <div className="lg:col-span-4 space-y-5">
+              <Link to="/" className="inline-block">
+                <span className="font-display font-semibold tracking-[-0.035em] leading-none inline-flex items-baseline text-[1.6rem] text-white">
+                  Ed
+                  <span className="relative inline-block">
+                    ı
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-1/2 -translate-x-1/2 top-[0.06em] w-[0.17em] h-[0.17em] rounded-full bg-[#2997ff]"
+                    />
+                  </span>
+                  table
+                </span>
+              </Link>
+              <p className="text-sm text-[#a0a6b2] leading-relaxed max-w-xs">
+                Creative technology studio crafting distinctive social media presence, smart
+                business software, and modern responsive websites.
               </p>
-              <div className="pt-1">
-                <Link
-                  to="/packages"
-                  className="apple-link text-[11px]"
+
+              <div className="flex items-center gap-2 pt-1">
+                <a
+                  href={COMPANY_INFO.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Editable Creative Studio Instagram"
+                  className="w-10 h-10 rounded-full flex items-center justify-center border border-white/[0.12] text-[#a0a6b2] hover:text-white hover:border-white/30 transition-colors"
                 >
-                  <span>Explore Lineup</span>
-                  <ChevronRight size={11} />
-                </Link>
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href={COMPANY_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Editable Creative Studio LinkedIn"
+                  className="w-10 h-10 rounded-full flex items-center justify-center border border-white/[0.12] text-[#a0a6b2] hover:text-white hover:border-white/30 transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Editable Creative Studio WhatsApp"
+                  className="w-10 h-10 rounded-full flex items-center justify-center border border-white/[0.12] text-[#a0a6b2] hover:text-white hover:border-white/30 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
-          </div>
-
-          {/* Bottom Apple-style Sub-footer Bar */}
-          <div className="pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col md:flex-row justify-between items-start md:items-center gap-3 text-[11px] text-neutral-500 dark:text-neutral-400">
-            
-            {/* Copyright & Legal Links */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-              <span>Copyright © {new Date().getFullYear()} Editable Creative Studio. All rights reserved.</span>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link to="/contact" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-                <span>|</span>
-                <Link to="/packages" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                  Terms of Use
-                </Link>
-                <span>|</span>
-                <Link to="/about" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                  Sales Policy
-                </Link>
-                <span>|</span>
-                <Link to="/contact" className="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-                  Site Map
-                </Link>
-              </div>
+            {/* Navigation */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-medium tracking-[0.06em] text-white/50 mb-4">
+                Navigation
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#c7cbd4]">
+                <li>
+                  <Link to="/" className="hover:text-white transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/#services" className="hover:text-white transition-colors">
+                    Services &amp; Pricing
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/#our-works" className="hover:text-white transition-colors">
+                    Works
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="hover:text-white transition-colors">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/contact" className="hover:text-white transition-colors">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
             </div>
 
-            {/* Locale Indicator */}
-            <div className="flex items-center gap-1.5 text-neutral-600 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>India HQ &bull; Global Delivery</span>
+            {/* Services (ONLY Social Media, Software, Website) */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-medium tracking-[0.06em] text-white/50 mb-4">Services</h3>
+              <ul className="space-y-2.5 text-sm text-[#c7cbd4]">
+                {STUDIO_SERVICES.map((svc) => (
+                  <li key={svc.id}>
+                    <Link
+                      to={`/contact?service=${encodeURIComponent(svc.category)}`}
+                      className="hover:text-white transition-colors"
+                    >
+                      {svc.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
+            {/* Portfolio (All 5 Real Projects) */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-medium tracking-[0.06em] text-white/50 mb-4">
+                Portfolio
+              </h3>
+              <ul className="space-y-2.5 text-sm text-[#c7cbd4]">
+                {PORTFOLIO_PROJECTS.map((project) => (
+                  <li key={project.id}>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                    >
+                      <span>{project.name}</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-50 shrink-0" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Contact Details */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-medium tracking-[0.06em] text-white/50 mb-4">Contact</h3>
+              <ul className="space-y-3 text-sm text-[#c7cbd4]">
+                <li>
+                  <a
+                    href={`mailto:${COMPANY_INFO.email}`}
+                    className="flex items-start gap-2 hover:text-white transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 text-[#2997ff] shrink-0 mt-0.5" />
+                    <span>{COMPANY_INFO.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`tel:${COMPANY_INFO.phone.replace(/\s+/g, "")}`}
+                    className="flex items-center gap-2 hover:text-white transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#2997ff] shrink-0" />
+                    <span>{COMPANY_INFO.phone}</span>
+                  </a>
+                </li>
+                <li className="flex items-start gap-2 text-[#a0a6b2]">
+                  <MapPin className="w-4 h-4 text-[#2997ff] shrink-0 mt-0.5" />
+                  <span>{COMPANY_INFO.location}</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
+          {/* Bottom Legal & Copyright Bar */}
+          <div className="pt-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#8a909d]">
+            <p>© {new Date().getFullYear()} Editable Creative Studio. All rights reserved.</p>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={() => setLegalModal("privacy")}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalModal("terms")}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Terms &amp; Conditions
+              </button>
+              <Link to="/internship" className="hover:text-white transition-colors">
+                Internships
+              </Link>
+              <Link to="/profile" className="hover:text-white transition-colors">
+                Client Portal
+              </Link>
+              <Link to="/admin" className="hover:text-white transition-colors">
+                Admin
+              </Link>
+            </div>
+          </div>
         </div>
       </footer>
 
-      {/* Apple / Microsoft Floating Back-to-Top Pill */}
+      {/* Privacy Policy & Terms Modal */}
       <AnimatePresence>
-        {scrollProgress > 0.2 && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 10 }}
-            onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-40 p-2.5 rounded-full bg-white/90 dark:bg-[#151924]/90 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] text-muted hover:text-ink shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-            title="Back to Top"
+        {legalModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLegalModal(null)}
+            className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-black/55 backdrop-blur-md"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="legal-modal-title"
           >
-            <ArrowUp size={16} />
-          </motion.button>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.97, y: 8 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-xl max-h-[82vh] overflow-y-auto xr-glass-surface rounded-[24px] p-6 sm:p-8 relative"
+            >
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                aria-label="Close legal dialog"
+                className="absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-ink transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              {legalModal === "privacy" ? (
+                <div className="space-y-4">
+                  <p className="text-xs text-muted">Editable Creative Studio · Legal</p>
+                  <h2 id="legal-modal-title" className="text-2xl font-display font-medium text-ink">
+                    Privacy Policy
+                  </h2>
+                  <p className="text-sm text-muted leading-relaxed">
+                    Editable Creative Studio collects only the information you voluntarily provide
+                    through our contact form—including your name, email address, phone number,
+                    optional company name, selected service, and project requirements—strictly to
+                    respond to your inquiry and deliver requested services.
+                  </p>
+                  <p className="text-sm text-muted leading-relaxed">
+                    We never sell or rent personal data to third parties. To update or remove any
+                    submitted inquiry details, email{" "}
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="text-[#0071e3] dark:text-[#2997ff] hover:underline"
+                    >
+                      {COMPANY_INFO.email}
+                    </a>
+                    .
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-xs text-muted">Editable Creative Studio · Legal</p>
+                  <h2 id="legal-modal-title" className="text-2xl font-display font-medium text-ink">
+                    Terms &amp; Conditions
+                  </h2>
+                  <p className="text-sm text-muted leading-relaxed">
+                    All Social Media, Software, and Website engagements with Editable Creative
+                    Studio are governed by the deliverables, timelines, and billing cycle confirmed
+                    prior to project commencement.
+                  </p>
+                  <p className="text-sm text-muted leading-relaxed">
+                    Domain registration and renewal charges are excluded from the Website package.
+                  </p>
+                  <p className="text-sm text-muted leading-relaxed">
+                    For billing or scope questions, reach out to{" "}
+                    <a
+                      href={`mailto:${COMPANY_INFO.email}`}
+                      className="text-[#0071e3] dark:text-[#2997ff] hover:underline"
+                    >
+                      {COMPANY_INFO.email}
+                    </a>{" "}
+                    or call {COMPANY_INFO.phone}.
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-6 pt-5 border-t xr-divider flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setLegalModal(null)}
+                  className="xr-btn-primary min-h-[42px] px-5 text-xs"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
   );
 }
-

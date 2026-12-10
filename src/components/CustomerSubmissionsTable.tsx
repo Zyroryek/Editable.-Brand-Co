@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { getOfficialPackageValue } from "../data/studioData";
 import { 
   Search, 
   Filter, 
@@ -46,12 +47,6 @@ interface CustomerSubmissionsTableProps {
   selectedSubmissionId?: string | null;
 }
 
-const PACKAGE_VALUES: Record<string, number> = {
-  "Brand Foundation": 25000,
-  "UI/UX & Website": 45000,
-  "Content & Video": 35000,
-  "Growth Combo": 95000,
-};
 
 const STATUS_CONFIG: Record<string, { label: string; bg: string; text: string; border: string }> = {
   pending: {
@@ -74,9 +69,9 @@ const STATUS_CONFIG: Record<string, { label: string; bg: string; text: string; b
   },
   closed: {
     label: "Closed / Done",
-    bg: "bg-purple-500/10",
-    text: "text-purple-600 dark:text-purple-400",
-    border: "border-purple-500/20"
+    bg: "bg-neutral-500/10",
+    text: "text-neutral-600 dark:text-neutral-400",
+    border: "border-neutral-500/20"
   }
 };
 
@@ -156,8 +151,8 @@ export default function CustomerSubmissionsTable({
         return nameA.localeCompare(nameB);
       }
       if (sortBy === "value") {
-        const valA = a.package ? (PACKAGE_VALUES[a.package] || 25000) : 10000;
-        const valB = b.package ? (PACKAGE_VALUES[b.package] || 25000) : 10000;
+        const valA = getOfficialPackageValue(a.package);
+        const valB = getOfficialPackageValue(b.package);
         return valB - valA;
       }
       return 0;
@@ -167,7 +162,7 @@ export default function CustomerSubmissionsTable({
   // Aggregate Metrics for current filtered view
   const totalValueInView = useMemo(() => {
     return filteredSubmissions.reduce((sum, item) => {
-      return sum + (item.package ? (PACKAGE_VALUES[item.package] || 25000) : 10000);
+      return sum + getOfficialPackageValue(item.package);
     }, 0);
   }, [filteredSubmissions]);
 
@@ -180,7 +175,7 @@ export default function CustomerSubmissionsTable({
       const dateStr = s.createdAt?.seconds 
         ? new Date(s.createdAt.seconds * 1000).toLocaleString() 
         : "N/A";
-      const val = s.package ? (PACKAGE_VALUES[s.package] || 25000) : 10000;
+      const val = getOfficialPackageValue(s.package);
       return [
         idx + 1,
         `"${(s.name || s.fullName || "").replace(/"/g, '""')}"`,
@@ -351,7 +346,7 @@ export default function CustomerSubmissionsTable({
                   const isSelected = selectedSubmissionId === sub.id;
                   const statusKey = sub.status || "pending";
                   const statusInfo = STATUS_CONFIG[statusKey] || STATUS_CONFIG.pending;
-                  const estimatedVal = sub.package ? (PACKAGE_VALUES[sub.package] || 25000) : 10000;
+                  const estimatedVal = getOfficialPackageValue(sub.package);
                   const isPackage = Boolean(sub.package);
                   
                   let dateFormatted = "Pending";

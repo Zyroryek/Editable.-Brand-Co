@@ -1,50 +1,29 @@
 import React from "react";
-import { cn } from "../lib/utils";
 
 interface EditableBrandTextProps {
   className?: string;
-  size?: "sm" | "md" | "lg" | "xl";
 }
 
 /**
- * EditableBrandText
- * Renders the clean typographic wordmark 'Editable' where ONLY the circular dot on the letter 'i'
- * is in vibrant orange (#ff5500), matching the exact brand logotype specification.
+ * Editable Creative Studio Wordmark
+ * Clean architectural sans-serif with signature refined accent dot over the dotless ı.
  */
 export const EditableBrandText: React.FC<EditableBrandTextProps> = ({
-  className,
-  size = "md",
+  className = "text-2xl",
 }) => {
-  const sizeClasses = {
-    sm: "text-[18px] sm:text-[20px]",
-    md: "text-[22px] sm:text-[25px]",
-    lg: "text-[26px] sm:text-[30px]",
-    xl: "text-[34px] sm:text-[40px]",
-  };
-
   return (
     <span
-      className={cn(
-        "font-bold tracking-[-0.035em] text-neutral-950 dark:text-white font-sans select-none inline-flex items-baseline leading-none group-hover:opacity-95 transition-opacity",
-        sizeClasses[size],
-        className
-      )}
-      role="text"
-      aria-label="Editable"
+      className={`font-display font-semibold tracking-[-0.035em] leading-none inline-flex items-baseline select-none whitespace-nowrap shrink-0 text-ink ${className}`}
     >
-      <span className="sr-only">Editable</span>
-      <span aria-hidden="true" className="inline-flex items-baseline leading-none whitespace-nowrap">
-        Ed<span className="relative inline-block leading-none">ı<span
-          className="w-[0.22em] h-[0.22em] rounded-full bg-[#ff5500] absolute pointer-events-none"
-          style={{
-            top: "0.13em",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            backgroundColor: "#ff5500",
-          }}
+      Ed
+      <span className="relative inline-block">
+        ı
+        <span
           aria-hidden="true"
-        /></span>table
+          className="absolute left-1/2 -translate-x-1/2 top-[0.06em] w-[0.17em] h-[0.17em] rounded-full bg-[#0071e3] dark:bg-[#2997ff] pointer-events-none"
+        />
       </span>
+      table
     </span>
   );
 };

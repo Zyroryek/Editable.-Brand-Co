@@ -221,14 +221,17 @@ export default function Admin() {
   };
 
   const exportCompanyAnalysis = () => {
-    const packageValues: Record<string, number> = {
-      "Brand Foundation": 25000,
-      "UI/UX & Website": 45000,
-      "Content & Video": 35005,
-      "Growth Combo": 95000,
+    const getVal = (pkg?: string): number => {
+      if (!pkg) return 0;
+      const n = pkg.toLowerCase();
+      const monthly = n.includes("month");
+      if (n.includes("social")) return monthly ? 1999 : 9999;
+      if (n.includes("software")) return monthly ? 3999 : 12999;
+      if (n.includes("website") || n.includes("web")) return monthly ? 2999 : 13999;
+      return 0;
     };
-    const totalPipeline = bookings.reduce((sum, item) => sum + (packageValues[item.package] || 10000), 0);
-    const realizedRevenue = bookings.reduce((sum, item) => (["project_started", "closed"].includes(item.status) ? sum + (packageValues[item.package] || 10000) : sum), 0);
+    const totalPipeline = bookings.reduce((sum, item) => sum + getVal(item.package), 0);
+    const realizedRevenue = bookings.reduce((sum, item) => (["project_started", "closed"].includes(item.status) ? sum + getVal(item.package) : sum), 0);
 
     const reportData = {
       company: "Editable Creative Studio",
@@ -243,10 +246,9 @@ export default function Admin() {
         leadConversionRatePercentage: bookings.length > 0 ? Math.round((bookings.filter(b => ["project_started", "closed"].includes(b.status)).length / bookings.length) * 100) : 0
       },
       servicePackageDemand: {
-        brandFoundation: bookings.filter(b => b.package === "Brand Foundation").length,
-        uiUxWebsite: bookings.filter(b => b.package === "UI/UX & Website").length,
-        contentVideo: bookings.filter(b => b.package === "Content & Video").length,
-        growthCombo: bookings.filter(b => b.package === "Growth Combo").length
+        socialMedia: bookings.filter(b => (b.package || b.service || "").toLowerCase().includes("social")).length,
+        software: bookings.filter(b => (b.package || b.service || "").toLowerCase().includes("software")).length,
+        website: bookings.filter(b => (b.package || b.service || "").toLowerCase().includes("website")).length
       },
       talentRecruitment: {
         graphicUiUxDesigners: internships.filter(i => i.role === "Graphic/UI UX Designer" || i.role === "Graphic Designer").length,
@@ -1107,7 +1109,7 @@ export default function Admin() {
                             <div>
                               <div className="flex items-start justify-between">
                                 <span className="text-xs font-medium text-neutral-400">05</span>
-                                <span className="text-[10px] uppercase font-semibold text-purple-600 dark:text-purple-400 px-2 py-0.5 rounded-[2px] border border-purple-500/20 bg-purple-500/10">
+                                <span className="text-[10px] uppercase font-semibold text-[#ff5500] px-2 py-0.5 rounded-[2px] border border-[#ff5500]/20 bg-[#ff5500]/10">
                                   Analytics
                                 </span>
                               </div>
@@ -1211,43 +1213,41 @@ export default function Admin() {
 
                   {/* SUBPAGE ANALYTICS TAB */}
                   {activeTab === "analytics" && (() => {
-                    // Define package valuations
-                    const packageValues: Record<string, number> = {
-                      "Brand Foundation": 25000,
-                      "UI/UX & Website": 45000,
-                      "Content & Video": 35005,
-                      "Growth Combo": 95000,
+                    const getPackageValue = (pkg?: string): number => {
+                      if (!pkg) return 0;
+                      const n = pkg.toLowerCase();
+                      const monthly = n.includes("month");
+                      if (n.includes("social")) return monthly ? 1999 : 9999;
+                      if (n.includes("software")) return monthly ? 3999 : 12999;
+                      if (n.includes("website") || n.includes("web")) return monthly ? 2999 : 13999;
+                      return 0;
                     };
 
-                    // Compute dynamic pipeline sums
+                    // Compute dynamic pipeline sums from official plans only
                     const totalPipeline = bookings.reduce((sum, item) => {
-                      if (item.package) {
-                        return sum + (packageValues[item.package] || 25000);
-                      }
-                      return sum + 10000; // Base lead value
+                      return sum + getPackageValue(item.package);
                     }, 0);
 
                     const realizedRevenue = bookings.reduce((sum, item) => {
                       if (item.status === "project_started" || item.status === "closed") {
-                        return sum + (item.package ? (packageValues[item.package] || 25000) : 10000);
+                        return sum + getPackageValue(item.package);
                       }
                       return sum;
                     }, 0);
 
                     const pendingPipeline = bookings.reduce((sum, item) => {
                       if (item.status === "pending" || item.status === "contacted" || !item.status) {
-                        return sum + (item.package ? (packageValues[item.package] || 25000) : 10000);
+                        return sum + getPackageValue(item.package);
                       }
                       return sum;
                     }, 0);
 
-                    // Compute package ratios
+                    // Compute official package ratios (Social Media, Software, Website only)
                     const totalBookingsCount = bookings.filter(b => b.package).length;
                     const packageCounts = {
-                      "Brand Foundation": bookings.filter(b => b.package === "Brand Foundation").length,
-                      "UI/UX & Website": bookings.filter(b => b.package === "UI/UX & Website").length,
-                      "Content & Video": bookings.filter(b => b.package === "Content & Video").length,
-                      "Growth Combo": bookings.filter(b => b.package === "Growth Combo").length,
+                      "Social Media": bookings.filter(b => (b.package || b.service || "").toLowerCase().includes("social")).length,
+                      "Software": bookings.filter(b => (b.package || b.service || "").toLowerCase().includes("software")).length,
+                      "Website": bookings.filter(b => (b.package || b.service || "").toLowerCase().includes("website")).length,
                     };
 
                     // Compute role metrics for applicants
@@ -1397,7 +1397,7 @@ export default function Admin() {
                               {Object.entries(packageCounts).map(([pkg, count]) => {
                                 const percentage = totalBookingsCount > 0 
                                   ? Math.round((count / totalBookingsCount) * 100) 
-                                  : 25;
+                                  : 0;
 
                                 return (
                                   <div key={pkg} className="space-y-1.5">

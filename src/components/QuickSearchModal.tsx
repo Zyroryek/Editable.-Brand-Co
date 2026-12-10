@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, X, ArrowRight, Sparkles, Layers, ShieldCheck, Laptop, Palette, Zap } from "lucide-react";
+import { Search, X, ArrowRight, ExternalLink } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { ALL_PACKAGES } from "../data/studioData";
+import { PRICING_PLANS, PORTFOLIO_PROJECTS, STUDIO_SERVICES } from "../data/studioData";
 
 interface QuickSearchModalProps {
   isOpen: boolean;
@@ -25,120 +25,195 @@ export default function QuickSearchModal({ isOpen, onClose }: QuickSearchModalPr
 
   if (!isOpen) return null;
 
-  const filteredPackages = ALL_PACKAGES.filter((p) =>
-    p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.target.toLowerCase().includes(searchQuery.toLowerCase())
+  const q = searchQuery.toLowerCase().trim();
+
+  const matchedPlans = PRICING_PLANS.filter(
+    (p) =>
+      p.name.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.monthlyPrice.toLowerCase().includes(q) ||
+      p.annualPrice.toLowerCase().includes(q)
+  );
+
+  const matchedServices = STUDIO_SERVICES.filter(
+    (s) => s.title.toLowerCase().includes(q) || s.shortDesc.toLowerCase().includes(q)
+  );
+
+  const matchedProjects = PORTFOLIO_PROJECTS.filter(
+    (proj) =>
+      proj.name.toLowerCase().includes(q) ||
+      proj.category.toLowerCase().includes(q) ||
+      proj.description.toLowerCase().includes(q)
   );
 
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-[200] flex items-start justify-center pt-20 px-4">
-        {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-md"
+          className="fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-md"
         />
 
-        {/* Modal Window (Apple Spotlight / Microsoft Search Style) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: -10 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-xl rounded-[24px] bg-white/95 dark:bg-[#121622]/95 backdrop-blur-2xl border border-black/[0.08] dark:border-white/[0.1] shadow-2xl overflow-hidden z-10"
+          className="relative w-full max-w-xl rounded-[26px] liquid-glass overflow-hidden z-10"
         >
-          {/* Input Header */}
-          <div className="p-4 border-b border-black/[0.06] dark:border-white/[0.08] flex items-center gap-3">
-            <Search size={18} className="text-muted" />
+          {/* Search Input */}
+          <div className="p-4 border-b border-black/[0.07] dark:border-white/[0.1] flex items-center gap-3">
+            <Search size={18} className="text-muted shrink-0" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search studio sprints, services, or pages..."
+              placeholder="Search plans, services, or featured works..."
               autoFocus
               className="w-full bg-transparent text-ink text-sm outline-none placeholder:text-muted"
             />
             <button
+              type="button"
               onClick={onClose}
-              className="p-1 rounded-full text-muted hover:text-ink hover:bg-black/5 dark:hover:bg-white/10"
+              aria-label="Close search"
+              className="p-1.5 rounded-full text-muted hover:text-ink hover:bg-black/5 dark:hover:bg-white/10 cursor-pointer"
             >
               <X size={16} />
             </button>
           </div>
 
-          {/* Quick Links & Sprints List */}
-          <div className="max-h-[380px] overflow-y-auto p-3 space-y-1">
-            <div className="px-3 py-1.5 text-[11px] font-semibold text-muted uppercase tracking-wider">
-              {searchQuery ? "Matching Results" : "Featured Sprints & Quick Actions"}
-            </div>
-
-            {filteredPackages.slice(0, 5).map((pkg) => (
-              <button
-                key={pkg.id}
-                onClick={() => {
-                  onClose();
-                  navigate(`/contact?package=${pkg.ctaParam}`);
-                }}
-                className="w-full p-3 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-left transition-colors flex items-center justify-between group cursor-pointer"
-              >
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
-                      {pkg.name}
-                    </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-muted font-mono">
-                      {pkg.price}
-                    </span>
-                  </div>
-                  <p className="text-xs text-muted line-clamp-1">
-                    {pkg.desc}
-                  </p>
+          {/* Results */}
+          <div className="max-h-[420px] overflow-y-auto p-3 space-y-2">
+            {/* Official Pricing Plans */}
+            {matchedPlans.length > 0 && (
+              <div>
+                <div className="px-3 py-1.5 text-[11px] font-mono text-muted uppercase tracking-[0.18em]">
+                  Pricing Plans
                 </div>
-                <ArrowRight size={14} className="text-muted group-hover:text-[#ff5500] group-hover:translate-x-1 transition-all shrink-0 ml-3" />
-              </button>
-            ))}
+                {matchedPlans.map((plan) => (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigate(
+                        `/contact?service=${encodeURIComponent(plan.serviceName)}&package=Yearly`
+                      );
+                    }}
+                    className="w-full p-3 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.07] text-left transition-colors flex items-center justify-between group cursor-pointer"
+                  >
+                    <div className="min-w-0 pr-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-semibold text-ink group-hover:text-[#0066ff] dark:group-hover:text-[#6ba8ff] transition-colors">
+                          {plan.name}
+                        </span>
+                        <span className="text-[11px] text-muted font-mono tabular-nums">
+                          {plan.annualPrice}/yr · {plan.monthlyPrice}/mo
+                        </span>
+                      </div>
+                      <p className="text-xs text-muted line-clamp-1 mt-0.5">{plan.description}</p>
+                    </div>
+                    <ArrowRight
+                      size={14}
+                      className="text-muted group-hover:text-[#0066ff] dark:group-hover:text-[#6ba8ff] group-hover:translate-x-0.5 transition-all shrink-0"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
 
-            {/* Quick Navigation Pages */}
-            {!searchQuery && (
-              <>
-                <div className="px-3 pt-3 pb-1 text-[11px] font-semibold text-muted uppercase tracking-wider border-t border-black/[0.04] dark:border-white/[0.04] mt-2">
-                  Studio Pages
+            {/* Services */}
+            {matchedServices.length > 0 && q && (
+              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+                <div className="px-3 py-1.5 text-[11px] font-mono text-muted uppercase tracking-[0.18em]">
+                  Services
+                </div>
+                {matchedServices.slice(0, 4).map((svc) => (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      navigate(`/contact?service=${encodeURIComponent(svc.category)}`);
+                    }}
+                    className="w-full p-3 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.07] text-left transition-colors flex items-center justify-between group cursor-pointer"
+                  >
+                    <div className="min-w-0 pr-3">
+                      <p className="text-sm font-semibold text-ink group-hover:text-[#0066ff] dark:group-hover:text-[#6ba8ff] transition-colors">
+                        {svc.title}
+                      </p>
+                      <p className="text-xs text-muted line-clamp-1">{svc.shortDesc}</p>
+                    </div>
+                    <ArrowRight size={14} className="text-muted shrink-0" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Featured Projects */}
+            {matchedProjects.length > 0 && (
+              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+                <div className="px-3 py-1.5 text-[11px] font-mono text-muted uppercase tracking-[0.18em]">
+                  Our Works
+                </div>
+                {matchedProjects.slice(0, 5).map((proj) => (
+                  <a
+                    key={proj.id}
+                    href={proj.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    className="w-full p-2.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.07] text-left transition-colors flex items-center justify-between group"
+                  >
+                    <div className="min-w-0 pr-3">
+                      <p className="text-xs font-semibold text-ink group-hover:text-[#0066ff] dark:group-hover:text-[#6ba8ff] transition-colors truncate">
+                        {proj.name}
+                      </p>
+                      <p className="text-[11px] text-muted truncate">{proj.category}</p>
+                    </div>
+                    <ExternalLink size={13} className="text-muted shrink-0" />
+                  </a>
+                ))}
+              </div>
+            )}
+
+            {/* Studio Pages */}
+            {!q && (
+              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+                <div className="px-3 py-1.5 text-[11px] font-mono text-muted uppercase tracking-[0.18em]">
+                  Pages
                 </div>
                 {[
-                  { to: "/packages", label: "All Packages & Sprints", desc: "Pricing, turnarounds and scope" },
-                  { to: "/about", label: "Studio Philosophy & Team", desc: "Our craft and senior technologist values" },
-                  { to: "/internship", label: "UI/UX & Growth Internship", desc: "Mentorship and career applications" },
-                  { to: "/contact", label: "Schedule Studio Kickoff", desc: "Start a project or request a proposal" }
-                ].map((p) => (
+                  { to: "/packages", label: "Pricing", desc: "Social Media, Software & Website plans" },
+                  { to: "/about", label: "About Us", desc: "Editable Creative Studio story & process" },
+                  { to: "/contact", label: "Contact", desc: "Start a project inquiry" },
+                ].map((page) => (
                   <Link
-                    key={p.to}
-                    to={p.to}
+                    key={page.to}
+                    to={page.to}
                     onClick={onClose}
-                    className="w-full p-2.5 rounded-xl hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-left transition-colors flex items-center justify-between group block"
+                    className="w-full p-2.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.07] text-left transition-colors flex items-center justify-between group"
                   >
                     <div>
-                      <span className="text-xs font-semibold text-ink group-hover:text-[#ff5500] transition-colors">
-                        {p.label}
+                      <span className="text-xs font-semibold text-ink group-hover:text-[#0066ff] dark:group-hover:text-[#6ba8ff] transition-colors">
+                        {page.label}
                       </span>
-                      <p className="text-[11px] text-muted">{p.desc}</p>
+                      <p className="text-[11px] text-muted">{page.desc}</p>
                     </div>
-                    <ArrowRight size={13} className="text-muted group-hover:text-[#ff5500] group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight size={13} className="text-muted shrink-0" />
                   </Link>
                 ))}
-              </>
+              </div>
             )}
           </div>
 
-          {/* Footer Ribbon */}
-          <div className="px-4 py-2 bg-black/[0.02] dark:bg-white/[0.02] border-t border-black/[0.04] dark:border-white/[0.06] flex items-center justify-between text-[11px] text-muted font-mono">
+          <div className="px-4 py-2.5 bg-black/[0.03] dark:bg-white/[0.03] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between text-[11px] text-muted font-mono">
             <span>Press ESC to close</span>
-            <span className="text-[#ff5500]">Direct Senior Studio</span>
+            <span className="text-[#0066ff] dark:text-[#6ba8ff]">Editable Creative Studio</span>
           </div>
-
         </motion.div>
       </div>
     </AnimatePresence>

@@ -11,6 +11,7 @@ import {
   Cell
 } from "recharts";
 import { Calendar, TrendingUp, Filter, BarChart3, ArrowUpRight, Sparkles } from "lucide-react";
+import { getOfficialPackageValue } from "../data/studioData";
 
 interface BookingRecord {
   id: string;
@@ -42,12 +43,6 @@ interface MonthlyTrendItem {
   estimatedRevenue: number;
 }
 
-const PACKAGE_VALUES: Record<string, number> = {
-  "Brand Foundation": 25000,
-  "UI/UX & Website": 45000,
-  "Content & Video": 35000,
-  "Growth Combo": 95000,
-};
 
 export default function MonthlyBookingChart({ bookings, onMonthSelect }: MonthlyBookingChartProps) {
   const [viewMode, setViewMode] = useState<"stacked" | "total" | "revenue">("stacked");
@@ -106,25 +101,13 @@ export default function MonthlyBookingChart({ bookings, onMonthSelect }: Monthly
           }
           dataMap[key].total += 1;
           
-          const val = booking.package ? (PACKAGE_VALUES[booking.package] || 25000) : 10000;
+          const val = getOfficialPackageValue(booking.package);
           dataMap[key].estimatedRevenue += val;
         }
       }
     });
 
     const result = Object.values(dataMap);
-
-    // If all counts are zero (brand new deployment or fresh mock test), provide realistic proportional baselines
-    const totalCount = result.reduce((sum, item) => sum + item.total, 0);
-    if (totalCount === 0 && bookings.length === 0) {
-      result.forEach((item, idx) => {
-        item.packageBookings = Math.max(1, idx + 1);
-        item.inquiries = Math.max(2, idx + 2);
-        item.total = item.packageBookings + item.inquiries;
-        item.estimatedRevenue = (item.packageBookings * 35000) + (item.inquiries * 10000);
-      });
-    }
-
     return result;
   }, [bookings, timeRange]);
 

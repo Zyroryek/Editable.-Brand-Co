@@ -117,22 +117,64 @@ async function startServer() {
 
   // API endpoint for general / package inquiries and automated confirmation emails
   app.post("/api/inquiries", async (req, res) => {
-    const { name, email, phone, businessName, package: packageName, details, slotNumber, isIndependenceOffer } = req.body;
+    const {
+      name,
+      email,
+      phone,
+      businessName,
+      package: packageName,
+      service,
+      billingCycle,
+      budget,
+      details,
+      slotNumber,
+      isIndependenceOffer,
+      website // honeypot anti-spam field
+    } = req.body;
 
-    if (!name || !email || !phone) {
-      res.status(400).json({ error: "Name, email, and phone are required fields." });
+    // Silent reject if spam bot fills the hidden honeypot field
+    if (website && String(website).trim().length > 0) {
+      res.status(400).json({ error: "Spam protection triggered. Please submit normally." });
       return;
     }
+
+    const cleanName = typeof name === "string" ? name.trim() : "";
+    const cleanEmail = typeof email === "string" ? email.trim() : "";
+    const cleanPhone = typeof phone === "string" ? phone.trim() : "";
+
+    if (!cleanName || !cleanEmail || !cleanPhone) {
+      res.status(400).json({ error: "Full name, email address, and phone number are required." });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(cleanEmail)) {
+      res.status(400).json({ error: "Please enter a valid email address." });
+      return;
+    }
+
+    const phoneDigits = cleanPhone.replace(/\D/g, "");
+    if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+      res.status(400).json({ error: "Please enter a valid phone number." });
+      return;
+    }
+
+    const resolvedPackage =
+      packageName ||
+      (service ? `${service}${billingCycle ? ` (${billingCycle})` : ""}` : "General Inquiry");
 
     try {
       const db = getAdminDb();
       const payload = {
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
-        businessName: businessName?.trim() || "Independent Client",
-        package: packageName || null,
-        details: details?.trim() || "",
+        name: cleanName.slice(0, 100),
+        email: cleanEmail.slice(0, 256),
+        phone: cleanPhone.slice(0, 30),
+        businessName: (typeof businessName === "string" && businessName.trim()) ? businessName.trim().slice(0, 150) : "Independent Client",
+        package: String(resolvedPackage).slice(0, 200),
+        service: service ? String(service).slice(0, 100) : null,
+        billingCycle: billingCycle ? String(billingCycle).slice(0, 50) : null,
+        budget: budget ? String(budget).trim().slice(0, 100) : null,
+        details: typeof details === "string" ? details.trim().slice(0, 5000) : "",
         slotNumber: slotNumber || null,
         isIndependenceOffer: isIndependenceOffer || false,
         status: "pending",
@@ -571,29 +613,29 @@ async function startServer() {
 
   const SERVER_SEO_METADATA: Record<string, { title: string; description: string; canonical: string }> = {
     "/": {
-      title: "Editable Creative Studio | Digital Brand & High-Performance Web Sprints",
-      description: "We build brands and digital experiences that people remember. Rapid 2–4 week sprints for ambitious startups and enterprises across brand identity, React codebases, and kinetic motion.",
-      canonical: "https://editablecompany.co.in/"
+      title: "Editable Creative Studio — Digital Experiences That Move You Forward",
+      description: "Creative thinking meets technology. Editable Creative Studio crafts modern websites, smart software, and creative social media solutions for ambitious businesses.",
+      canonical: "https://www.editablecompany.co.in/"
     },
     "/internship": {
-      title: "Creative Tech & Design Internship | Editable Creative Studio",
-      description: "Apply for the Editable Creative Studio Internship. Live client sprints in modern React, TypeScript, UI/UX brand systems, motion design, and industry mentorship.",
-      canonical: "https://editablecompany.co.in/internship"
+      title: "Internships | Editable Creative Studio",
+      description: "Apply for internships in digital design, web development, and creative technology at Editable Creative Studio.",
+      canonical: "https://www.editablecompany.co.in/internship"
     },
     "/packages": {
-      title: "Studio Sprint Packages & Transparent Pricing | Editable Creative Studio",
-      description: "Explore our fixed-price sprint packages: Startup Launch Kit, Brand Starter Sprint, Digital Web Launch, and Product UI/UX. 2–4 week delivery with 100% IP transfer.",
-      canonical: "https://editablecompany.co.in/packages"
+      title: "Pricing — Social Media, Software & Website | Editable Creative Studio",
+      description: "Transparent Monthly and Yearly pricing across Social Media, Software, and Website solutions by Editable Creative Studio.",
+      canonical: "https://www.editablecompany.co.in/packages"
     },
     "/about": {
-      title: "About Editable Creative Studio | Craft, Philosophy & Leadership",
-      description: "Discover the craft and story behind Editable Creative Studio. Led by founder Bharanidharan, bridging modular design systems and production-grade code.",
-      canonical: "https://editablecompany.co.in/about"
+      title: "About Us — We Make Ideas Real | Editable Creative Studio",
+      description: "Editable Creative Studio is a creative technology company combining design, software, and modern digital experiences.",
+      canonical: "https://www.editablecompany.co.in/about"
     },
     "/contact": {
-      title: "Contact & Book Studio Kickoff | Editable Creative Studio",
-      description: "Ready to launch an unforgettable digital brand? Connect with Editable Creative Studio to schedule your discovery call, request a custom sprint quote, or kickoff your project.",
-      canonical: "https://editablecompany.co.in/contact"
+      title: "Contact — Start a Project | Editable Creative Studio",
+      description: "Connect with Editable Creative Studio to discuss your Social Media, Software, or Website project requirements.",
+      canonical: "https://www.editablecompany.co.in/contact"
     }
   };
 

@@ -39,7 +39,7 @@ export default function AddRecordModal({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [businessName, setBusinessName] = useState("");
-  const [packageName, setPackageName] = useState("Brand Foundation");
+  const [packageName, setPackageName] = useState("Website (Annual)");
   const [projectType, setProjectType] = useState("New Business / Startup Website");
   const [details, setDetails] = useState("");
   const [status, setStatus] = useState("pending");
@@ -60,7 +60,7 @@ export default function AddRecordModal({
     setEmail("");
     setPhone("");
     setBusinessName("");
-    setPackageName("Brand Foundation");
+    setPackageName("Website (Annual)");
     setProjectType("New Business / Startup Website");
     setDetails("");
     setStatus("pending");
@@ -368,11 +368,12 @@ export default function AddRecordModal({
                       onChange={(e) => setPackageName(e.target.value)}
                       className="w-full bg-[#f5f5f7] dark:bg-[#2c2c2e] border border-black/[0.08] dark:border-white/[0.1] rounded-[14px] px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#ff5500]/30 focus:border-[#ff5500] transition-colors text-neutral-900 dark:text-white font-medium cursor-pointer"
                     >
-                      <option value="Brand Foundation">Brand Foundation (₹2,000 – ₹15,000)</option>
-                      <option value="UI/UX & Website">UI/UX & Website (₹5,000 – ₹20,000)</option>
-                      <option value="Content & Video">Content & Video (₹3,000 – ₹12,000)</option>
-                      <option value="Growth Combo">Growth Combo (₹5,000 – ₹25,000)</option>
-                      <option value="Monthly Retainer">Monthly Retainer (Custom)</option>
+                      <option value="Social Media (Annual)">Social Media — Annual (₹9,999 / year)</option>
+                      <option value="Social Media (Monthly)">Social Media — Monthly (₹1,999 / month)</option>
+                      <option value="Software (Annual)">Software — Annual (₹12,999 / year)</option>
+                      <option value="Software (Monthly)">Software — Monthly (₹3,999 / month)</option>
+                      <option value="Website (Annual)">Website — Annual (₹13,999 / year · excl. domain)</option>
+                      <option value="Website (Monthly)">Website — Monthly (₹2,999 / month · excl. domain)</option>
                     </select>
                   </div>
                 </div>

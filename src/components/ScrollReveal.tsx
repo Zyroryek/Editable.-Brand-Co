@@ -272,3 +272,36 @@ export function ScrollStaggerGroup({
     </motion.div>
   );
 }
+
+interface ScrollRevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  duration?: number;
+  y?: number;
+  once?: boolean;
+}
+
+const ScrollReveal: React.FC<ScrollRevealProps> = ({
+  children,
+  className = "",
+  delay = 0,
+  duration = 0.65,
+  y = 22,
+  once = true,
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once, amount: 0.12 }}
+      transition={{ duration, delay, ease: [0.16, 1, 0.3, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+};
+
+export default ScrollReveal;
+

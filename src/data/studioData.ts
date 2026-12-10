@@ -1,319 +1,365 @@
-export interface PackageItem {
+export type ServiceCategoryName = "Social Media" | "Software" | "Website" | "Other";
+export type BillingCycleOption = "Monthly" | "Yearly" | "Not Decided";
+
+export interface StudioService {
+  id: "social-media" | "software" | "website";
+  num: string;
+  title: string;
+  category: "Social Media" | "Software" | "Website";
+  shortDesc: string;
+  description: string;
+  deliverables: string[];
+  monthlyPrice: string;
+  annualPrice: string;
+  note?: string;
+}
+
+export interface PricingPlan {
+  id: "social-media" | "software" | "website";
+  serviceName: "Social Media" | "Software" | "Website";
+  name: string;
+  monthlyPrice: string;
+  monthlyAmount: number;
+  annualPrice: string;
+  annualAmount: number;
+  description: string;
+  note?: string;
+}
+
+export interface PortfolioProject {
   id: string;
   num: string;
   name: string;
-  price: string;
-  pricePeriod?: string;
-  target: string;
-  turnaround: string;
-  badge?: string;
-  isFeatured?: boolean;
-  desc: string;
-  includes: string[];
-  ctaText: string;
-  ctaParam: string;
-  category: "sprint" | "specialized" | "care";
-}
-
-export interface ProcessStep {
-  step: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  deliverables: string[];
-}
-
-export interface LabProject {
-  id: string;
-  title: string;
+  url: string;
+  displayUrl: string;
   category: string;
-  tagline: string;
-  status: string;
-  tags: string[];
+  description: string;
+  allowLivePreview: boolean;
 }
 
-export const BRAND_TO_WEBSITE_SYSTEM: ProcessStep[] = [
+export interface WhyChooseItem {
+  num: string;
+  title: string;
+  description: string;
+}
+
+export interface TestimonialSlot {
+  id: string;
+  slotLabel: string;
+  customerName: string;
+  businessName: string;
+  feedback: string;
+  rating: number | null;
+  imageUrl?: string;
+  isPlaceholder: boolean;
+}
+
+/**
+ * OFFICIAL SERVICES — ONLY the three core offerings (Social Media, Software, Website).
+ * All previous legacy services have been completely removed.
+ */
+export const STUDIO_SERVICES: StudioService[] = [
   {
-    step: "01",
-    title: "Discover & Identity",
-    subtitle: "Strategic Foundations",
-    description: "Brand strategy, logo system, color theory, and typographic rules engineered to anchor your position in the market.",
-    deliverables: ["Brand Core & Positioning", "Primary & Secondary Logos", "Color Harmony & Contrast Matrix", "Typography Hierarchy Guide"]
+    id: "social-media",
+    num: "01",
+    title: "Social Media",
+    category: "Social Media",
+    shortDesc:
+      "Creative social media solutions to build brand identity, improve engagement and maintain a professional online presence.",
+    description:
+      "Consistent, art-directed visual communication tailored for your brand channels—crafted to strengthen recognition, elevate daily engagement, and present a cohesive public identity.",
+    deliverables: [
+      "Cohesive visual direction across active social channels",
+      "Designed feed posts, carousels & story layouts",
+      "Brand-aligned visual consistency & content structure",
+      "Monthly (₹1,999/month) or Yearly (₹9,999/year) engagement",
+    ],
+    monthlyPrice: "₹1,999",
+    annualPrice: "₹9,999",
   },
   {
-    step: "02",
-    title: "Digital Architecture",
-    subtitle: "UX Research & Interface",
-    description: "User flows, wireframing, high-fidelity UI/UX, and scalable design systems built in Figma with production-grade intent.",
-    deliverables: ["Information Architecture", "Interactive Wireframes", "High-Fidelity Component Tokens", "Figma Clickable Prototype"]
+    id: "software",
+    num: "02",
+    title: "Software",
+    category: "Software",
+    shortDesc:
+      "Smart software solutions designed to streamline business operations, improve productivity and support business growth.",
+    description:
+      "Purpose-built business software, billing platforms, and operational interfaces designed around real team workflows—reducing friction and bringing clarity to everyday operations.",
+    deliverables: [
+      "Workflow-driven business & operational software",
+      "Billing, POS & structured data management tools",
+      "Clean, intuitive interface architecture for teams",
+      "Monthly (₹3,999/month) or Yearly (₹12,999/year) engagement",
+    ],
+    monthlyPrice: "₹3,999",
+    annualPrice: "₹12,999",
   },
   {
-    step: "03",
-    title: "Engineering & Web",
-    subtitle: "Full-Stack Craft",
-    description: "Clean, responsive web development, CMS integration, and rigorous performance optimization built for speed and conversions.",
-    deliverables: ["Modern React & Tailwind Codebase", "Sub-second Page Loads", "Automated Lead Routing Forms", "Comprehensive Technical SEO"]
+    id: "website",
+    num: "03",
+    title: "Website",
+    category: "Website",
+    shortDesc:
+      "Professional, modern, responsive websites designed to establish an online presence and deliver exceptional user experiences.",
+    description:
+      "Thoughtfully structured, fast-loading websites engineered for desktop and mobile clarity—combining refined visual typography, smooth navigation, and dependable lead capture.",
+    deliverables: [
+      "Custom responsive desktop & mobile web architecture",
+      "Editorial visual hierarchy & fast page performance",
+      "Contact & project inquiry capture integration",
+      "Monthly (₹2,999/month) or Yearly (₹13,999/year) · Excludes domain charges",
+    ],
+    monthlyPrice: "₹2,999",
+    annualPrice: "₹13,999",
+    note: "Domain charges are excluded from the Website package.",
   },
-  {
-    step: "04",
-    title: "Kinetic Layer",
-    subtitle: "Motion & Micro-interactions",
-    description: "Logo animations, UI micro-interactions, and motion branding that make digital interfaces feel alive and tactile.",
-    deliverables: ["Animated 2D/3D Logo Stingers", "Physics-based Hover Cues", "Lottie Web-ready JSON", "Launch Video Teaser"]
-  },
-  {
-    step: "05",
-    title: "Launch & Care",
-    subtitle: "Zero-Downtime Deployment",
-    description: "Zero-downtime deployment, technical SEO verification, DNS configuration, and ongoing monthly optimization.",
-    deliverables: ["Production Edge Deployment", "Automated Backups & Monitoring", "Analytics & Conversion Setup", "Ongoing Monthly Iterations"]
-  }
 ];
 
-export const PRODUCTIZED_SPRINTS: PackageItem[] = [
+/**
+ * OFFICIAL PRICING — ONLY Social Media, Software, and Website.
+ * Zero old pricing packages, discounts, or invented tiers.
+ */
+export const PRICING_PLANS: PricingPlan[] = [
   {
-    id: "brand-starter",
+    id: "social-media",
+    serviceName: "Social Media",
+    name: "Social Media",
+    monthlyPrice: "₹1,999",
+    monthlyAmount: 1999,
+    annualPrice: "₹9,999",
+    annualAmount: 9999,
+    description:
+      "Creative social media solutions to build brand identity, improve engagement and maintain a professional online presence.",
+  },
+  {
+    id: "software",
+    serviceName: "Software",
+    name: "Software",
+    monthlyPrice: "₹3,999",
+    monthlyAmount: 3999,
+    annualPrice: "₹12,999",
+    annualAmount: 12999,
+    description:
+      "Smart software solutions designed to streamline business operations, improve productivity and support business growth.",
+  },
+  {
+    id: "website",
+    serviceName: "Website",
+    name: "Website",
+    monthlyPrice: "₹2,999",
+    monthlyAmount: 2999,
+    annualPrice: "₹13,999",
+    annualAmount: 13999,
+    description:
+      "Professional, modern, responsive websites designed to establish an online presence and deliver exceptional user experiences.",
+    note: "Domain charges are excluded from the Website package.",
+  },
+];
+
+export const OFFICIAL_PACKAGE_VALUES: Record<string, number> = {
+  "Social Media (Annual)": 9999,
+  "Social Media (Yearly)": 9999,
+  "Social Media (Monthly)": 1999,
+  "Social Media": 9999,
+  "Software (Annual)": 12999,
+  "Software (Yearly)": 12999,
+  "Software (Monthly)": 3999,
+  Software: 12999,
+  "Website (Annual)": 13999,
+  "Website (Yearly)": 13999,
+  "Website (Monthly)": 2999,
+  Website: 13999,
+};
+
+export function getOfficialPackageValue(packageName?: string): number {
+  if (!packageName) return 0;
+  if (OFFICIAL_PACKAGE_VALUES[packageName] !== undefined) {
+    return OFFICIAL_PACKAGE_VALUES[packageName];
+  }
+  const normalized = packageName.toLowerCase();
+  const isMonthly = normalized.includes("month");
+  if (normalized.includes("social")) return isMonthly ? 1999 : 9999;
+  if (normalized.includes("software")) return isMonthly ? 3999 : 12999;
+  if (normalized.includes("website") || normalized.includes("web")) return isMonthly ? 2999 : 13999;
+  return 0;
+}
+
+/**
+ * OUR WORKS — ALL FIVE GENUINE PORTFOLIO PROJECTS.
+ */
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: "arasan-gold-and-silver",
     num: "01",
-    name: "Brand Starter Sprint",
-    price: "₹15,000",
-    target: "Small businesses, local leaders & personal brands",
-    turnaround: "7–10 Days",
-    desc: "A focused, razor-sharp brand identity package designed to establish immediate market credibility.",
-    includes: [
-      "Primary, secondary & submark logo kit",
-      "Curated color palette, typography hierarchy & Brand Guidelines PDF",
-      "Social media launch kit (profile assets, banner templates, post templates)",
-      "Ready-to-use vector & raster assets (SVG, PNG, EPS)"
-    ],
-    ctaText: "Launch Brand",
-    ctaParam: "brand-starter",
-    category: "sprint"
+    name: "Arasan Gold and Silver",
+    url: "https://www.arasangoldandsilver.com/",
+    displayUrl: "arasangoldandsilver.com",
+    category: "Jewellery / Business Website",
+    description:
+      "A refined business website built for a heritage gold and silver jewellery brand—balancing visual prestige with effortless browsing on desktop and mobile.",
+    allowLivePreview: true,
   },
   {
-    id: "digital-web",
+    id: "sack-apparels",
     num: "02",
-    name: "Digital Web Sprint",
-    price: "₹35,000",
-    target: "Businesses needing a modern, conversion-focused digital hub",
-    turnaround: "2–3 Weeks",
-    desc: "A custom, ultra-fast website engineered from wireframe to deployment to transform casual visitors into high-intent clients.",
-    includes: [
-      "Custom UI/UX design (Figma wireframes to polished high-fidelity)",
-      "Production-ready responsive website development",
-      "Inquiry capture form & automated lead routing",
-      "Core Technical SEO, performance optimization & security setup",
-      "Launch support & DNS configuration"
-    ],
-    ctaText: "Build Website",
-    ctaParam: "digital-web",
-    category: "sprint"
+    name: "SACK Apparels",
+    url: "https://sackapparels.netlify.app/",
+    displayUrl: "sackapparels.netlify.app",
+    category: "Fashion / E-commerce",
+    description:
+      "A contemporary fashion storefront designed around crisp imagery, clear collection navigation, and seamless product exploration across screen sizes.",
+    allowLivePreview: true,
   },
   {
-    id: "startup-launch-kit",
+    id: "thurika-school-of-arts",
     num: "03",
-    name: "The Startup Launch Kit",
-    price: "₹75,000",
-    target: "Funded startups & ambitious founders taking zero-to-one leaps",
-    turnaround: "3–5 Weeks",
-    badge: "Most Popular • All-in-One Engine",
-    isFeatured: true,
-    desc: "Our flagship end-to-end creative system combining complete brand identity, full-stack website, kinetic motion, and founder deck.",
-    includes: [
-      "Complete Identity: Logo suite, guidelines & comprehensive visual language",
-      "Full UI/UX: User journey mapping, interactive prototypes, desktop & mobile screens",
-      "Production Web: Multi-page high-performance site or conversion engine",
-      "Motion Suite: Kinetic logo reveal, interactive UI transitions & launch video snippet",
-      "Founder Launch Pack: Pitch deck template & social announcement kit"
-    ],
-    ctaText: "Book Studio Kickoff",
-    ctaParam: "startup-launch-kit",
-    category: "sprint"
+    name: "Thurika School of Arts",
+    url: "https://thurikaschoolofarts.netlify.app/",
+    displayUrl: "thurikaschoolofarts.netlify.app",
+    category: "Education / Creative Platform",
+    description:
+      "An expressive creative education web platform presenting fine arts programs, admissions information, and studio culture with warmth and clarity.",
+    allowLivePreview: true,
   },
   {
-    id: "product-design",
+    id: "editable-creative-studio",
     num: "04",
-    name: "Product & SaaS UI/UX Sprint",
-    price: "₹60,000",
-    target: "Software companies, dashboards, mobile apps & SaaS platforms",
-    turnaround: "Custom Sprint",
-    desc: "Rigorous product design system for intricate web applications, multi-tier software dashboards, and mobile platforms.",
-    includes: [
-      "UX research, information architecture & multi-step user flows",
-      "Complete web/mobile app interface design (Figma)",
-      "Scalable design system & reusable component tokens",
-      "Interactive clickable prototype for user testing",
-      "Frictionless developer handoff package"
-    ],
-    ctaText: "Design Product",
-    ctaParam: "product-design",
-    category: "sprint"
-  }
+    name: "Editable Creative Studio",
+    url: "https://www.editablecompany.co.in/",
+    displayUrl: "editablecompany.co.in",
+    category: "Creative Agency / Company Website",
+    description:
+      "Our own creative technology studio website—bringing together clear service architecture, portfolio showcase, and direct client inquiry workflows.",
+    allowLivePreview: true,
+  },
+  {
+    id: "kwickbill-pro",
+    num: "05",
+    name: "KwickBill Pro",
+    url: "https://kwickbill-pro.ai.studio/",
+    displayUrl: "kwickbill-pro.ai.studio",
+    category: "Software / Billing and POS Application",
+    description:
+      "A fast, focused billing and point-of-sale software application engineered to simplify retail invoicing, checkout workflows, and daily operational tracking.",
+    allowLivePreview: true,
+  },
 ];
 
-export const SPECIALIZED_OFFERINGS: PackageItem[] = [
+/**
+ * WHY CHOOSE US — Genuine studio strengths, zero fabricated metrics.
+ */
+export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
-    id: "ux-audit",
     num: "01",
-    name: "48-Hour UI/UX Audit",
-    price: "₹12,000",
-    target: "Teams looking for immediate heuristic clarity on conversion bottlenecks",
-    turnaround: "48 Hours",
-    desc: "Frictionless review for existing apps and websites to locate drop-offs and unlock immediate UX improvements.",
-    includes: [
-      "Comprehensive heuristic evaluation of current digital touchpoints",
-      "Funnel conversion drop-off & usability friction analysis",
-      "Visual hierarchy, typographic contrast & accessibility breakdown",
-      "3–5 high-impact redesigned Figma screen concepts for critical flows",
-      "Recorded video walkthrough with actionable implementation roadmap"
-    ],
-    ctaText: "Request UX Audit",
-    ctaParam: "ux-audit",
-    category: "specialized"
+    title: "Creative approach",
+    description:
+      "Every project starts with thoughtful art direction—shaped around your audience and business character rather than recycled templates.",
   },
   {
-    id: "motion-branding",
     num: "02",
-    name: "Motion Branding & Identity",
-    price: "₹18,000",
-    target: "Brands ready to stand out in feeds, presentations & interactive interfaces",
-    turnaround: "1–2 Weeks",
-    desc: "Make your brand move. Bespoke kinetic branding that injects energy, rhythm, and memorability into every screen.",
-    includes: [
-      "Animated 2D/3D logo stingers with custom sound design cues",
-      "Kinetic typography in motion & broadcast title templates",
-      "Social media & reel motion kit (lower thirds, transitions, callouts)",
-      "Web-ready Lottie JSON & lightweight vector animation files",
-      "High-res alpha video formats (Apple ProRes 4444 & WebM)"
-    ],
-    ctaText: "Animate Brand",
-    ctaParam: "motion-branding",
-    category: "specialized"
+    title: "Modern design",
+    description:
+      "Clean visual hierarchy, deliberate spacing, and refined typography ensure your digital presence feels credible and enduring.",
   },
   {
-    id: "agency-partner",
     num: "03",
-    name: "White-Label Agency Partner",
-    price: "Custom Retainer",
-    target: "Overloaded creative agencies & engineering shops requiring elastic capacity",
-    turnaround: "Dedicated Sprint Capacity",
-    desc: "On-demand UI/UX, motion, and web execution for agencies needing top-tier output under strict client white-labeling.",
-    includes: [
-      "Dedicated creative sprint capacity plugged directly into your team",
-      "Strict bilateral NDA protection & white-label client presentation delivery",
-      "Direct communication in your Slack, Discord, or project management tool",
-      "Flexible rollover hours for variable agency pipeline demands",
-      "Seamless Figma file standards matching your agency design token style"
-    ],
-    ctaText: "Partner with Us",
-    ctaParam: "agency-partner",
-    category: "specialized"
-  }
-];
-
-export const EDITABLE_CARE_TIERS: PackageItem[] = [
-  {
-    id: "basic-care",
-    num: "01",
-    name: "Basic Care",
-    price: "₹3,000",
-    pricePeriod: "/ month",
-    target: "Static brand sites needing ongoing health, security, and minor content updates",
-    turnaround: "Ongoing Monthly",
-    desc: "Reliable foundation care keeping your digital home fast, secure, up-to-date, and glitch-free.",
-    includes: [
-      "Monthly CMS text & image revisions (up to 2 hrs)",
-      "Software, CMS & dependency security updates",
-      "Weekly off-site backups & 24/7 uptime monitoring",
-      "Standard email support with guaranteed resolution"
-    ],
-    ctaText: "Subscribe to Basic Care",
-    ctaParam: "basic-care",
-    category: "care"
+    title: "Technology-driven solutions",
+    description:
+      "We pair visual craft with solid modern web and software engineering so interfaces work dependably in everyday real-world use.",
   },
   {
-    id: "growth-care",
-    num: "02",
-    name: "Growth Care",
-    price: "₹7,500",
-    pricePeriod: "/ month",
-    target: "Active brands testing marketing campaigns, launches, and content",
-    turnaround: "Ongoing Monthly",
-    badge: "Recommended • Active Growth",
-    isFeatured: true,
-    desc: "Active creative velocity for businesses launching regular campaigns, tweaking funnels, and shipping fresh content.",
-    includes: [
-      "Everything in Basic Care included",
-      "Up to 6 hours of monthly design, UI/UX, or frontend tasks",
-      "Creation of new landing page sections and campaign banners",
-      "Mobile UX improvements & speed tuning",
-      "Priority 48-hour SLA response window"
-    ],
-    ctaText: "Subscribe to Growth Care",
-    ctaParam: "growth-care",
-    category: "care"
+    num: "04",
+    title: "Responsive development",
+    description:
+      "Each layout is composed intentionally for mobile, tablet, and desktop screens—never shrunk down as an afterthought.",
   },
   {
-    id: "studio-partner",
-    num: "03",
-    name: "Studio Partner",
-    price: "₹18,000",
-    pricePeriod: "/ month",
-    target: "Funded startups needing a plug-and-play creative technology squad",
-    turnaround: "Ongoing Monthly",
-    desc: "An embedded creative technology team delivering continuous product iterations, motion graphics, and rapid execution.",
-    includes: [
-      "Dedicated creative allocation (up to 16 hrs/month)",
-      "Continuous product UI iterations, landing page variants, and web builds",
-      "Monthly marketing motion assets & promotional graphics",
-      "Direct Slack/WhatsApp channel with the Creative Director",
-      "24-hour turnaround on critical fixes"
-    ],
-    ctaText: "Retain Studio Partner",
-    ctaParam: "studio-partner",
-    category: "care"
+    num: "05",
+    title: "Business-focused thinking",
+    description:
+      "Design choices serve clear business goals: establishing trust, simplifying daily workflows, and turning visitors into real inquiries.",
+  },
+];
+
+/**
+ * CUSTOMER TESTIMONIALS — Editable placeholders only until verified client reviews are supplied.
+ */
+export const TESTIMONIAL_SLOTS: TestimonialSlot[] = [
+  {
+    id: "testimonial-slot-01",
+    slotLabel: "Client Review Slot 01 · Editable Placeholder",
+    customerName: "[Customer Name]",
+    businessName: "[Business Name · Website Client]",
+    feedback:
+      "Verified client feedback will appear here once submitted. Edit this slot in studioData.ts with the client's genuine review, name, business, verified rating, and optional photo.",
+    rating: null,
+    isPlaceholder: true,
+  },
+  {
+    id: "testimonial-slot-02",
+    slotLabel: "Client Review Slot 02 · Editable Placeholder",
+    customerName: "[Customer Name]",
+    businessName: "[Business Name · Software Client]",
+    feedback:
+      "Verified client feedback will appear here once submitted. Replace this placeholder with an authentic statement describing how our software improved their daily operations.",
+    rating: null,
+    isPlaceholder: true,
+  },
+  {
+    id: "testimonial-slot-03",
+    slotLabel: "Client Review Slot 03 · Editable Placeholder",
+    customerName: "[Customer Name]",
+    businessName: "[Business Name · Social Media Client]",
+    feedback:
+      "Verified client feedback will appear here once submitted. Update this slot with genuine remarks from a verified social media client.",
+    rating: null,
+    isPlaceholder: true,
+  },
+];
+
+export const COMPANY_INFO = {
+  name: "Editable Creative Studio",
+  website: "https://www.editablecompany.co.in/",
+  email: "editablecreativestudio@gmail.com",
+  phone: "+91 76049 69891",
+  whatsappNumber: "917604969891",
+  instagram: "https://www.instagram.com/editablecompany.co.in",
+  instagramHandle: "@editablecompany.co.in",
+  linkedin: "https://www.linkedin.com/company/editablecompany",
+  location: "Chennai, India — Serving Clients Globally",
+  founder: "Bharanidharan",
+};
+
+export function resolvePlanFromParams(
+  serviceParam: string | null,
+  packageParam: string | null
+): { service: ServiceCategoryName; billing: BillingCycleOption } {
+  const rawService = (serviceParam || "").toLowerCase().trim();
+  const rawPkg = (packageParam || "").toLowerCase().trim();
+
+  let service: ServiceCategoryName = "Website";
+  if (rawService.includes("social") || rawPkg.includes("social")) {
+    service = "Social Media";
+  } else if (rawService.includes("software") || rawPkg.includes("software")) {
+    service = "Software";
+  } else if (rawService.includes("web") || rawPkg.includes("web")) {
+    service = "Website";
+  } else if (rawService === "other") {
+    service = "Other";
   }
-];
 
-export const ALL_PACKAGES: PackageItem[] = [
-  ...PRODUCTIZED_SPRINTS,
-  ...SPECIALIZED_OFFERINGS,
-  ...EDITABLE_CARE_TIERS
-];
+  let billing: BillingCycleOption = "Not Decided";
+  if (rawPkg === "monthly" || rawPkg.includes("month")) {
+    billing = "Monthly";
+  } else if (
+    rawPkg === "yearly" ||
+    rawPkg === "annual" ||
+    rawPkg.includes("year") ||
+    rawPkg.includes("annual")
+  ) {
+    billing = "Yearly";
+  }
 
-export function getPackageByParam(param: string | null): PackageItem | undefined {
-  if (!param) return undefined;
-  const clean = param.toLowerCase().trim();
-  return ALL_PACKAGES.find(p => 
-    p.id.toLowerCase() === clean || 
-    p.ctaParam.toLowerCase() === clean ||
-    p.name.toLowerCase().includes(clean)
-  );
+  return { service, billing };
 }
-
-export const LABS_PROJECTS: LabProject[] = [
-  {
-    id: "lab-01",
-    title: "Editable Brand Kit Generator",
-    category: "SaaS Utility",
-    tagline: "Algorithmic color harmony, typographic scale matrices, and vector asset generation in under 60 seconds.",
-    status: "Alpha / In Active Development",
-    tags: ["Generative Design", "Design Tokens", "TypeScript"]
-  },
-  {
-    id: "lab-02",
-    title: "Production UI Kits & Design Tokens",
-    category: "Design System",
-    tagline: "Headless Figma-to-code design system engine synchronizing CSS variables directly to production React components.",
-    status: "Beta Testing",
-    tags: ["Figma Tokens", "Tailwind v4", "Component Library"]
-  },
-  {
-    id: "lab-03",
-    title: "Pre-engineered Website Starter Systems",
-    category: "Web Architecture",
-    tagline: "Ultra-opinionated edge templates with built-in analytics, zero-CLS typography, and automated lead capture.",
-    status: "R&D Prototype",
-    tags: ["Full-Stack", "Edge Compute", "Motion React"]
-  }
-];
-
