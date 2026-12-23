@@ -5,12 +5,12 @@ import serviceUiUxImg from '../assets/images/service_uiux_minimal_1798028040562.
 import serviceWebDevImg from '../assets/images/service_webdev_minimal_1798028040686.jpg';
 import serviceVideoImg from '../assets/images/service_video_minimal_1798028042539.jpg';
 import serviceSoftwareImg from '../assets/images/service_software_minimal_1798028040990.jpg';
-import uiuxFintechImg from '../assets/images/uiux_fintech_dashboard_1798046905422.jpg';
-import uiuxMobileBankingImg from '../assets/images/uiux_mobile_banking_1798046904754.jpg';
-import uiuxDesignSystemImg from '../assets/images/uiux_design_system_1798046906115.jpg';
-import uiuxEcommerceImg from '../assets/images/uiux_ecommerce_fashion_1798046907398.jpg';
-import uiuxTravelImg from '../assets/images/uiux_travel_booking_1798046906859.jpg';
-import uiuxCreatorStudioImg from '../assets/images/uiux_creator_studio_app_1798046908029.jpg';
+import uiuxFintechImg from '../assets/images/uiux_cover_avant_wealth_1798048210444.jpg';
+import uiuxMobileBankingImg from '../assets/images/uiux_cover_mobile_finance_1798048212660.jpg';
+import uiuxDesignSystemImg from '../assets/images/uiux_cover_aura_system_1798048213248.jpg';
+import uiuxEcommerceImg from '../assets/images/uiux_cover_lyra_fashion_1798048213657.jpg';
+import uiuxTravelImg from '../assets/images/uiux_cover_travel_hand_1798048215703.jpg';
+import uiuxCreatorStudioImg from '../assets/images/uiux_cover_nebula_studio_1798048214116.jpg';
 
 export interface AssetEntry {
   id: string;
@@ -196,69 +196,69 @@ export const ASSETS = {
   uiuxPortfolio: {
     fintechDashboard: {
       id: 'uiux-fintech-dashboard',
-      title: 'Avant Wealth Analytics UI',
+      title: 'Avant Wealth Analytics UI Cover',
       category: 'Studio Photography' as const,
       url: uiuxFintechImg,
       source: 'https://editablecompany.co.in/',
       author: 'Editable Creative Studio UI/UX Archive',
       license: 'Concept Showcase Asset',
-      fallback: 'linear-gradient(135deg, #0C1220 0%, #1A2D52 55%, #090C14 100%)',
-      alt: 'Angled matte laptop displaying dark-mode fintech wealth analytics web dashboard UI',
+      fallback: 'linear-gradient(135deg, #F7F6F3 0%, #E7E5DF 100%)',
+      alt: 'Editorial UI/UX case study cover for Avant Wealth Analytics with laptop dashboard and brushed titanium coin motif on warm off-white backdrop',
     },
     mobileBanking: {
       id: 'uiux-mobile-banking',
-      title: 'Personal Finance Light & Dark Mobile UI',
+      title: 'Personal Finance Mobile UI Cover',
       category: 'Studio Photography' as const,
       url: uiuxMobileBankingImg,
       source: 'https://editablecompany.co.in/',
       author: 'Editable Creative Studio UI/UX Archive',
       license: 'Concept Showcase Asset',
-      fallback: 'linear-gradient(135deg, #2C303A 0%, #16181F 100%)',
-      alt: 'Two titanium smartphones showcasing dual-theme light and dark personal finance mobile app UI',
+      fallback: 'linear-gradient(135deg, #E7E2DC 0%, #C9BEB4 100%)',
+      alt: 'Macro studio photograph of hands holding and tapping a sleek smartphone displaying a minimalist mobile finance app UI',
     },
     designSystem: {
       id: 'uiux-design-system',
-      title: 'Aura Modular Design System',
+      title: 'Aura Modular Design System Cover',
       category: 'Studio Photography' as const,
       url: uiuxDesignSystemImg,
       source: 'https://editablecompany.co.in/',
       author: 'Editable Creative Studio UI/UX Archive',
       license: 'Concept Showcase Asset',
-      fallback: 'linear-gradient(135deg, #E5E7EB 0%, #CBD5E1 100%)',
-      alt: 'Tablet and printed interface artboards presenting modular UI component library and color tokens',
+      fallback: 'linear-gradient(135deg, #F6F5F1 0%, #E3E0D8 100%)',
+      alt: 'Editorial design system case study cover for Aura with floating atomic UI cards, color swatches, and tablet mockup on warm ivory surface',
     },
     ecommerceFashion: {
       id: 'uiux-ecommerce-fashion',
-      title: 'LYRA Editorial Commerce UI',
+      title: 'LYRA Editorial Commerce UI Cover',
       category: 'Studio Photography' as const,
       url: uiuxEcommerceImg,
       source: 'https://editablecompany.co.in/',
       author: 'Editable Creative Studio UI/UX Archive',
       license: 'Concept Showcase Asset',
-      fallback: 'linear-gradient(135deg, #D6CFC7 0%, #8C8278 100%)',
-      alt: 'Minimalist laptop and smartphone displaying luxury fashion editorial e-commerce storefront UI',
+      fallback: 'linear-gradient(135deg, #F8F7F4 0%, #E8E3DC 100%)',
+      alt: 'Editorial fashion mobile app case study cover for LYRA with flowing terracotta dress breaking out of a titanium smartphone frame',
     },
     travelBooking: {
       id: 'uiux-travel-booking',
-      title: 'Aura Stays & Travel Mobile App',
+      title: 'Aura Stays & Travel Mobile App Cover',
       category: 'Studio Photography' as const,
       url: uiuxTravelImg,
       source: 'https://editablecompany.co.in/',
       author: 'Editable Creative Studio UI/UX Archive',
       license: 'Concept Showcase Asset',
-      fallback: 'linear-gradient(135deg, #1D3557 0%, #457B9D 100%)',
-      alt: 'Three frameless smartphones showcasing boutique hotel discovery and travel itinerary app UI',
+      fallback: 'linear-gradient(135deg, #ECE8E1 0%, #D4CFC5 100%)',
+      alt: 'Close-up macro photograph of hands holding a smartphone displaying the Explore stays coastal travel booking mobile app UI',
     },
     creatorStudio: {
       id: 'uiux-creator-studio',
-      title: 'Nebula Motion Timeline Workspace',
+      title: 'Nebula Motion Timeline Workspace Cover',
       category: 'Studio Photography' as const,
       url: uiuxCreatorStudioImg,
       source: 'https://editablecompany.co.in/',
       author: 'Editable Creative Studio UI/UX Archive',
       license: 'Concept Showcase Asset',
-      fallback: 'linear-gradient(135deg, #14161D 0%, #2B241D 100%)',
-      alt: 'Widescreen aluminum display running a dark-mode pro creative video and motion timeline editor UI',
+      fallback: 'linear-gradient(135deg, #F4F5F7 0%, #E2E5EB 100%)',
+      alt: 'Minimal editorial UI/UX case study cover for Nebula displaying a sleek monitor, overlapping dark timeline card, and glass prism on cool alabaster backdrop',
     },
   },
 } as const;

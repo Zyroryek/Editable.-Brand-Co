@@ -17,12 +17,17 @@ import { TeamInternshipSection } from './sections/TeamInternshipSection';
 import { ContactSection } from './sections/ContactSection';
 import { FooterSection } from './sections/FooterSection';
 import { WorksPage } from './pages/WorksPage';
+import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
 
-type AppPage = 'home' | 'works';
+type AppPage = 'home' | 'works' | 'about' | 'services';
 
 function readInitialPage(): AppPage {
   if (typeof window === 'undefined') return 'home';
-  return window.location.hash === '#/works' ? 'works' : 'home';
+  if (window.location.hash === '#/works') return 'works';
+  if (window.location.hash === '#/about') return 'about';
+  if (window.location.hash === '#/services') return 'services';
+  return 'home';
 }
 
 export default function App() {
@@ -54,11 +59,10 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Keep browser Back/Forward synced with the dedicated Works page route
+  // Keep browser Back/Forward synced with the dedicated Works and About page routes
   useEffect(() => {
     const onHashChange = () => {
-      const nextPage: AppPage = window.location.hash === '#/works' ? 'works' : 'home';
-      setCurrentPage(nextPage);
+      setCurrentPage(readInitialPage());
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -74,24 +78,34 @@ export default function App() {
 
   const navigateToPage = useCallback(
     (page: AppPage, sectionHref?: string) => {
-      if (page === 'works') {
-        if (window.location.hash !== '#/works') {
-          window.history.pushState(null, '', '#/works');
+      if (page === 'works' || page === 'about' || page === 'services') {
+        const targetHash =
+          page === 'works'
+            ? '#/works'
+            : page === 'about'
+            ? '#/about'
+            : '#/services';
+        if (window.location.hash !== targetHash) {
+          window.history.pushState(null, '', targetHash);
         }
-        setCurrentPage('works');
+        setCurrentPage(page);
         window.requestAnimationFrame(() => scrollToTopImmediate());
         return;
       }
 
       // Navigating back to Home
-      const switchingFromWorks = currentPage !== 'home';
-      if (window.location.hash === '#/works') {
+      const switchingFromSubpage = currentPage !== 'home';
+      if (
+        window.location.hash === '#/works' ||
+        window.location.hash === '#/about' ||
+        window.location.hash === '#/services'
+      ) {
         window.history.pushState(null, '', window.location.pathname + window.location.search);
       }
       setCurrentPage('home');
 
       if (!sectionHref || sectionHref === '#hero' || sectionHref === '#') {
-        if (switchingFromWorks) {
+        if (switchingFromSubpage) {
           window.requestAnimationFrame(() => scrollToTopImmediate());
         } else {
           smoothScrollTo(0);
@@ -99,7 +113,7 @@ export default function App() {
         return;
       }
 
-      if (switchingFromWorks) {
+      if (switchingFromSubpage) {
         window.setTimeout(() => {
           smoothScrollTo(sectionHref);
         }, 120);
@@ -167,6 +181,38 @@ export default function App() {
                   onStartProject={jumpToEnquiry}
                 />
               </motion.div>
+            ) : currentPage === 'about' ? (
+              <motion.div
+                key="page-about"
+                initial={device.reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <AboutPage
+                  reducedMotion={device.reducedMotion}
+                  isMobile={device.isMobile}
+                  onBackHome={() => navigateToPage('home')}
+                  onOpenWorks={() => openWorksPage()}
+                  onStartProject={jumpToEnquiry}
+                />
+              </motion.div>
+            ) : currentPage === 'services' ? (
+              <motion.div
+                key="page-services"
+                initial={device.reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ServicesPage
+                  reducedMotion={device.reducedMotion}
+                  isMobile={device.isMobile}
+                  onBackHome={() => navigateToPage('home')}
+                  onOpenWorks={() => openWorksPage()}
+                  onSelectService={jumpToEnquiry}
+                />
+              </motion.div>
             ) : (
               <motion.div
                 key="page-home"
@@ -184,7 +230,10 @@ export default function App() {
                   reducedMotion={device.reducedMotion}
                   onEnquire={() => jumpToEnquiry('Website Development')}
                 />
-                <ServicesSection onSelectService={jumpToEnquiry} />
+                <ServicesSection
+                  onSelectService={jumpToEnquiry}
+                  onOpenServicesPage={() => navigateToPage('services')}
+                />
                 <WorksAutoScrollStrip
                   reducedMotion={device.reducedMotion}
                   onOpenWorks={openWorksPage}

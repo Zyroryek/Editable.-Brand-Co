@@ -23,8 +23,9 @@ export const BRAND = {
 } as const;
 
 export const NAV_LINKS = [
-  { id: 'services', label: 'Services', href: '#services', page: 'home' as const },
+  { id: 'services', label: 'Services', href: '#/services', page: 'services' as const },
   { id: 'works', label: 'Works', href: '#/works', page: 'works' as const },
+  { id: 'about', label: 'About', href: '#/about', page: 'about' as const },
   { id: 'team', label: 'Team', href: '#internship', page: 'home' as const },
   { id: 'contact', label: 'Enquiry', href: '#contact', page: 'home' as const },
 ] as const;
@@ -415,8 +416,25 @@ export interface TeamMember {
   label: string;
 }
 
+export const FOUNDER = {
+  name: 'Bharani Dharan T',
+  initials: 'BD',
+  role: 'Founder',
+  discipline: 'Visual Artist · Design & Creative Technology',
+  location: 'Kanchipuram, Tamil Nadu, India',
+  photo: '/assets/aistudio/IMG_20260911_170429_11e4588e.jpg',
+  photoAlt:
+    'Bharani Dharan T, founder of Editable Creative Studio, standing in a gallery between two framed acrylic paintings.',
+  bio: [
+    'Bharani Dharan T founded Editable Creative Studio in 2025 with a clear conviction: digital products deserve the same care, composition, and honesty as fine art hung on a gallery wall.',
+    'Bridging visual expression with modern software craft, he leads the studio across UI/UX design, web engineering, motion, and brand direction—working directly with founders and businesses from initial sketch to full commercial handover.',
+  ],
+  quote:
+    'We design digital artifacts that endure. Zero clutter. Zero boilerplate. Just pure intention.',
+} as const;
+
 export const TEAM_MEMBERS: TeamMember[] = [
-  { name: 'Bharani Dharan T.', initials: 'BD', label: 'Studio Team' },
+  { name: 'Bharani Dharan T.', initials: 'BD', label: 'Founder' },
   { name: 'Chitharth S.', initials: 'CS', label: 'Studio Team' },
   { name: 'Dharani M.', initials: 'DM', label: 'Studio Team' },
   { name: 'Sujit Kamaraj', initials: 'SK', label: 'UI/UX Design Intern' },

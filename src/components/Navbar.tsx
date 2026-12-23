@@ -8,8 +8,8 @@ interface NavbarProps {
   isDark: boolean;
   onToggleTheme: () => void;
   activeSection: string;
-  currentPage: 'home' | 'works';
-  onNavigatePage: (page: 'home' | 'works', sectionHref?: string) => void;
+  currentPage: 'home' | 'works' | 'about' | 'services';
+  onNavigatePage: (page: 'home' | 'works' | 'about' | 'services', sectionHref?: string) => void;
   onStartProject: () => void;
 }
 
@@ -62,7 +62,7 @@ export function Navbar({
     };
   }, [menuOpen]);
 
-  const handleNavClick = (page: 'home' | 'works', href: string) => {
+  const handleNavClick = (page: 'home' | 'works' | 'about' | 'services', href: string) => {
     setMenuOpen(false);
     onNavigatePage(page, href);
   };
@@ -105,6 +105,10 @@ export function Navbar({
               const isActive =
                 link.page === 'works'
                   ? currentPage === 'works'
+                  : link.page === 'about'
+                  ? currentPage === 'about'
+                  : link.page === 'services'
+                  ? currentPage === 'services'
                   : currentPage === 'home' &&
                     (link.id === 'team'
                       ? activeSection === 'internship'
@@ -214,6 +218,10 @@ export function Navbar({
                 const isActive =
                   link.page === 'works'
                     ? currentPage === 'works'
+                    : link.page === 'about'
+                    ? currentPage === 'about'
+                    : link.page === 'services'
+                    ? currentPage === 'services'
                     : currentPage === 'home' &&
                       (link.id === 'team'
                         ? activeSection === 'internship'

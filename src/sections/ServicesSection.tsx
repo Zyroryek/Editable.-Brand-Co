@@ -5,6 +5,7 @@ import { ResilientImage } from '../components/ResilientImage';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
+  onOpenServicesPage?: () => void;
 }
 
 const BENTO_SPAN: Record<string, string> = {
@@ -25,7 +26,10 @@ const OBJECT_POSITION: Record<string, string> = {
  * Minimal full-bleed asymmetric bento showcase for the 4 core studio services & packages.
  * Unboxed typographic metadata over obsidian industrial studio photography.
  */
-export function ServicesSection({ onSelectService }: ServicesSectionProps) {
+export function ServicesSection({
+  onSelectService,
+  onOpenServicesPage,
+}: ServicesSectionProps) {
   return (
     <section id="services" className="relative bg-[var(--bg)] py-16 sm:py-24 lg:py-28">
       <div className="site-container">
@@ -43,9 +47,21 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
               Four focused crafts.
             </h2>
           </div>
-          <p className="text-sm sm:text-[15px] text-[var(--text-muted)] md:text-right max-w-xs">
-            Tailored packages built around your scope. No fixed tiers.
-          </p>
+          <div className="flex flex-col items-start md:items-end gap-2">
+            <p className="text-sm sm:text-[15px] text-[var(--text-muted)] md:text-right max-w-xs">
+              Tailored packages built around your scope. No fixed tiers.
+            </p>
+            {onOpenServicesPage && (
+              <button
+                type="button"
+                onClick={onOpenServicesPage}
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+              >
+                <span>Open Services showcase</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </motion.div>
 
         {/* Asymmetric 12-Column Minimal Photographic Bento Grid */}

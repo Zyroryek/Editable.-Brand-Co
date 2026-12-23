@@ -4,7 +4,7 @@ import { BrandIcon, BrandLogo } from '../components/BrandLogo';
 
 interface FooterSectionProps {
   onOpenCredits: () => void;
-  onNavigatePage: (page: 'home' | 'works', sectionHref?: string) => void;
+  onNavigatePage: (page: 'home' | 'works' | 'about' | 'services', sectionHref?: string) => void;
 }
 
 /**
@@ -48,10 +48,10 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <a
-                    href="#services"
+                    href="#/services"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigatePage('home', '#services');
+                      onNavigatePage('services');
                     }}
                     className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >

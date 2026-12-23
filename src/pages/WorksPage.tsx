@@ -169,25 +169,25 @@ function UiUxTile({
               onSelect();
             }
           }}
-          className="group h-full apple-pro-tile p-3.5 flex flex-col justify-between gap-4 cursor-pointer overflow-hidden"
+          className="group h-full apple-tile-elevated p-3.5 flex flex-col justify-between gap-4 cursor-pointer overflow-hidden"
         >
-          <div className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden bg-[#101014] border border-white/10">
+          <div className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden bg-[#F5F4F0] dark:bg-[#1B1B1F] border border-[var(--border)]">
             <ResilientImage
               src={item.image.url}
               alt={item.image.alt}
               fallbackGradient={item.image.fallback}
               containerClassName="w-full h-full"
-              className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+              className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             />
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-3.5"
             >
-              <span className="text-[11px] font-medium text-white/90">
+              <span className="text-[11px] font-medium text-white/95">
                 {item.tools.join(' · ')}
               </span>
-              <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center">
                 <Maximize2 className="w-3.5 h-3.5" />
               </span>
             </div>
@@ -195,17 +195,17 @@ function UiUxTile({
 
           <div className="px-1.5 pb-1 flex items-end justify-between gap-3">
             <div className="min-w-0 space-y-1">
-              <p className="text-xs text-[#8E8E93] truncate">
+              <p className="text-xs text-[var(--text-muted)] truncate">
                 <span className="font-mono tabular-nums mr-1.5">{item.index}</span>
                 {item.category} · {item.studyType}
               </p>
-              <h3 className="font-display text-base sm:text-lg font-semibold text-white tracking-[-0.02em] truncate">
+              <h3 className="font-display text-base sm:text-lg font-semibold text-[var(--text)] tracking-[-0.02em] truncate">
                 {item.title}
               </h3>
             </div>
             <span
               aria-hidden="true"
-              className="w-8 h-8 rounded-full border border-white/15 text-white/75 group-hover:bg-white group-hover:text-[#0A0A0C] flex items-center justify-center shrink-0 transition-all duration-250"
+              className="w-8 h-8 rounded-full border border-[var(--border-strong)] text-[var(--text)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-250"
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
