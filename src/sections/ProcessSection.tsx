@@ -1,0 +1,123 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { PROCESS_STEPS } from '../data/content';
+import { scrollStore } from '../lib/scrollStore';
+
+interface ProcessSectionProps {
+  reducedMotion: boolean;
+  isMobile: boolean;
+}
+
+export function ProcessSection({ reducedMotion, isMobile: _im }: ProcessSectionProps) {
+  const [activeStep, setActiveStep] = useState(0);
+
+  const selectStep = (idx: number) => {
+    setActiveStep(idx);
+    scrollStore.activeProcessStep = idx;
+  };
+
+  const current = PROCESS_STEPS[activeStep];
+
+  return (
+    <section
+      id="process"
+      className="relative bg-[#000000] text-[#F5F5F7] py-16 sm:py-24 lg:py-28"
+    >
+      <div className="site-container">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 sm:mb-12"
+        >
+          <div>
+            <p className="apple-eyebrow text-[#8E8E93] mb-2">Process</p>
+            <h2 className="apple-section-title apple-titanium-text">Five steps to ship.</h2>
+          </div>
+          <p className="text-sm sm:text-base text-[#8E8E93]">
+            Enquiry to commercial handover.
+          </p>
+        </motion.div>
+
+        {/* 5 Apple Hardware-Finish Interactive Step Tiles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 sm:gap-4 items-stretch">
+          {PROCESS_STEPS.map((step, idx) => {
+            const isActive = idx === activeStep;
+            const isLastOddTablet = idx === PROCESS_STEPS.length - 1;
+            return (
+              <motion.button
+                key={step.number}
+                type="button"
+                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={reducedMotion ? undefined : { y: -4 }}
+                whileTap={{ scale: 0.985 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.05,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                onClick={() => selectStep(idx)}
+                className={`relative text-left rounded-[24px] p-5 sm:p-6 flex flex-col justify-between gap-8 h-full cursor-pointer overflow-hidden ${
+                  isLastOddTablet ? 'sm:col-span-2 lg:col-span-1' : ''
+                } ${isActive ? 'text-[#1D1D1F]' : 'apple-pro-tile text-[#F5F5F7]'}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="process-active-surface"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-[24px] bg-gradient-to-b from-white to-[#ECECEF] shadow-[0_18px_40px_rgba(255,255,255,0.14)]"
+                  />
+                )}
+
+                <span
+                  className={`relative z-10 font-display text-3xl sm:text-4xl font-semibold tabular-nums tracking-[-0.04em] transition-colors duration-300 ${
+                    isActive ? 'text-[#0071E3]' : 'apple-titanium-text opacity-55'
+                  }`}
+                >
+                  {step.number}
+                </span>
+
+                <div className="relative z-10">
+                  <h3 className="font-display text-base sm:text-lg font-semibold tracking-[-0.02em] leading-snug">
+                    {step.title}
+                  </h3>
+                  <p
+                    className={`mt-1.5 text-xs leading-relaxed transition-colors duration-300 ${
+                      isActive ? 'text-[#1D1D1F]/70' : 'text-[#8E8E93]'
+                    }`}
+                  >
+                    {step.deliverable}
+                  </p>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+
+        {/* Smooth Animated Active Step Focus Bar */}
+        <div className="mt-6 pt-5 border-t border-white/10 min-h-[44px] flex items-center justify-between gap-4">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.number}
+              initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
+            >
+              <span className="font-mono text-xs text-[#2997FF] tabular-nums">
+                Step {current.number} of 0{PROCESS_STEPS.length}
+              </span>
+              <span className="text-sm text-[#F5F5F7]">
+                {current.title} — <span className="text-[#A1A1A6]">{current.deliverable}</span>
+              </span>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}

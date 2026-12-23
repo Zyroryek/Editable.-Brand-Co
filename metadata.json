@@ -1,8 +1,6 @@
 {
   "name": "Editable Creative Studio",
-  "description": "We build brands and digital experiences that people remember. Bridging Brand, Interface, Code, and Motion into one fluid creative system.",
+  "description": "An independent, design-led creative technology studio in Kanchipuram, Tamil Nadu, India uniting branding, web engineering, software, UI/UX, and motion. Bringing Purpose to Pixels.",
   "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
