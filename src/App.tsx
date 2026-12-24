@@ -224,7 +224,7 @@ export default function App() {
                 <HeroSection
                   reducedMotion={device.reducedMotion}
                   onStartProject={() => jumpToEnquiry('Website Development')}
-                  onViewWork={() => openWorksPage()}
+                  onOpenWorks={openWorksPage}
                 />
                 <ClientTrustSection
                   reducedMotion={device.reducedMotion}

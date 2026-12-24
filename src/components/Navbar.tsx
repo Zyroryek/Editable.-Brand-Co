@@ -22,7 +22,6 @@ export function Navbar({
   onStartProject,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -31,26 +30,6 @@ export function Navbar({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
-
-  // Seamlessly adapt navbar to translucent dark glass while floating over the full-screen video hero
-  useEffect(() => {
-    if (currentPage !== 'home') {
-      setOverHero(false);
-      return;
-    }
-    const checkScroll = () => {
-      const heroEl = document.getElementById('hero');
-      const threshold = heroEl ? Math.max(120, heroEl.offsetHeight - 64) : 520;
-      setOverHero(window.scrollY < threshold);
-    };
-    checkScroll();
-    window.addEventListener('scroll', checkScroll, { passive: true });
-    window.addEventListener('resize', checkScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
-    };
-  }, [currentPage]);
 
   // Lock body scroll cleanly when mobile navigation drawer is open
   useEffect(() => {
@@ -67,17 +46,9 @@ export function Navbar({
     onNavigatePage(page, href);
   };
 
-  const useCinemaGlass = currentPage === 'home' && overHero && !menuOpen;
-
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          useCinemaGlass
-            ? 'bg-black/30 backdrop-blur-xl border-b border-white/10 text-white'
-            : 'apple-nav-bar text-[var(--text)]'
-        }`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 apple-nav-bar text-[var(--text)]">
         <div className="site-container h-14 sm:h-12 flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Official Company Wordmark */}
           <a
@@ -90,10 +61,7 @@ export function Navbar({
             className="inline-flex items-center hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0"
             aria-label={`${BRAND.name} — Back to top`}
           >
-            <BrandLogo
-              className="h-[21px] sm:h-[22px] w-auto"
-              forceDarkSurface={useCinemaGlass}
-            />
+            <BrandLogo className="h-[21px] sm:h-[22px] w-auto" />
           </a>
 
           {/* Zone 2: Clean Single-Line Navigation Links */}
@@ -122,11 +90,7 @@ export function Navbar({
                     handleNavClick(link.page, link.href);
                   }}
                   className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 ${
-                    useCinemaGlass
-                      ? isActive
-                        ? 'text-white font-medium'
-                        : 'text-white/75 hover:text-white'
-                      : isActive
+                    isActive
                       ? 'text-[var(--text)] font-medium'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
@@ -136,9 +100,7 @@ export function Navbar({
                     <motion.span
                       layoutId="navbar-active-underline"
                       transition={{ type: 'spring', stiffness: 480, damping: 38 }}
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] rounded-full ${
-                        useCinemaGlass ? 'bg-white' : 'bg-[var(--accent)]'
-                      }`}
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] rounded-full bg-[var(--accent)]"
                     />
                   )}
                 </a>
@@ -155,11 +117,7 @@ export function Navbar({
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light appearance' : 'Switch to dark appearance'}
               title={isDark ? 'Light appearance' : 'Dark appearance'}
-              className={`w-11 h-11 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer ${
-                useCinemaGlass
-                  ? 'text-white/80 hover:text-white hover:bg-white/10'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
-              }`}
+              className="w-11 h-11 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
             >
               {isDark ? (
                 <Sun className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -176,11 +134,7 @@ export function Navbar({
                 setMenuOpen(false);
                 onStartProject();
               }}
-              className={`hidden sm:inline-flex items-center justify-center rounded-full text-[12px] font-medium px-4 h-8 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                useCinemaGlass
-                  ? 'bg-white text-[#111113] hover:bg-white/90'
-                  : 'bg-[#0071E3] hover:bg-[#0077ED] text-white'
-              }`}
+              className="hidden sm:inline-flex items-center justify-center rounded-full text-[12px] font-medium px-4 h-8 transition-colors whitespace-nowrap shrink-0 cursor-pointer bg-[#0071E3] hover:bg-[#0077ED] text-white"
             >
               Enquire Now
             </motion.button>
@@ -190,11 +144,7 @@ export function Navbar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className={`lg:hidden w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors shrink-0 ${
-                useCinemaGlass
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
-              }`}
+              className="lg:hidden w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors shrink-0 text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

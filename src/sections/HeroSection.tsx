@@ -1,190 +1,334 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowUpRight, ChevronRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
-import { BRAND } from '../data/content';
+import { ArrowDown, ArrowUpRight, ChevronRight, Pause, Play } from 'lucide-react';
+import { BRAND, PORTFOLIO, UIUX_SHOWCASE } from '../data/content';
 import { smoothScrollTo } from '../lib/scrollStore';
+import { ResilientImage } from '../components/ResilientImage';
+import { AutoScrollRail } from '../components/AutoScrollRail';
+import { KineticHeadline } from '../components/KineticHeadline';
 
 interface HeroSectionProps {
   reducedMotion: boolean;
   onStartProject: () => void;
-  onViewWork: () => void;
+  onOpenWorks: (target?: { kind: 'project' | 'uiux'; id: string }) => void;
 }
 
-const HERO_VIDEO_SRC =
-  '/assets/aistudio/vidssave.com_iPhone_15_Pro_Max_Cinematic_Video___4k_Apple_Log_720P_3dbcfe4e.mp4';
+interface HeroShowcaseTile {
+  key: string;
+  kind: 'project' | 'uiux';
+  id: string;
+  title: string;
+  meta: string;
+  imageSrc: string;
+  imageAlt: string;
+  fallback: string;
+}
+
+const SHOWCASE_COLUMN_A: HeroShowcaseTile[] = [
+  ...PORTFOLIO.slice(0, 3).map((p) => ({
+    key: `hero-p-${p.id}`,
+    kind: 'project' as const,
+    id: p.id,
+    title: p.name,
+    meta: p.industry,
+    imageSrc: p.shot.url,
+    imageAlt: p.shot.alt,
+    fallback: p.shot.fallback,
+  })),
+  ...UIUX_SHOWCASE.slice(0, 3).map((u) => ({
+    key: `hero-u-${u.id}`,
+    kind: 'uiux' as const,
+    id: u.id,
+    title: u.title,
+    meta: u.category,
+    imageSrc: u.image.url,
+    imageAlt: u.image.alt,
+    fallback: u.image.fallback,
+  })),
+];
+
+const SHOWCASE_COLUMN_B: HeroShowcaseTile[] = [
+  ...UIUX_SHOWCASE.slice(3, 6).map((u) => ({
+    key: `hero-u-${u.id}`,
+    kind: 'uiux' as const,
+    id: u.id,
+    title: u.title,
+    meta: u.category,
+    imageSrc: u.image.url,
+    imageAlt: u.image.alt,
+    fallback: u.image.fallback,
+  })),
+  ...PORTFOLIO.slice(3).map((p) => ({
+    key: `hero-p-${p.id}`,
+    kind: 'project' as const,
+    id: p.id,
+    title: p.name,
+    meta: p.industry,
+    imageSrc: p.shot.url,
+    imageAlt: p.shot.alt,
+    fallback: p.shot.fallback,
+  })),
+  {
+    key: `hero-p-lead-${PORTFOLIO[0].id}`,
+    kind: 'project' as const,
+    id: PORTFOLIO[0].id,
+    title: PORTFOLIO[0].name,
+    meta: PORTFOLIO[0].industry,
+    imageSrc: PORTFOLIO[0].shot.url,
+    imageAlt: PORTFOLIO[0].shot.alt,
+    fallback: PORTFOLIO[0].shot.fallback,
+  },
+];
+
+const MOBILE_SHOWCASE_TILES: HeroShowcaseTile[] = [
+  ...PORTFOLIO.map((p) => ({
+    key: `m-hero-p-${p.id}`,
+    kind: 'project' as const,
+    id: p.id,
+    title: p.name,
+    meta: p.industry,
+    imageSrc: p.shot.url,
+    imageAlt: p.shot.alt,
+    fallback: p.shot.fallback,
+  })),
+  ...UIUX_SHOWCASE.slice(0, 4).map((u) => ({
+    key: `m-hero-u-${u.id}`,
+    kind: 'uiux' as const,
+    id: u.id,
+    title: u.title,
+    meta: u.category,
+    imageSrc: u.image.url,
+    imageAlt: u.image.alt,
+    fallback: u.image.fallback,
+  })),
+];
+
+function HeroCoverCard({
+  tile,
+  onOpen,
+}: {
+  tile: HeroShowcaseTile;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      data-scroll-card
+      onClick={onOpen}
+      className="group w-full text-left apple-tile-elevated p-2.5 cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5"
+    >
+      <div className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#F5F4F0] dark:bg-[#1B1B1F]">
+        <ResilientImage
+          src={tile.imageSrc}
+          alt={tile.imageAlt}
+          fallbackGradient={tile.fallback}
+          containerClassName="w-full h-full"
+          className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          fallbackOverlay={
+            <span className="font-display text-sm font-semibold text-[var(--text)] px-3 text-center">
+              {tile.title}
+            </span>
+          }
+        />
+      </div>
+      <div className="px-1.5 pt-2.5 pb-1 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="font-display text-[13px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
+            {tile.title}
+          </p>
+          <p className="text-[11px] text-[var(--text-muted)] truncate">
+            {tile.meta}
+          </p>
+        </div>
+        <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </div>
+    </button>
+  );
+}
 
 /**
- * Full-screen cinematic video homepage — services removed from the hero so the
- * full-bleed film is featured vividly behind minimal foreground typography and Enquiry CTA.
+ * Editorial Studio Showcase Hero featuring interactive kinetic typography on the
+ * main headline and smooth GPU-driven opposing auto-scrolling project covers.
  */
 export function HeroSection({
   reducedMotion,
   onStartProject,
-  onViewWork,
+  onOpenWorks,
 }: HeroSectionProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(!reducedMotion);
-  const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (reducedMotion) {
-      video.pause();
-      setIsPlaying(false);
-      return;
-    }
-
-    video.muted = true;
-    const playPromise = video.play();
-    if (playPromise && typeof playPromise.catch === 'function') {
-      playPromise
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    }
-  }, [reducedMotion]);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    const nextMuted = !isMuted;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-    if (!nextMuted && video.paused) {
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {});
-    }
-  };
+  const [isPaused, setIsPaused] = useState(false);
 
   return (
     <section
       id="hero"
-      className="relative h-[100svh] min-h-[600px] w-full flex flex-col justify-between bg-[#050607] text-white overflow-hidden"
+      className="relative w-full min-h-[92svh] flex items-center bg-[var(--bg)] text-[var(--text)] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-14 overflow-hidden border-b border-[var(--border)]"
     >
-      {/* Unobstructed Full-Screen Edge-to-Edge Background Video */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-[#050607]">
-        <video
-          ref={videoRef}
-          src={HERO_VIDEO_SRC}
-          autoPlay={!reducedMotion}
-          loop
-          muted={isMuted}
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="w-full h-full object-cover object-center"
-        />
+      {/* Subtle Architectural Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10%] w-[640px] h-[640px] rounded-full bg-[#0071E3]/[0.06] dark:bg-[#2997FF]/[0.09] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-48 left-[-10%] w-[520px] h-[520px] rounded-full bg-[#F37021]/[0.04] dark:bg-[#2997FF]/[0.05] blur-3xl"
+      />
 
-        {/* Refined Editorial Scrim — Keeps the Cinema Video Vivid While Maintaining Crisp Text Contrast */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/75"
-        />
-      </div>
+      <div className="relative z-10 w-full">
+        <div className="site-container">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Editorial Column with Kinetic Hover Headline */}
+            <div className="lg:col-span-5 flex flex-col items-start">
+              <motion.p
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="apple-eyebrow text-[var(--accent)] mb-4"
+              >
+                {BRAND.name} · {BRAND.locationShort}
+              </motion.p>
 
-      {/* Foreground Minimal Typography + Controls */}
-      <div className="relative z-10 flex-1 flex flex-col justify-between site-container pt-24 sm:pt-28 pb-8 sm:pb-12">
-        {/* Top Quiet Studio Signature + Media Controls */}
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-xs sm:text-[13px] font-medium text-white/80 tracking-[-0.005em] drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-            {BRAND.name} · {BRAND.locationShort}
-          </p>
+              <KineticHeadline
+                text={BRAND.tagline}
+                accentWord="Pixels"
+                reducedMotion={reducedMotion}
+                className="font-display font-semibold tracking-[-0.045em] leading-[1.06] text-[var(--text)]"
+              />
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={togglePlayback}
-              aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
-              className="w-10 h-10 rounded-full bg-black/35 hover:bg-black/60 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
-            </button>
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute background video' : 'Mute background video'}
-              className="w-10 h-10 rounded-full bg-black/35 hover:bg-black/60 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-            </button>
+              <motion.p
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-5 text-[15px] sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-md"
+              >
+                Design-led creative technology studio crafting UI/UX design, websites,
+                video editing, and custom software built for real business growth.
+              </motion.p>
+
+              <motion.div
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto"
+              >
+                <button
+                  type="button"
+                  onClick={onStartProject}
+                  className="apple-btn-primary cursor-pointer flex-1 sm:flex-initial"
+                >
+                  <span>Enquire Now</span>
+                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                </button>
+
+                <a
+                  href="#/works"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenWorks();
+                  }}
+                  className="apple-btn-secondary flex-1 sm:flex-initial"
+                >
+                  <span>Explore Works</span>
+                  <ChevronRight className="w-4 h-4 shrink-0" />
+                </a>
+              </motion.div>
+
+              {/* Quiet Studio Credibility Row + Scroll Control */}
+              <motion.div
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-8 sm:mt-10 pt-6 border-t border-[var(--border)] w-full flex flex-wrap items-center justify-between gap-4"
+              >
+                <p className="text-xs text-[var(--text-muted)] tabular-nums">
+                  10+ Happy Customers · 100% IP Handover · Est. 2025
+                </p>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsPaused((prev) => !prev)}
+                    aria-label={isPaused ? 'Resume showcase auto-scroll' : 'Pause showcase auto-scroll'}
+                    title={isPaused ? 'Play showcase scroll' : 'Pause showcase scroll'}
+                    className="w-9 h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    {isPaused ? (
+                      <Play className="w-3.5 h-3.5 ml-0.5" />
+                    ) : (
+                      <Pause className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => smoothScrollTo('#customers')}
+                    aria-label="Scroll down to explore"
+                    title="Scroll down"
+                    className="w-9 h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ArrowDown className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Right Desktop Automated Dual-Column Opposing Vertical Showcase Wall */}
+            <div className="hidden lg:block lg:col-span-7">
+              <div className="auto-scroll-mask-vertical grid grid-cols-2 gap-4 xl:gap-5 h-[580px] xl:h-[630px] px-1">
+                <div className="h-full min-h-0 overflow-hidden">
+                  <AutoScrollRail
+                    direction="up"
+                    speed={36}
+                    paused={isPaused}
+                    gapPx={18}
+                  >
+                    {SHOWCASE_COLUMN_A.map((tile) => (
+                      <HeroCoverCard
+                        key={tile.key}
+                        tile={tile}
+                        onOpen={() => onOpenWorks({ kind: tile.kind, id: tile.id })}
+                      />
+                    ))}
+                  </AutoScrollRail>
+                </div>
+
+                <div className="h-full min-h-0 overflow-hidden">
+                  <AutoScrollRail
+                    direction="down"
+                    speed={30}
+                    paused={isPaused}
+                    gapPx={18}
+                  >
+                    {SHOWCASE_COLUMN_B.map((tile) => (
+                      <HeroCoverCard
+                        key={tile.key}
+                        tile={tile}
+                        onOpen={() => onOpenWorks({ kind: tile.kind, id: tile.id })}
+                      />
+                    ))}
+                  </AutoScrollRail>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Bottom-Anchored Minimal Foreground Title & Actions — Leaves Center Frame Open for the Film */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
-          <div className="max-w-3xl">
-            <motion.h1
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="apple-hero-title text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.55)]"
-            >
-              {BRAND.tagline}
-            </motion.h1>
-
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-3 sm:mt-4 text-base sm:text-xl text-white/85 font-normal tracking-[-0.012em] drop-shadow-[0_2px_16px_rgba(0,0,0,0.5)]"
-            >
-              Design-led creative technology studio.
-            </motion.p>
-          </div>
-
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0"
+        {/* Mobile & Tablet Horizontal Auto-Scrolling Showcase Strip */}
+        <div className="lg:hidden mt-10">
+          <AutoScrollRail
+            direction="left"
+            speed={42}
+            paused={isPaused}
+            gapPx={14}
+            className="auto-scroll-mask py-2"
           >
-            <button
-              type="button"
-              onClick={onStartProject}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#111113] hover:bg-white/90 text-[15px] font-medium px-6 min-h-[46px] transition-all active:scale-[0.98] whitespace-nowrap"
-            >
-              <span>Enquire Now</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
-            </button>
-
-            <a
-              href="#/works"
-              onClick={(e) => {
-                e.preventDefault();
-                onViewWork();
-              }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-xl border border-white/25 text-white text-[15px] font-medium px-6 min-h-[46px] transition-colors whitespace-nowrap"
-            >
-              <span>View Work</span>
-              <ChevronRight className="w-4 h-4 shrink-0" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => smoothScrollTo('#customers')}
-              aria-label="Scroll down to explore"
-              className="hidden lg:inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/35 hover:bg-black/55 backdrop-blur-xl border border-white/20 text-white/85 hover:text-white transition-colors shrink-0"
-            >
-              <ArrowDown className="w-4 h-4" />
-            </button>
-          </motion.div>
+            {MOBILE_SHOWCASE_TILES.map((tile) => (
+              <div key={tile.key} className="w-[240px] sm:w-[280px] shrink-0">
+                <HeroCoverCard
+                  tile={tile}
+                  onOpen={() => onOpenWorks({ kind: tile.kind, id: tile.id })}
+                />
+              </div>
+            ))}
+          </AutoScrollRail>
         </div>
       </div>
     </section>

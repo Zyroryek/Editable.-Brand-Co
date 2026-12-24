@@ -332,6 +332,24 @@ h1, h2, h3, h4, .font-display {
   }
 }
 
+@keyframes editable-scroll-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes editable-scroll-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .editable-marquee-track {
   display: flex;
   width: max-content;
@@ -359,6 +377,23 @@ h1, h2, h3, h4, .font-display {
   );
 }
 
+.auto-scroll-mask-vertical {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
 .auto-scroll-track-left,
 .auto-scroll-track-right {
   display: flex;
@@ -367,31 +402,44 @@ h1, h2, h3, h4, .font-display {
 }
 
 .auto-scroll-track-left {
-  animation: editable-marquee var(--scroll-duration, 38s) linear infinite;
+  animation: editable-marquee var(--scroll-duration, 36s) linear infinite;
 }
 
 .auto-scroll-track-right {
-  animation: editable-marquee-reverse var(--scroll-duration, 42s) linear infinite;
+  animation: editable-marquee-reverse var(--scroll-duration, 40s) linear infinite;
 }
 
-.auto-scroll-viewport:hover .auto-scroll-track-left,
-.auto-scroll-viewport:hover .auto-scroll-track-right,
+.auto-scroll-track-up,
+.auto-scroll-track-down {
+  display: flex;
+  flex-direction: column;
+  height: max-content;
+  align-self: start;
+  will-change: transform;
+}
+
+.auto-scroll-track-up {
+  animation: editable-scroll-up var(--scroll-duration, 32s) linear infinite;
+}
+
+.auto-scroll-track-down {
+  animation: editable-scroll-down var(--scroll-duration, 36s) linear infinite;
+}
+
+/* Pause only when hovering directly on a card or explicitly paused — keeps desktop gliding smoothly */
+.auto-scroll-track-left:has([data-scroll-card]:hover),
+.auto-scroll-track-right:has([data-scroll-card]:hover),
+.auto-scroll-track-up:has([data-scroll-card]:hover),
+.auto-scroll-track-down:has([data-scroll-card]:hover),
 .auto-scroll-viewport[data-paused="true"] .auto-scroll-track-left,
-.auto-scroll-viewport[data-paused="true"] .auto-scroll-track-right {
+.auto-scroll-viewport[data-paused="true"] .auto-scroll-track-right,
+.auto-scroll-viewport[data-paused="true"] .auto-scroll-track-up,
+.auto-scroll-viewport[data-paused="true"] .auto-scroll-track-down {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
-  }
-  .editable-marquee-track,
-  .auto-scroll-track-left,
-  .auto-scroll-track-right {
-    animation: none !important;
-  }
-  .auto-scroll-viewport {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
   }
 }

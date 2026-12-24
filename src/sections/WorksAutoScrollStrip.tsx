@@ -1,8 +1,8 @@
-import type { CSSProperties } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Globe } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO, UIUX_SHOWCASE } from '../data/content';
 import { ResilientImage } from '../components/ResilientImage';
+import { AutoScrollRail } from '../components/AutoScrollRail';
 
 interface WorksAutoScrollStripProps {
   reducedMotion: boolean;
@@ -102,70 +102,53 @@ export function WorksAutoScrollStrip({
       </div>
 
       {/* Seamless Edge-Faded Automated Tile Scroll Strip */}
-      <div
-        className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-2"
-        data-paused={reducedMotion ? 'true' : 'false'}
-        style={{ '--scroll-duration': '36s' } as CSSProperties}
+      <AutoScrollRail
+        direction="left"
+        speed={46}
+        gapPx={20}
+        className="auto-scroll-mask py-2"
       >
-        <div className="auto-scroll-track-left gap-4 sm:gap-5 px-2.5">
-          {[...STRIP_TILES, ...STRIP_TILES].map((tile, idx) => (
-            <button
-              key={`${tile.key}-${idx}`}
-              type="button"
-              onClick={() => onOpenWorks({ kind: tile.kind, id: tile.id })}
-              className="group text-left w-[252px] sm:w-[300px] lg:w-[324px] shrink-0 apple-tile-elevated p-2.5 sm:p-3 flex flex-col gap-3 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            >
-              <div className="relative aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-[#141416] border border-[var(--border)]">
-                {tile.isWebsite && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-0 inset-x-0 z-10 h-5 px-2.5 flex items-center justify-between bg-[#1D1D1F]/90 backdrop-blur-sm border-b border-white/10"
-                  >
-                    <div className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/25" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/18" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/12" />
-                    </div>
-                    <span className="font-mono text-[9px] text-white/65 truncate max-w-[70%]">
-                      {tile.urlLabel}
-                    </span>
-                    <Globe className="w-2.5 h-2.5 text-white/40 shrink-0" />
-                  </div>
-                )}
-
-                <ResilientImage
-                  src={tile.imageSrc}
-                  alt={tile.imageAlt}
-                  fallbackGradient={tile.fallback}
-                  containerClassName={`w-full h-full ${tile.isWebsite ? 'pt-5' : ''}`}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                  fallbackOverlay={
-                    <span className="font-display text-sm font-semibold text-white px-4 text-center">
-                      {tile.title}
-                    </span>
-                  }
-                />
-              </div>
-
-              <div className="px-1.5 pb-1 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="font-display text-sm sm:text-[15px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
+        {STRIP_TILES.map((tile) => (
+          <button
+            key={tile.key}
+            type="button"
+            data-scroll-card
+            onClick={() => onOpenWorks({ kind: tile.kind, id: tile.id })}
+            className="group text-left w-[252px] sm:w-[300px] lg:w-[324px] shrink-0 apple-tile-elevated p-2.5 sm:p-3 flex flex-col gap-3 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          >
+            <div className="relative aspect-[4/3] w-full rounded-[16px] overflow-hidden bg-[#F5F4F0] dark:bg-[#1B1B1F] border border-[var(--border)]">
+              <ResilientImage
+                src={tile.imageSrc}
+                alt={tile.imageAlt}
+                fallbackGradient={tile.fallback}
+                containerClassName="w-full h-full"
+                className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                fallbackOverlay={
+                  <span className="font-display text-sm font-semibold text-[var(--text)] px-4 text-center">
                     {tile.title}
-                  </p>
-                  <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate mt-0.5">
-                    {tile.meta}
-                  </p>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                }
+              />
+            </div>
+
+            <div className="px-1.5 pb-1 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-display text-sm sm:text-[15px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
+                  {tile.title}
+                </p>
+                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate mt-0.5">
+                  {tile.meta}
+                </p>
               </div>
-            </button>
-          ))}
-        </div>
-      </div>
+              <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </button>
+        ))}
+      </AutoScrollRail>
 
       {/* Quiet Helper Caption */}
       <div className="site-container mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-        <p>Hover to pause · Click any tile to inspect on the Works page</p>
+        <p>Hover any card to pause · Click any tile to inspect on the Works page</p>
         <p className="tabular-nums">
           {PORTFOLIO.length} shipped releases · {UIUX_SHOWCASE.length} UI/UX concept studies
         </p>

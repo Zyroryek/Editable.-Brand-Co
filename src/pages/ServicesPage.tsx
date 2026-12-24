@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -16,6 +16,7 @@ import {
 } from '../data/content';
 import { ResilientImage } from '../components/ResilientImage';
 import { InteractiveTiltCard } from '../components/InteractiveTiltCard';
+import { AutoScrollRail } from '../components/AutoScrollRail';
 
 interface ServicesPageProps {
   reducedMotion: boolean;
@@ -198,6 +199,7 @@ function ServiceScrollTile({
         className="h-full rounded-[28px]"
       >
         <article
+          data-scroll-card
           onClick={onInspect}
           role="button"
           tabIndex={0}
@@ -277,12 +279,8 @@ export function ServicesPage({
   onSelectService,
 }: ServicesPageProps) {
   const [filter, setFilter] = useState<ServicesFilter>('all');
-  const [isPaused, setIsPaused] = useState(reducedMotion);
+  const [isPaused, setIsPaused] = useState(false);
   const [activeService, setActiveService] = useState<ServicePackage | null>(null);
-
-  useEffect(() => {
-    setIsPaused(reducedMotion);
-  }, [reducedMotion]);
 
   const filteredServices = SERVICES.filter((service) => {
     if (filter === 'all') return true;
@@ -292,14 +290,13 @@ export function ServicesPage({
     return service.id === 'video-editing' || service.id === 'custom-software';
   });
 
-  // Duplicate adequately so wide viewports always maintain seamless infinite looping
+  // Ensure copy A exceeds ultrawide desktop viewports for 100% seamless infinite looping
   const primaryLoop =
     filteredServices.length <= 2
-      ? [...filteredServices, ...filteredServices, ...filteredServices, ...filteredServices]
+      ? [...filteredServices, ...filteredServices, ...filteredServices]
       : [...filteredServices, ...filteredServices];
 
   const deliverableItems = buildDeliverableItems(filteredServices);
-  const deliverableLoop = [...deliverableItems, ...deliverableItems];
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-28 pb-20">
@@ -335,7 +332,7 @@ export function ServicesPage({
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
               Custom UI/UX, responsive websites, commercial video editing, and bespoke software
-              presented in continuous automated motion. Hover any rail to pause, or click a tile
+              presented in continuous automated motion. Hover any card to pause, or click a tile
               to inspect deliverables.
             </p>
           </motion.div>
@@ -406,27 +403,27 @@ export function ServicesPage({
               </span>
             </div>
             <span className="hidden sm:inline text-xs text-[var(--text-muted)]">
-              Auto-scrolling · Hover to pause
+              Auto-scrolling · Hover card to pause
             </span>
           </div>
 
-          <div
-            className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-3"
-            data-paused={isPaused ? 'true' : 'false'}
-            style={{ '--scroll-duration': '38s' } as CSSProperties}
+          <AutoScrollRail
+            direction="left"
+            speed={46}
+            paused={isPaused}
+            gapPx={24}
+            className="auto-scroll-mask py-3"
           >
-            <div className="auto-scroll-track-left gap-5 sm:gap-6 px-3">
-              {primaryLoop.map((service, idx) => (
-                <ServiceScrollTile
-                  key={`srv-l-${service.id}-${idx}`}
-                  service={service}
-                  reducedMotion={reducedMotion}
-                  isMobile={isMobile}
-                  onInspect={() => setActiveService(service)}
-                />
-              ))}
-            </div>
-          </div>
+            {primaryLoop.map((service, idx) => (
+              <ServiceScrollTile
+                key={`srv-l-${service.id}-${idx}`}
+                service={service}
+                reducedMotion={reducedMotion}
+                isMobile={isMobile}
+                onInspect={() => setActiveService(service)}
+              />
+            ))}
+          </AutoScrollRail>
         </div>
 
         {/* Rail 2: Deliverables & Capabilities gliding Right */}
@@ -444,37 +441,38 @@ export function ServicesPage({
             </span>
           </div>
 
-          <div
-            className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-2"
-            data-paused={isPaused ? 'true' : 'false'}
-            style={{ '--scroll-duration': '44s' } as CSSProperties}
+          <AutoScrollRail
+            direction="right"
+            speed={40}
+            paused={isPaused}
+            gapPx={20}
+            className="auto-scroll-mask py-2"
           >
-            <div className="auto-scroll-track-right gap-4 sm:gap-5 px-3">
-              {deliverableLoop.map((item, idx) => (
-                <button
-                  key={`del-${item.key}-${idx}`}
-                  type="button"
-                  onClick={() => setActiveService(item.parent)}
-                  className="group text-left w-[240px] sm:w-[270px] shrink-0 apple-tile-elevated p-5 flex flex-col justify-between gap-7 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
-                      {item.index}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-[var(--text)] tracking-[-0.02em]">
-                      {item.label}
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)] mt-1 truncate">
-                      {item.parent.title}
-                    </p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
+            {deliverableItems.map((item) => (
+              <button
+                key={`del-${item.key}`}
+                type="button"
+                data-scroll-card
+                onClick={() => setActiveService(item.parent)}
+                className="group text-left w-[240px] sm:w-[270px] shrink-0 apple-tile-elevated p-5 flex flex-col justify-between gap-7 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums">
+                    {item.index}
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-semibold text-[var(--text)] tracking-[-0.02em]">
+                    {item.label}
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] mt-1 truncate">
+                    {item.parent.title}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </AutoScrollRail>
         </div>
       </section>
 

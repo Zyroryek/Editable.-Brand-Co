@@ -1,10 +1,9 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowUpRight,
   Eye,
-  Globe,
   Maximize2,
   Pause,
   Play,
@@ -18,6 +17,7 @@ import {
 import { ResilientImage } from '../components/ResilientImage';
 import { InteractiveTiltCard } from '../components/InteractiveTiltCard';
 import { CaseStudyModal, UiUxLightbox } from '../components/PortfolioViewers';
+import { AutoScrollRail } from '../components/AutoScrollRail';
 
 interface WorksPageProps {
   reducedMotion: boolean;
@@ -56,6 +56,7 @@ function ShippedTile({
         className="h-full rounded-[26px]"
       >
         <article
+          data-scroll-card
           onClick={onSelect}
           role="button"
           tabIndex={0}
@@ -67,34 +68,19 @@ function ShippedTile({
           }}
           className="group h-full apple-tile-elevated p-3.5 sm:p-4 flex flex-col justify-between gap-4 cursor-pointer overflow-hidden"
         >
-          <div className="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#141416]">
-            <div
-              aria-hidden="true"
-              className="absolute top-0 inset-x-0 z-10 h-6 px-3 flex items-center justify-between bg-[#1D1D1F]/92 backdrop-blur-md border-b border-white/10"
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-white/25" />
-                <span className="w-2 h-2 rounded-full bg-white/18" />
-                <span className="w-2 h-2 rounded-full bg-white/12" />
-              </div>
-              <span className="font-mono text-[10px] text-white/70 truncate max-w-[65%] px-2">
-                {project.displayUrl}
-              </span>
-              <Globe className="w-3 h-3 text-white/45 shrink-0" />
-            </div>
-
+          <div className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#F5F4F0] dark:bg-[#1B1B1F]">
             <ResilientImage
               src={project.shot.url}
               alt={project.shot.alt}
               fallbackGradient={project.shot.fallback}
-              containerClassName="w-full h-full pt-6"
-              className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+              containerClassName="w-full h-full"
+              className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
               fallbackOverlay={
                 <div className="text-center px-4">
-                  <p className="font-display text-lg font-semibold text-white">
+                  <p className="font-display text-lg font-semibold text-[var(--text)]">
                     {project.name}
                   </p>
-                  <p className="font-mono text-[11px] text-white/60 mt-1">
+                  <p className="font-mono text-[11px] text-[var(--text-muted)] mt-1">
                     {project.displayUrl}
                   </p>
                 </div>
@@ -160,6 +146,7 @@ function UiUxTile({
         className="h-full rounded-[26px]"
       >
         <article
+          data-scroll-card
           onClick={onSelect}
           role="button"
           tabIndex={0}
@@ -229,13 +216,9 @@ export function WorksPage({
   onStartProject,
 }: WorksPageProps) {
   const [filter, setFilter] = useState<WorksFilter>('all');
-  const [isPaused, setIsPaused] = useState(reducedMotion);
+  const [isPaused, setIsPaused] = useState(false);
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-
-  useEffect(() => {
-    setIsPaused(reducedMotion);
-  }, [reducedMotion]);
 
   // Open deep-linked project or UI/UX study when navigating from Home strip
   useEffect(() => {
@@ -253,11 +236,8 @@ export function WorksPage({
   const showShippedRail = filter === 'all' || filter === 'shipped';
   const showUiUxRail = filter === 'all' || filter === 'uiux';
 
-  // Ensure smooth seamless visual density when looping
-  const shippedLoop = [...PORTFOLIO, ...PORTFOLIO];
-  const uiuxLoop = [...UIUX_SHOWCASE, ...UIUX_SHOWCASE];
-  const shippedReverseLoop = [...PORTFOLIO].reverse().concat([...PORTFOLIO].reverse());
-  const uiuxReverseLoop = [...UIUX_SHOWCASE].reverse().concat([...UIUX_SHOWCASE].reverse());
+  const shippedReverse = [...PORTFOLIO].reverse();
+  const uiuxReverse = [...UIUX_SHOWCASE].reverse();
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-28 pb-20">
@@ -290,7 +270,7 @@ export function WorksPage({
             </h1>
             <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
               Live websites, billing software, and curated UI/UX concept studies presented in
-              continuous automated motion. Hover any rail to pause, or click any tile to inspect.
+              continuous automated motion. Hover any card to pause, or click any tile to inspect.
             </p>
           </motion.div>
 
@@ -358,46 +338,46 @@ export function WorksPage({
                 <span className="text-[var(--text-muted)] tabular-nums">{PORTFOLIO.length} live releases</span>
               </div>
               <span className="hidden sm:inline text-xs text-[var(--text-muted)]">
-                Auto-scrolling · Hover to pause
+                Auto-scrolling · Hover card to pause
               </span>
             </div>
 
-            <div
-              className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-3"
-              data-paused={isPaused ? 'true' : 'false'}
-              style={{ '--scroll-duration': '40s' } as CSSProperties}
+            <AutoScrollRail
+              direction="left"
+              speed={48}
+              paused={isPaused}
+              gapPx={24}
+              className="auto-scroll-mask py-3"
             >
-              <div className="auto-scroll-track-left gap-5 sm:gap-6 px-3">
-                {shippedLoop.map((project, idx) => (
+              {PORTFOLIO.map((project) => (
+                <ShippedTile
+                  key={`shipped-l-${project.id}`}
+                  project={project}
+                  reducedMotion={reducedMotion}
+                  isMobile={isMobile}
+                  onSelect={() => setActiveProject(project)}
+                />
+              ))}
+            </AutoScrollRail>
+
+            {filter === 'shipped' && (
+              <AutoScrollRail
+                direction="right"
+                speed={42}
+                paused={isPaused}
+                gapPx={24}
+                className="auto-scroll-mask py-3"
+              >
+                {shippedReverse.map((project) => (
                   <ShippedTile
-                    key={`shipped-l-${project.id}-${idx}`}
+                    key={`shipped-r-${project.id}`}
                     project={project}
                     reducedMotion={reducedMotion}
                     isMobile={isMobile}
                     onSelect={() => setActiveProject(project)}
                   />
                 ))}
-              </div>
-            </div>
-
-            {filter === 'shipped' && (
-              <div
-                className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-3"
-                data-paused={isPaused ? 'true' : 'false'}
-                style={{ '--scroll-duration': '44s' } as CSSProperties}
-              >
-                <div className="auto-scroll-track-right gap-5 sm:gap-6 px-3">
-                  {shippedReverseLoop.map((project, idx) => (
-                    <ShippedTile
-                      key={`shipped-r-${project.id}-${idx}`}
-                      project={project}
-                      reducedMotion={reducedMotion}
-                      isMobile={isMobile}
-                      onSelect={() => setActiveProject(project)}
-                    />
-                  ))}
-                </div>
-              </div>
+              </AutoScrollRail>
             )}
           </div>
         )}
@@ -415,45 +395,45 @@ export function WorksPage({
               </span>
             </div>
 
-            <div
-              className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-3"
-              data-paused={isPaused ? 'true' : 'false'}
-              style={{ '--scroll-duration': '46s' } as CSSProperties}
+            <AutoScrollRail
+              direction="right"
+              speed={44}
+              paused={isPaused}
+              gapPx={24}
+              className="auto-scroll-mask py-3"
             >
-              <div className="auto-scroll-track-right gap-5 sm:gap-6 px-3">
-                {uiuxLoop.map((item, idx) => (
-                  <UiUxTile
-                    key={`uiux-r-${item.id}-${idx}`}
-                    item={item}
-                    reducedMotion={reducedMotion}
-                    isMobile={isMobile}
-                    onSelect={() => setLightboxIdx(idx % UIUX_SHOWCASE.length)}
-                  />
-                ))}
-              </div>
-            </div>
+              {UIUX_SHOWCASE.map((item, idx) => (
+                <UiUxTile
+                  key={`uiux-r-${item.id}`}
+                  item={item}
+                  reducedMotion={reducedMotion}
+                  isMobile={isMobile}
+                  onSelect={() => setLightboxIdx(idx)}
+                />
+              ))}
+            </AutoScrollRail>
 
             {filter === 'uiux' && (
-              <div
-                className="auto-scroll-viewport auto-scroll-mask w-full overflow-hidden py-3"
-                data-paused={isPaused ? 'true' : 'false'}
-                style={{ '--scroll-duration': '42s' } as CSSProperties}
+              <AutoScrollRail
+                direction="left"
+                speed={40}
+                paused={isPaused}
+                gapPx={24}
+                className="auto-scroll-mask py-3"
               >
-                <div className="auto-scroll-track-left gap-5 sm:gap-6 px-3">
-                  {uiuxReverseLoop.map((item, idx) => {
-                    const originalIdx = UIUX_SHOWCASE.findIndex((u) => u.id === item.id);
-                    return (
-                      <UiUxTile
-                        key={`uiux-l-${item.id}-${idx}`}
-                        item={item}
-                        reducedMotion={reducedMotion}
-                        isMobile={isMobile}
-                        onSelect={() => setLightboxIdx(originalIdx >= 0 ? originalIdx : 0)}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
+                {uiuxReverse.map((item) => {
+                  const originalIdx = UIUX_SHOWCASE.findIndex((u) => u.id === item.id);
+                  return (
+                    <UiUxTile
+                      key={`uiux-l-${item.id}`}
+                      item={item}
+                      reducedMotion={reducedMotion}
+                      isMobile={isMobile}
+                      onSelect={() => setLightboxIdx(originalIdx >= 0 ? originalIdx : 0)}
+                    />
+                  );
+                })}
+              </AutoScrollRail>
             )}
           </div>
         )}
