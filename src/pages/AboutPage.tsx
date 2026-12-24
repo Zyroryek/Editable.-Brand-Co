@@ -50,18 +50,18 @@ export function AboutPage({
   )}`;
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-24 sm:pt-28 pb-20">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-18 sm:pt-28 pb-12 sm:pb-20">
       {/* Editorial Hero Header */}
-      <section className="site-container pb-10 sm:pb-14">
+      <section className="site-container pb-6 sm:pb-14">
         <motion.button
           type="button"
           initial={reducedMotion ? false : { opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           onClick={onBackHome}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mb-7 cursor-pointer group"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mb-3.5 sm:mb-7 cursor-pointer group min-h-[32px] sm:min-h-[40px]"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           <span>Back to Home</span>
         </motion.button>
 
@@ -71,16 +71,16 @@ export function AboutPage({
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl"
         >
-          <p className="apple-eyebrow text-[var(--accent)] mb-2.5">
+          <p className="apple-eyebrow text-[var(--accent)] mb-1.5 sm:mb-2.5">
             About {BRAND.name}
           </p>
           <h1
             className="apple-hero-title text-[var(--text)]"
-            style={{ fontSize: 'clamp(2.35rem, 5vw, 4.2rem)' }}
+            style={{ fontSize: 'clamp(1.65rem, 5.2vw, 4.2rem)' }}
           >
             Bringing purpose to every pixel.
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
+          <p className="mt-2.5 sm:mt-4 text-[13px] sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
             An independent creative technology studio based in {BRAND.locationShort}, built
             around direct collaboration, calm minimalism, and craft that lasts beyond trends.
           </p>
@@ -89,7 +89,7 @@ export function AboutPage({
 
       {/* Founder Spotlight Split — Gallery Portrait & Story */}
       <section className="site-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-7 items-stretch">
           {/* Founder Portrait */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 20 }}
@@ -101,10 +101,10 @@ export function AboutPage({
               disabled={reducedMotion || isMobile}
               maxTilt={2.2}
               glareOpacity={0.09}
-              className="h-full rounded-[28px]"
+              className="h-full rounded-[18px] sm:rounded-[28px]"
             >
-              <figure className="h-full apple-tile-elevated p-3 sm:p-3.5 flex flex-col gap-3">
-                <div className="relative w-full aspect-[3/4] lg:aspect-auto lg:flex-1 lg:min-h-[500px] rounded-[20px] overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border)]">
+              <figure className="h-full apple-tile-elevated p-2 sm:p-3.5 flex flex-col gap-2 sm:gap-3">
+                <div className="relative w-full aspect-[4/4.3] sm:aspect-[3/4] lg:aspect-auto lg:flex-1 lg:min-h-[500px] rounded-[13px] sm:rounded-[20px] overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border)]">
                   <ResilientImage
                     src={FOUNDER.photo}
                     alt={FOUNDER.photoAlt}
@@ -113,17 +113,17 @@ export function AboutPage({
                     className="w-full h-full object-cover object-[50%_28%]"
                     fallbackOverlay={
                       <div className="text-center px-6">
-                        <div className="w-16 h-16 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-display text-xl font-semibold text-white">
+                        <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-display text-lg sm:text-xl font-semibold text-white">
                           {FOUNDER.initials}
                         </div>
-                        <p className="font-display text-lg font-semibold text-white mt-3">
+                        <p className="font-display text-base sm:text-lg font-semibold text-white mt-3">
                           {FOUNDER.name}
                         </p>
                       </div>
                     }
                   />
                 </div>
-                <figcaption className="px-2 pb-1 flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+                <figcaption className="px-1.5 pb-0.5 sm:px-2 sm:pb-1 flex items-center justify-between gap-3 text-[10.5px] sm:text-xs text-[var(--text-muted)]">
                   <span className="font-medium text-[var(--text)]">{FOUNDER.name}</span>
                   <span>Gallery portrait · {BRAND.founded}</span>
                 </figcaption>
@@ -136,52 +136,52 @@ export function AboutPage({
             initial={reducedMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 apple-tile-elevated p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8"
+            className="lg:col-span-7 apple-tile-elevated p-4 sm:p-10 lg:p-12 flex flex-col justify-between gap-5 sm:gap-8"
           >
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <div>
-                <p className="text-xs font-semibold text-[var(--accent)] mb-2">
+                <p className="text-[11px] sm:text-xs font-semibold text-[var(--accent)] mb-1.5 sm:mb-2">
                   Meet the Founder
                 </p>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.032em] text-[var(--text)] leading-[1.08]">
+                <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.032em] text-[var(--text)] leading-[1.08]">
                   {FOUNDER.name}
                 </h2>
-                <p className="mt-2 text-sm text-[var(--text-muted)]">
+                <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[var(--text-muted)]">
                   {FOUNDER.role} · {FOUNDER.discipline}
                 </p>
               </div>
 
-              <div className="space-y-4 text-[15px] sm:text-base text-[var(--text)] leading-[1.7] max-w-[62ch]">
+              <div className="space-y-3 sm:space-y-4 text-[13.5px] sm:text-base text-[var(--text)] leading-[1.6] sm:leading-[1.7] max-w-[62ch]">
                 {FOUNDER.bio.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
-              <blockquote className="pt-6 border-t border-[var(--border)]">
-                <p className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.024em] text-[var(--text)] leading-[1.3]">
+              <blockquote className="pt-4 sm:pt-6 border-t border-[var(--border)]">
+                <p className="font-display text-[17px] sm:text-2xl font-semibold tracking-[-0.024em] text-[var(--text)] leading-[1.3]">
                   &ldquo;{FOUNDER.quote}&rdquo;
                 </p>
-                <footer className="mt-3 text-xs text-[var(--text-muted)]">
+                <footer className="mt-2 sm:mt-3 text-[11px] sm:text-xs text-[var(--text-muted)]">
                   {FOUNDER.name} · {FOUNDER.location}
                 </footer>
               </blockquote>
             </div>
 
-            <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-3">
+            <div className="pt-4 sm:pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="apple-btn-primary"
+                className="apple-btn-primary w-full sm:w-auto"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Message on WhatsApp</span>
               </a>
               <a
                 href={`mailto:${BRAND.email}`}
-                className="apple-btn-secondary"
+                className="apple-btn-secondary w-full sm:w-auto"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Email Studio</span>
               </a>
               <a
@@ -189,18 +189,18 @@ export function AboutPage({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Editable Creative Studio on LinkedIn"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                className="inline-flex items-center justify-center sm:justify-start gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors min-h-[38px] sm:min-h-[44px]"
               >
-                <Linkedin className="w-4 h-4" />
+                <Linkedin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>LinkedIn</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               </a>
             </div>
           </motion.div>
         </div>
 
         {/* Studio Facts Row */}
-        <div className="mt-5 sm:mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 items-stretch">
+        <div className="mt-3.5 sm:mt-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5 items-stretch">
           {STUDIO_FACTS.map((fact, idx) => (
             <motion.div
               key={fact.label}
@@ -209,16 +209,16 @@ export function AboutPage({
               whileHover={reducedMotion ? undefined : { y: -3 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.42, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="apple-tile-elevated p-5 sm:p-7 flex flex-col justify-between gap-4"
+              className="apple-tile-elevated p-3.5 sm:p-7 flex flex-col justify-between gap-2.5 sm:gap-4"
             >
-              <span className="font-display text-3xl sm:text-4xl font-semibold tracking-[-0.04em] apple-dark-ink-gradient tabular-nums">
+              <span className="font-display text-xl sm:text-4xl font-semibold tracking-[-0.04em] apple-dark-ink-gradient tabular-nums">
                 {fact.value}
               </span>
               <div>
-                <p className="font-display text-sm sm:text-base font-semibold text-[var(--text)]">
+                <p className="font-display text-[13px] sm:text-base font-semibold text-[var(--text)]">
                   {fact.label}
                 </p>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5">{fact.detail}</p>
+                <p className="text-[10.5px] sm:text-xs text-[var(--text-muted)] mt-0.5 leading-snug">{fact.detail}</p>
               </div>
             </motion.div>
           ))}
@@ -226,31 +226,31 @@ export function AboutPage({
       </section>
 
       {/* About the Studio & Principles */}
-      <section className="site-container mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-[var(--border)]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <section className="site-container mt-10 sm:mt-24 pt-9 sm:pt-20 border-t border-[var(--border)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-14 items-start">
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 space-y-5"
+            className="lg:col-span-5 space-y-3.5 sm:space-y-5"
           >
             <p className="apple-eyebrow text-[var(--text-muted)]">The Studio</p>
             <h2 className="apple-section-title text-[var(--text)]">
               Design and engineering under one roof.
             </h2>
-            <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-[1.7]">
+            <p className="text-[13.5px] sm:text-base text-[var(--text-muted)] leading-[1.6] sm:leading-[1.7]">
               {BRAND.name} partners with founders, retail businesses, educators, and software
               teams to turn clear ideas into polished digital work—without layers of account
               management or unnecessary complexity.
             </p>
-            <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-[1.7]">
+            <p className="text-[13.5px] sm:text-base text-[var(--text-muted)] leading-[1.6] sm:leading-[1.7]">
               From interface systems and responsive websites to commercial video edits and
               custom web applications, every release is tailored to the client&apos;s exact goals
               and delivered with complete IP ownership.
             </p>
 
-            <div className="pt-3 text-xs text-[var(--text-muted)]">
+            <div className="pt-2 sm:pt-3 text-[11px] sm:text-xs text-[var(--text-muted)]">
               <span className="font-semibold text-[var(--text)]">Built for: </span>
               {TARGET_AUDIENCE.join(' · ')}
             </div>
@@ -264,16 +264,16 @@ export function AboutPage({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.42, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="py-6 sm:py-7 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8"
+                className="py-4 sm:py-7 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-8"
               >
-                <span className="font-mono text-xs text-[var(--text-muted)] tabular-nums shrink-0 w-8">
+                <span className="font-mono text-[10.5px] sm:text-xs text-[var(--text-muted)] tabular-nums shrink-0 w-8">
                   {pillar.number}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-display text-lg sm:text-xl font-semibold text-[var(--text)] tracking-[-0.02em]">
+                  <h3 className="font-display text-[15.5px] sm:text-xl font-semibold text-[var(--text)] tracking-[-0.02em]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-1.5 text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+                  <p className="mt-1 sm:mt-1.5 text-[12.5px] sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
                     {pillar.subline}
                   </p>
                 </div>
@@ -284,26 +284,26 @@ export function AboutPage({
       </section>
 
       {/* Studio Team Roster */}
-      <section className="site-container mt-16 sm:mt-24 pt-14 sm:pt-20 border-t border-[var(--border)]">
+      <section className="site-container mt-10 sm:mt-24 pt-9 sm:pt-20 border-t border-[var(--border)]">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-9"
         >
           <div>
-            <p className="apple-eyebrow text-[var(--text-muted)] mb-2">Studio Team</p>
+            <p className="apple-eyebrow text-[var(--text-muted)] mb-1.5 sm:mb-2">Studio Team</p>
             <h2 className="apple-section-title text-[var(--text)]">
               The people behind the craft.
             </h2>
           </div>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-xs sm:text-sm text-[var(--text-muted)]">
             Small, focused, and hands-on.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
           {TEAM_MEMBERS.map((member, idx) => (
             <motion.article
               key={member.name}
@@ -312,19 +312,19 @@ export function AboutPage({
               whileHover={reducedMotion ? undefined : { y: -4 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.42, delay: idx * 0.045, ease: [0.16, 1, 0.3, 1] }}
-              className="apple-tile-elevated p-5 sm:p-6 flex items-center gap-4 h-full"
+              className="apple-tile-elevated p-3 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 sm:gap-4 h-full"
             >
               <div
                 aria-hidden="true"
-                className="w-12 h-12 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-[#F5F5F7] dark:text-[#1D1D1F] flex items-center justify-center font-display font-semibold text-sm tracking-[-0.02em] shrink-0"
+                className="w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#1D1D1F] dark:bg-[#F5F5F7] text-[#F5F5F7] dark:text-[#1D1D1F] flex items-center justify-center font-display font-semibold text-xs sm:text-sm tracking-[-0.02em] shrink-0"
               >
                 {member.initials}
               </div>
               <div className="min-w-0">
-                <h3 className="font-display text-base font-semibold text-[var(--text)] truncate">
+                <h3 className="font-display text-[13px] sm:text-base font-semibold text-[var(--text)] truncate">
                   {member.name}
                 </h3>
-                <p className="text-xs text-[var(--text-muted)] mt-0.5 truncate">
+                <p className="text-[10.5px] sm:text-xs text-[var(--text-muted)] mt-0.5 truncate">
                   {member.label}
                 </p>
               </div>
@@ -334,33 +334,33 @@ export function AboutPage({
       </section>
 
       {/* Quiet Closing CTA Tile */}
-      <section className="site-container mt-16 sm:mt-24">
-        <div className="apple-pro-tile p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 text-white">
+      <section className="site-container mt-10 sm:mt-24">
+        <div className="apple-pro-tile p-4 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
           <div className="max-w-xl">
-            <p className="apple-eyebrow text-[#2997FF] mb-2">Start a Conversation</p>
+            <p className="apple-eyebrow text-[#2997FF] mb-1.5 sm:mb-2">Start a Conversation</p>
             <h2 className="apple-section-title apple-titanium-text">
               Work directly with our studio.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#A1A1A6]">
+            <p className="mt-2 sm:mt-3 text-[12.5px] sm:text-base text-[#A1A1A6]">
               Explore our shipped releases or send your project brief for a custom quote within 1 business day.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0">
             <button
               type="button"
               onClick={onOpenWorks}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-sm font-medium px-6 min-h-[46px] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[13px] sm:text-sm font-medium px-4 sm:px-6 min-h-[40px] sm:min-h-[46px] transition-colors cursor-pointer w-full sm:w-auto"
             >
               <span>Explore Works</span>
             </button>
             <button
               type="button"
               onClick={() => onStartProject('Website Development')}
-              className="apple-btn-primary cursor-pointer"
+              className="apple-btn-primary cursor-pointer w-full sm:w-auto"
             >
               <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </button>
           </div>
         </div>

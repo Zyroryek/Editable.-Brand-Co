@@ -124,7 +124,7 @@ export function KineticHeadline({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         className={`select-none cursor-default ${className}`}
-        style={{ fontSize: 'clamp(2.65rem, 5.2vw, 4.35rem)' }}
+        style={{ fontSize: 'clamp(1.8rem, 6.2vw, 4.35rem)' }}
       >
       <span aria-hidden="true" className="inline">
         {words.map((wordGroup, wIdx) => (

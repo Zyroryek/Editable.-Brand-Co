@@ -115,9 +115,9 @@ function HeroCoverCard({
       type="button"
       data-scroll-card
       onClick={onOpen}
-      className="group w-full text-left apple-tile-elevated p-2.5 cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5"
+      className="group w-full text-left apple-tile-elevated p-1.5 sm:p-2.5 cursor-pointer transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5"
     >
-      <div className="relative aspect-[4/3] w-full rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#F5F4F0] dark:bg-[#1B1B1F]">
+      <div className="relative aspect-[4/3] w-full rounded-[12px] sm:rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#F5F4F0] dark:bg-[#1B1B1F]">
         <ResilientImage
           src={tile.imageSrc}
           alt={tile.imageAlt}
@@ -125,22 +125,22 @@ function HeroCoverCard({
           containerClassName="w-full h-full"
           className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           fallbackOverlay={
-            <span className="font-display text-sm font-semibold text-[var(--text)] px-3 text-center">
+            <span className="font-display text-xs sm:text-sm font-semibold text-[var(--text)] px-2 sm:px-3 text-center">
               {tile.title}
             </span>
           }
         />
       </div>
-      <div className="px-1.5 pt-2.5 pb-1 flex items-center justify-between gap-2">
+      <div className="px-1 sm:px-1.5 pt-2 sm:pt-2.5 pb-0.5 sm:pb-1 flex items-center justify-between gap-1.5 sm:gap-2">
         <div className="min-w-0">
-          <p className="font-display text-[13px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
+          <p className="font-display text-[11px] sm:text-[13px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
             {tile.title}
           </p>
-          <p className="text-[11px] text-[var(--text-muted)] truncate">
+          <p className="text-[9.5px] sm:text-[11px] text-[var(--text-muted)] truncate">
             {tile.meta}
           </p>
         </div>
-        <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[var(--text-muted)] group-hover:text-[var(--accent)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </div>
     </button>
   );
@@ -160,7 +160,7 @@ export function HeroSection({
   return (
     <section
       id="hero"
-      className="relative w-full min-h-[92svh] flex items-center bg-[var(--bg)] text-[var(--text)] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-24 lg:pb-14 overflow-hidden border-b border-[var(--border)]"
+      className="relative w-full min-h-[auto] lg:min-h-[92svh] flex items-center bg-[var(--bg)] text-[var(--text)] pt-16 pb-7 sm:pt-28 sm:pb-14 lg:pt-24 lg:pb-14 overflow-hidden border-b border-[var(--border)]"
     >
       {/* Subtle Architectural Radial Glow */}
       <div
@@ -181,7 +181,7 @@ export function HeroSection({
                 initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="apple-eyebrow text-[var(--accent)] mb-4"
+                className="apple-eyebrow text-[var(--accent)] mb-2 sm:mb-4"
               >
                 {BRAND.name} · {BRAND.locationShort}
               </motion.p>
@@ -190,14 +190,14 @@ export function HeroSection({
                 text={BRAND.tagline}
                 accentWord="Pixels"
                 reducedMotion={reducedMotion}
-                className="font-display font-semibold tracking-[-0.045em] leading-[1.06] text-[var(--text)]"
+                className="font-display font-semibold tracking-[-0.04em] leading-[1.06] text-[var(--text)]"
               />
 
               <motion.p
                 initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-5 text-[15px] sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-md"
+                className="mt-3 sm:mt-5 text-[13px] sm:text-lg text-[var(--text-muted)] leading-[1.52] max-w-md"
               >
                 Design-led creative technology studio crafting UI/UX design, websites,
                 video editing, and custom software built for real business growth.
@@ -207,15 +207,15 @@ export function HeroSection({
                 initial={reducedMotion ? false : { opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto"
+                className="mt-4 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-3 w-full sm:w-auto"
               >
                 <button
                   type="button"
                   onClick={onStartProject}
-                  className="apple-btn-primary cursor-pointer flex-1 sm:flex-initial"
+                  className="apple-btn-primary cursor-pointer w-full sm:w-auto"
                 >
                   <span>Enquire Now</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
 
                 <a
@@ -224,10 +224,10 @@ export function HeroSection({
                     e.preventDefault();
                     onOpenWorks();
                   }}
-                  className="apple-btn-secondary flex-1 sm:flex-initial"
+                  className="apple-btn-secondary w-full sm:w-auto"
                 >
                   <span>Explore Works</span>
-                  <ChevronRight className="w-4 h-4 shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </a>
               </motion.div>
 
@@ -236,24 +236,24 @@ export function HeroSection({
                 initial={reducedMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-8 sm:mt-10 pt-6 border-t border-[var(--border)] w-full flex flex-wrap items-center justify-between gap-4"
+                className="mt-5 sm:mt-10 pt-3.5 sm:pt-6 border-t border-[var(--border)] w-full flex items-center justify-between gap-2.5"
               >
-                <p className="text-xs text-[var(--text-muted)] tabular-nums">
+                <p className="text-[10.5px] sm:text-xs text-[var(--text-muted)] tabular-nums leading-snug">
                   10+ Happy Customers · 100% IP Handover · Est. 2025
                 </p>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setIsPaused((prev) => !prev)}
                     aria-label={isPaused ? 'Resume showcase auto-scroll' : 'Pause showcase auto-scroll'}
                     title={isPaused ? 'Play showcase scroll' : 'Pause showcase scroll'}
-                    className="w-9 h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     {isPaused ? (
-                      <Play className="w-3.5 h-3.5 ml-0.5" />
+                      <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 ml-0.5" />
                     ) : (
-                      <Pause className="w-3.5 h-3.5" />
+                      <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     )}
                   </button>
 
@@ -262,9 +262,9 @@ export function HeroSection({
                     onClick={() => smoothScrollTo('#customers')}
                     aria-label="Scroll down to explore"
                     title="Scroll down"
-                    className="w-9 h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] flex items-center justify-center transition-colors cursor-pointer"
                   >
-                    <ArrowDown className="w-3.5 h-3.5" />
+                    <ArrowDown className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </button>
                 </div>
               </motion.div>
@@ -312,16 +312,16 @@ export function HeroSection({
         </div>
 
         {/* Mobile & Tablet Horizontal Auto-Scrolling Showcase Strip */}
-        <div className="lg:hidden mt-10">
+        <div className="lg:hidden mt-6 sm:mt-10">
           <AutoScrollRail
             direction="left"
-            speed={42}
+            speed={38}
             paused={isPaused}
-            gapPx={14}
-            className="auto-scroll-mask py-2"
+            gapPx={10}
+            className="auto-scroll-mask py-1.5"
           >
             {MOBILE_SHOWCASE_TILES.map((tile) => (
-              <div key={tile.key} className="w-[240px] sm:w-[280px] shrink-0">
+              <div key={tile.key} className="w-[172px] sm:w-[276px] shrink-0">
                 <HeroCoverCard
                   tile={tile}
                   onOpen={() => onOpenWorks({ kind: tile.kind, id: tile.id })}

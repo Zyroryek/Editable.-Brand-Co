@@ -130,12 +130,12 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
   };
 
   const inputBase =
-    'w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-base sm:text-[15px] text-white placeholder:text-white/35 transition-all duration-200 focus:border-[#2997FF] focus:bg-white/[0.07] focus:ring-3 focus:ring-[#2997FF]/25 focus:outline-none min-h-[48px]';
+    'w-full rounded-lg sm:rounded-xl border border-white/15 bg-white/[0.04] px-3 sm:px-4 py-2 sm:py-3 text-[13px] sm:text-[15px] text-white placeholder:text-white/35 transition-all duration-200 focus:border-[#2997FF] focus:bg-white/[0.07] focus:ring-3 focus:ring-[#2997FF]/25 focus:outline-none min-h-[40px] sm:min-h-[48px]';
 
   return (
     <section
       id="contact"
-      className="relative bg-[#000000] text-[#F5F5F7] py-20 sm:py-28 lg:py-36 overflow-hidden border-t border-white/10"
+      className="relative bg-[#000000] text-[#F5F5F7] py-11 sm:py-28 lg:py-36 overflow-hidden border-t border-white/10"
     >
       {/* Subtle Apple Keynote Crown Ambient Glow */}
       <div
@@ -149,60 +149,60 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
 
       <div className="site-container relative z-10">
         {/* Prominent Centered Enquiry Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <p className="apple-eyebrow text-[#F37021] mb-3">Project Enquiry &amp; Custom Pricing</p>
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-16">
+          <p className="apple-eyebrow text-[#F37021] mb-2 sm:mb-3">Project Enquiry &amp; Custom Pricing</p>
           <h2 className="apple-hero-title apple-titanium-text">
             Ask for a custom quote.
           </h2>
-          <p className="mt-4 text-base sm:text-xl text-[#A1A1A6] tracking-[-0.012em]">
+          <p className="mt-2.5 sm:mt-4 text-[13px] sm:text-xl text-[#A1A1A6] tracking-[-0.012em]">
             Select your service, share your goals, and get tailored pricing within 1 business day.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-6 items-stretch">
           {/* Left Flagship Direct Studio Consultation Tile */}
-          <div className="lg:col-span-5 apple-pro-tile p-7 sm:p-9 flex flex-col justify-between gap-8">
-            <div className="space-y-6">
+          <div className="lg:col-span-5 apple-pro-tile p-4 sm:p-9 flex flex-col justify-between gap-5 sm:gap-8">
+            <div className="space-y-4 sm:space-y-6">
               <div>
-                <p className="text-xs font-semibold text-[#2997FF]">Direct Studio Line</p>
-                <h3 className="font-display text-2xl sm:text-[28px] font-semibold tracking-[-0.028em] text-white mt-1.5 leading-tight">
+                <p className="text-[11px] sm:text-xs font-semibold text-[#2997FF]">Direct Studio Line</p>
+                <h3 className="font-display text-xl sm:text-[28px] font-semibold tracking-[-0.028em] text-white mt-1 sm:mt-1.5 leading-tight">
                   Talk directly with our team.
                 </h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-2.5 sm:space-y-4">
                 <a
                   href={`https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(
                     'Hello Editable Creative Studio, I would like to enquire about your services and pricing.'
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#0071E3] hover:bg-[#0077ED] text-white transition-colors"
+                  className="group flex items-center justify-between gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0071E3] hover:bg-[#0077ED] text-white transition-colors"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-                      <MessageSquare className="w-4 h-4" />
+                  <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                      <MessageSquare className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </span>
                     <div className="min-w-0">
-                      <span className="block text-[11px] text-white/80">Instant WhatsApp Enquiry</span>
-                      <span className="block font-display text-base sm:text-lg font-semibold tabular-nums truncate">
+                      <span className="block text-[10px] sm:text-[11px] text-white/80">Instant WhatsApp Enquiry</span>
+                      <span className="block font-display text-[14.5px] sm:text-lg font-semibold tabular-nums truncate">
                         {BRAND.phoneDisplay}
                       </span>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <a
                   href={BRAND.phoneHref}
-                  className="group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                  className="group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
                 >
-                  <span className="w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
+                  <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0">
+                    <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-xs text-[#8E8E93]">Primary Phone Call</span>
-                    <span className="block text-[15px] font-medium text-white tabular-nums">
+                    <span className="block text-[10.5px] sm:text-xs text-[#8E8E93]">Primary Phone Call</span>
+                    <span className="block text-[13.5px] sm:text-[15px] font-medium text-white tabular-nums">
                       {BRAND.phoneDisplay}
                     </span>
                   </div>
@@ -210,14 +210,14 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
 
                 <a
                   href={BRAND.secondaryPhoneHref}
-                  className="group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                  className="group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
                 >
-                  <span className="w-10 h-10 rounded-full bg-white/10 text-white/80 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
+                  <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 text-white/80 flex items-center justify-center shrink-0">
+                    <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-xs text-[#8E8E93]">Secondary Phone Call</span>
-                    <span className="block text-[15px] font-medium text-white/90 tabular-nums">
+                    <span className="block text-[10.5px] sm:text-xs text-[#8E8E93]">Secondary Phone Call</span>
+                    <span className="block text-[13.5px] sm:text-[15px] font-medium text-white/90 tabular-nums">
                       {BRAND.secondaryPhoneDisplay}
                     </span>
                   </div>
@@ -225,38 +225,38 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
 
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="group flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                  className="group flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
                 >
-                  <span className="w-10 h-10 rounded-full bg-white/10 text-white/80 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4" />
+                  <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 text-white/80 flex items-center justify-center shrink-0">
+                    <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-xs text-[#8E8E93]">Email Enquiry</span>
-                    <span className="block text-[14px] font-medium text-white/90 truncate">
+                    <span className="block text-[10.5px] sm:text-xs text-[#8E8E93]">Email Enquiry</span>
+                    <span className="block text-[12.5px] sm:text-[14px] font-medium text-white/90 truncate">
                       {BRAND.email}
                     </span>
                   </div>
                 </a>
 
-                <div className="flex items-center gap-3.5 px-3.5 py-2">
-                  <span className="w-10 h-10 rounded-full bg-white/[0.06] text-white/80 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
+                <div className="flex items-center gap-2.5 sm:gap-3.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2">
+                  <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] text-white/80 flex items-center justify-center shrink-0">
+                    <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-xs text-[#8E8E93]">Studio Location</span>
-                    <span className="block text-sm font-medium text-white">
+                    <span className="block text-[10.5px] sm:text-xs text-[#8E8E93]">Studio Location</span>
+                    <span className="block text-[12.5px] sm:text-sm font-medium text-white">
                       {BRAND.locationShort}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3.5 px-3.5 py-2">
-                  <span className="w-10 h-10 rounded-full bg-white/[0.06] text-white/80 flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
+                <div className="flex items-center gap-2.5 sm:gap-3.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2">
+                  <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/[0.06] text-white/80 flex items-center justify-center shrink-0">
+                    <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block text-xs text-[#8E8E93]">Pricing Turnaround</span>
-                    <span className="block text-sm font-medium text-white">
+                    <span className="block text-[10.5px] sm:text-xs text-[#8E8E93]">Pricing Turnaround</span>
+                    <span className="block text-[12.5px] sm:text-sm font-medium text-white">
                       {BRAND.responseNote}
                     </span>
                   </div>
@@ -264,14 +264,14 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
               </div>
             </div>
 
-            <div className="pt-5 border-t border-white/10 flex items-center justify-between text-xs text-[#8E8E93]">
+            <div className="pt-3.5 sm:pt-5 border-t border-white/10 flex items-center justify-between text-[11px] sm:text-xs text-[#8E8E93]">
               <span>10+ Happy Customers</span>
               <span>India &amp; Global</span>
             </div>
           </div>
 
           {/* Right Flagship Interactive Enquiry Form Tile */}
-          <div className="lg:col-span-7 apple-pro-tile p-7 sm:p-9 lg:p-10">
+          <div className="lg:col-span-7 apple-pro-tile p-4 sm:p-9 lg:p-10">
             {submittedLinks ? (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -324,13 +324,13 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-5">
                 {/* Interactive 4-Service Quick Selector Tiles */}
                 <div>
-                  <span className="block text-xs font-medium text-[#A1A1A6] mb-2.5">
+                  <span className="block text-[11px] sm:text-xs font-medium text-[#A1A1A6] mb-2 sm:mb-2.5">
                     Select Service for Pricing *
                   </span>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                     {SERVICES.map((srv) => {
                       const active = form.service === srv.title;
                       return (
@@ -341,28 +341,28 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                             setForm({ ...form, service: srv.title });
                             if (errors.service) setErrors({ ...errors, service: undefined });
                           }}
-                          className={`px-4 py-3 rounded-xl border text-left transition-all flex items-center justify-between gap-2 min-h-[46px] ${
+                          className={`px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl border text-left transition-all flex items-center justify-between gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[46px] ${
                             active
                               ? 'bg-white text-[#111113] border-white font-semibold'
                               : 'bg-white/[0.03] text-white/85 border-white/12 hover:bg-white/[0.08] hover:border-white/25'
                           }`}
                         >
-                          <span className="text-sm truncate">{srv.title}</span>
-                          {active && <Check className="w-4 h-4 text-[#0071E3] shrink-0" />}
+                          <span className="text-[11.5px] sm:text-sm leading-tight sm:leading-snug">{srv.title}</span>
+                          {active && <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0071E3] shrink-0" />}
                         </button>
                       );
                     })}
                   </div>
 
                   {/* Secondary Topic Selector (Internship / Multiple Services) */}
-                  <div className="mt-2.5">
+                  <div className="mt-2 sm:mt-2.5">
                     <select
                       id="contact-service"
                       name="service"
                       aria-label="Other enquiry topic"
                       value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
-                      className={`${inputBase} text-sm`}
+                      className={`${inputBase} text-[12.5px] sm:text-sm`}
                     >
                       {CONTACT_SERVICES_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-[#141416] text-white">
@@ -373,11 +373,11 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-medium text-[#A1A1A6] mb-1.5"
+                      className="block text-[11px] sm:text-xs font-medium text-[#A1A1A6] mb-1 sm:mb-1.5"
                     >
                       Your Name *
                     </label>
@@ -404,7 +404,7 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-medium text-[#A1A1A6] mb-1.5"
+                      className="block text-[11px] sm:text-xs font-medium text-[#A1A1A6] mb-1 sm:mb-1.5"
                     >
                       Email Address *
                     </label>
@@ -424,7 +424,7 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                       className={inputBase}
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs text-[#FF7A2F]">{errors.email}</p>
+                      <p className="mt-1 text-[11px] sm:text-xs text-[#FF7A2F]">{errors.email}</p>
                     )}
                   </div>
                 </div>
@@ -432,7 +432,7 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="block text-xs font-medium text-[#A1A1A6] mb-1.5"
+                    className="block text-[11px] sm:text-xs font-medium text-[#A1A1A6] mb-1 sm:mb-1.5"
                   >
                     Phone / WhatsApp (Optional)
                   </label>
@@ -451,14 +451,14 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                     className={inputBase}
                   />
                   {errors.phone && (
-                    <p className="mt-1 text-xs text-[#FF7A2F]">{errors.phone}</p>
+                    <p className="mt-1 text-[11px] sm:text-xs text-[#FF7A2F]">{errors.phone}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-medium text-[#A1A1A6] mb-1.5"
+                    className="block text-[11px] sm:text-xs font-medium text-[#A1A1A6] mb-1 sm:mb-1.5"
                   >
                     Project Requirement *
                   </label>
@@ -474,23 +474,23 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                       if (errors.message) setErrors({ ...errors, message: undefined });
                     }}
                     aria-invalid={Boolean(errors.message)}
-                    className={`${inputBase} resize-y min-h-[104px]`}
+                    className={`${inputBase} resize-y min-h-[84px] sm:min-h-[104px]`}
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs text-[#FF7A2F]">{errors.message}</p>
+                    <p className="mt-1 text-[11px] sm:text-xs text-[#FF7A2F]">{errors.message}</p>
                   )}
                 </div>
 
-                <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                   <button
                     type="submit"
                     disabled={submitting}
                     className="apple-btn-primary w-full sm:w-auto disabled:opacity-60"
                   >
                     <span>{submitting ? 'Preparing quote...' : 'Request Pricing via WhatsApp'}</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   </button>
-                  <p className="text-xs text-[#8E8E93]">
+                  <p className="text-[11px] sm:text-xs text-[#8E8E93] text-center sm:text-left">
                     Includes instant Email fallback
                   </p>
                 </div>

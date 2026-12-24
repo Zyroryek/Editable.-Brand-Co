@@ -13,18 +13,18 @@ interface FooterSectionProps {
 export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionProps) {
   return (
     <footer className="relative bg-[var(--bg-subtle)] border-t border-[var(--border)] text-[var(--text-muted)]">
-      <div className="site-container pt-10 pb-10">
+      <div className="site-container pt-7 pb-7 sm:pt-10 sm:pb-10">
         {/* Clean Brand Header */}
-        <div className="pb-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <BrandLogo className="h-[20px] w-auto" />
-          <p className="text-xs text-[var(--text-muted)]">{BRAND.tagline}</p>
+        <div className="pb-4 sm:pb-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+          <BrandLogo className="h-[17px] sm:h-[20px] w-auto" />
+          <p className="text-[11px] sm:text-xs text-[var(--text-muted)]">{BRAND.tagline}</p>
         </div>
 
         {/* 4-Column Directory */}
-        <div className="py-8 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-8 sm:gap-8 text-xs">
+        <div className="py-6 sm:py-8 grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-6 sm:gap-8 text-[11px] sm:text-xs">
           <div className="min-w-0">
-            <h3 className="font-semibold text-[var(--text)] mb-3">Studio</h3>
-            <ul className="space-y-2">
+            <h3 className="font-semibold text-[var(--text)] mb-2 sm:mb-3">Studio</h3>
+            <ul className="space-y-1.5 sm:space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
@@ -33,7 +33,7 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
                       e.preventDefault();
                       onNavigatePage(link.page, link.href);
                     }}
-                    className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                    className="inline-block py-0.5 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -43,8 +43,8 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
           </div>
 
           <div className="min-w-0">
-            <h3 className="font-semibold text-[var(--text)] mb-3">Services</h3>
-            <ul className="space-y-2">
+            <h3 className="font-semibold text-[var(--text)] mb-2 sm:mb-3">Services</h3>
+            <ul className="space-y-1.5 sm:space-y-2">
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <a
@@ -53,7 +53,7 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
                       e.preventDefault();
                       onNavigatePage('services');
                     }}
-                    className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                    className="inline-block py-0.5 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >
                     {srv.title}
                   </a>
@@ -62,9 +62,9 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
             </ul>
           </div>
 
-          <div className="min-w-0">
-            <h3 className="font-semibold text-[var(--text)] mb-3">Work</h3>
-            <ul className="space-y-2">
+          <div className="col-span-2 sm:col-span-1 min-w-0 pt-3 sm:pt-0 border-t border-[var(--border)] sm:border-t-0">
+            <h3 className="font-semibold text-[var(--text)] mb-2 sm:mb-3">Work</h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-5 gap-y-1.5 sm:gap-y-2">
               <li>
                 <a
                   href="#/works"
@@ -72,7 +72,7 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
                     e.preventDefault();
                     onNavigatePage('works');
                   }}
-                  className="inline-block py-0.5 font-medium text-[var(--accent)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-0.5 sm:py-1 font-medium text-[var(--accent)] hover:underline underline-offset-2 transition-colors"
                 >
                   All Works &amp; UI/UX
                 </a>
@@ -83,7 +83,7 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                    className="inline-block py-0.5 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >
                     {project.name}
                   </a>
@@ -92,9 +92,9 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
             </ul>
           </div>
 
-          <div className="min-w-0">
-            <h3 className="font-semibold text-[var(--text)] mb-3">Enquiry</h3>
-            <ul className="space-y-2">
+          <div className="col-span-2 sm:col-span-1 min-w-0 pt-3 sm:pt-0 border-t border-[var(--border)] sm:border-t-0">
+            <h3 className="font-semibold text-[var(--text)] mb-2 sm:mb-3">Enquiry</h3>
+            <ul className="space-y-1.5 sm:space-y-2">
               <li>
                 <a
                   href={`https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(
@@ -102,33 +102,33 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-0.5 font-medium text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-1 font-medium text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                 >
                   WhatsApp Enquiry
                 </a>
               </li>
               <li>
-                <a
-                  href={BRAND.phoneHref}
-                  className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors tabular-nums"
-                >
-                  {BRAND.phoneDisplay}
-                  <span className="block text-[10px] opacity-65">Primary</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={BRAND.secondaryPhoneHref}
-                  className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors tabular-nums"
-                >
-                  {BRAND.secondaryPhoneDisplay}
-                  <span className="block text-[10px] opacity-65">Secondary</span>
-                </a>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 sm:flex-col sm:gap-y-2">
+                  <a
+                    href={BRAND.phoneHref}
+                    className="inline-block py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors tabular-nums"
+                  >
+                    {BRAND.phoneDisplay}
+                    <span className="block text-[10px] opacity-65">Primary</span>
+                  </a>
+                  <a
+                    href={BRAND.secondaryPhoneHref}
+                    className="inline-block py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors tabular-nums"
+                  >
+                    {BRAND.secondaryPhoneDisplay}
+                    <span className="block text-[10px] opacity-65">Secondary</span>
+                  </a>
+                </div>
               </li>
               <li>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="inline-block py-0.5 break-all sm:break-normal hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-1 break-words hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                 >
                   {BRAND.email}
                 </a>
@@ -138,26 +138,24 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
                   href={BRAND.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-0.5 break-all sm:break-normal hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                 >
                   editablecompany.co.in
                 </a>
               </li>
-              <li>
+              <li className="flex items-center gap-5">
                 <a
                   href={BRAND.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                 >
                   LinkedIn
                 </a>
-              </li>
-              <li>
                 <button
                   type="button"
                   onClick={() => smoothScrollTo(0)}
-                  className="inline-block py-0.5 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors cursor-pointer"
                 >
                   Back to top
                 </button>
@@ -167,7 +165,7 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+        <div className="pt-4 sm:pt-5 border-t border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="inline-flex items-center gap-2 font-medium text-[var(--text)]">
               <BrandIcon size={16} />

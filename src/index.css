@@ -95,8 +95,8 @@ h1, h2, h3, h4, .font-display {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
 @media (min-width: 640px) {
@@ -107,23 +107,30 @@ h1, h2, h3, h4, .font-display {
 }
 
 .apple-hero-title {
-  font-size: clamp(2.65rem, 6.4vw, 5.4rem);
-  line-height: 1.02;
-  letter-spacing: -0.044em;
+  font-size: clamp(1.75rem, 6vw, 5.4rem);
+  line-height: 1.07;
+  letter-spacing: -0.038em;
   font-weight: 600;
 }
 
 .apple-section-title {
-  font-size: clamp(1.95rem, 4.2vw, 3.35rem);
-  line-height: 1.07;
-  letter-spacing: -0.034em;
+  font-size: clamp(1.38rem, 4.2vw, 3.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   font-weight: 600;
 }
 
 .apple-eyebrow {
-  font-size: 0.8125rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
+}
+
+@media (min-width: 640px) {
+  .apple-eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: -0.01em;
+  }
 }
 
 .apple-titanium-text {
@@ -161,7 +168,7 @@ h1, h2, h3, h4, .font-display {
    ===================================================== */
 .apple-tile {
   background: var(--tile-bg);
-  border-radius: 26px;
+  border-radius: 18px;
   border: 1px solid var(--border);
   box-shadow: var(--tile-inner-glow), var(--card-shadow);
   transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
@@ -175,7 +182,7 @@ h1, h2, h3, h4, .font-display {
 
 .apple-tile-elevated {
   background: var(--tile-bg);
-  border-radius: 26px;
+  border-radius: 18px;
   border: 1px solid var(--border);
   box-shadow: var(--tile-inner-glow), var(--card-shadow);
   transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
@@ -190,7 +197,7 @@ h1, h2, h3, h4, .font-display {
 /* Apple Pro Obsidian Hardware Tile (always deep metallic dark with crown specular highlight) */
 .apple-pro-tile {
   background: radial-gradient(120% 85% at 50% 0%, #232328 0%, #111114 48%, #070709 100%);
-  border-radius: 26px;
+  border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -220,17 +227,26 @@ h1, h2, h3, h4, .font-display {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   border-radius: 9999px;
   background: #0071E3;
   color: #FFFFFF;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  padding: 0.75rem 1.55rem;
-  min-height: 46px;
+  padding: 0.56rem 1rem;
+  min-height: 40px;
   white-space: nowrap;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 20px rgba(0, 113, 227, 0.24);
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .apple-btn-primary {
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.55rem;
+    min-height: 46px;
+  }
 }
 
 .apple-btn-primary:hover {
@@ -246,17 +262,26 @@ h1, h2, h3, h4, .font-display {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
   border-radius: 9999px;
   border: 1px solid var(--border-strong);
   color: var(--text);
   background: transparent;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  padding: 0.75rem 1.55rem;
-  min-height: 46px;
+  padding: 0.56rem 1rem;
+  min-height: 40px;
   white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .apple-btn-secondary {
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    padding: 0.75rem 1.55rem;
+    min-height: 46px;
+  }
 }
 
 .apple-btn-secondary:hover {

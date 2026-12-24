@@ -49,7 +49,7 @@ export function Navbar({
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 apple-nav-bar text-[var(--text)]">
-        <div className="site-container h-14 sm:h-12 flex items-center justify-between gap-4 lg:gap-8">
+        <div className="site-container h-12 flex items-center justify-between gap-3 lg:gap-8">
           {/* Zone 1: Official Company Wordmark */}
           <a
             href="#hero"
@@ -58,10 +58,10 @@ export function Navbar({
               setMenuOpen(false);
               onNavigatePage('home', '#hero');
             }}
-            className="inline-flex items-center hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0"
+            className="inline-flex items-center hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0"
             aria-label={`${BRAND.name} — Back to top`}
           >
-            <BrandLogo className="h-[21px] sm:h-[22px] w-auto" />
+            <BrandLogo className="h-[18px] sm:h-[22px] w-auto" />
           </a>
 
           {/* Zone 2: Clean Single-Line Navigation Links */}
@@ -117,7 +117,7 @@ export function Navbar({
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light appearance' : 'Switch to dark appearance'}
               title={isDark ? 'Light appearance' : 'Dark appearance'}
-              className="w-11 h-11 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+              className="w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
             >
               {isDark ? (
                 <Sun className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
@@ -144,9 +144,9 @@ export function Navbar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="lg:hidden w-11 h-11 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors shrink-0 text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center transition-colors shrink-0 text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
             >
-              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {menuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
             </button>
           </div>
         </div>
@@ -161,7 +161,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 lg:hidden bg-[var(--bg)] pt-20 pb-10 overflow-y-auto flex flex-col justify-between"
+            className="fixed inset-0 z-40 lg:hidden bg-[var(--bg)] pt-16 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto flex flex-col justify-between"
           >
             <nav aria-label="Mobile navigation" className="site-container flex flex-col">
               {NAV_LINKS.map((link) => {
@@ -184,7 +184,7 @@ export function Navbar({
                       e.preventDefault();
                       handleNavClick(link.page, link.href);
                     }}
-                    className={`py-4 border-b border-[var(--border)] font-display text-2xl sm:text-[28px] font-semibold tracking-[-0.025em] transition-colors flex items-center justify-between ${
+                    className={`py-3 sm:py-4 border-b border-[var(--border)] font-display text-[18px] sm:text-[28px] font-semibold tracking-[-0.02em] transition-colors flex items-center justify-between min-h-[46px] ${
                       isActive
                         ? 'text-[var(--accent)]'
                         : 'text-[var(--text)] hover:text-[var(--accent)]'

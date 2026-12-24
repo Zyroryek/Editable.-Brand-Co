@@ -35,7 +35,7 @@ export function TechCraftSection() {
   return (
     <section
       id="tech-craft"
-      className="relative bg-[#000000] text-[#F5F5F7] py-16 sm:py-24 lg:py-28"
+      className="relative bg-[#000000] text-[#F5F5F7] py-11 sm:py-24 lg:py-28"
     >
       <div className="site-container">
         {/* Minimal Heading & Subheading */}
@@ -44,13 +44,13 @@ export function TechCraftSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9 sm:mb-12"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 sm:gap-4 mb-6 sm:mb-12"
         >
           <div>
-            <p className="apple-eyebrow text-[#8E8E93] mb-2">Tech &amp; Craft</p>
+            <p className="apple-eyebrow text-[#8E8E93] mb-1.5 sm:mb-2">Tech &amp; Craft</p>
             <h2 className="apple-section-title apple-titanium-text">Engineered to scale.</h2>
           </div>
-          <p className="text-sm sm:text-base text-[#A1A1A6]">
+          <p className="text-xs sm:text-base text-[#A1A1A6]">
             Modular architecture · Tokenised systems.
           </p>
         </motion.div>
@@ -61,9 +61,9 @@ export function TechCraftSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="group relative rounded-[24px] sm:rounded-[28px] overflow-hidden border border-white/10 bg-black mb-6 sm:mb-8"
+          className="group relative rounded-[16px] sm:rounded-[28px] overflow-hidden border border-white/10 bg-black mb-3.5 sm:mb-8"
         >
-          <div className="aspect-[16/9] sm:aspect-[16/6] max-h-[360px] w-full">
+          <div className="aspect-[16/8] sm:aspect-[16/6] max-h-[360px] w-full">
             <ResilientImage
               src={ASSETS.photography.darkSilicon.url}
               fallbackSrc={ASSETS.photography.darkSilicon.fallback}
@@ -76,15 +76,15 @@ export function TechCraftSection() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
           />
-          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7">
-            <p className="font-display text-base sm:text-xl font-semibold text-white tracking-[-0.02em]">
+          <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-7">
+            <p className="font-display text-sm sm:text-xl font-semibold text-white tracking-[-0.02em]">
               Figma tokens to production code.
             </p>
           </div>
         </motion.div>
 
         {/* 8 Minimal Tech Tiles */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-stretch">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
           {TECH_STACK.map((item, idx) => {
             const simpleIcon =
               item.iconKey in SIMPLE_ICONS_MAP
@@ -103,28 +103,28 @@ export function TechCraftSection() {
                 whileHover={{ y: -4, scale: 1.015 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
-                className="apple-pro-tile p-4 sm:p-6 flex flex-col justify-between gap-5 h-full"
+                className="apple-pro-tile p-3.5 sm:p-6 flex flex-col justify-between gap-3 sm:gap-5 h-full"
               >
-                <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center text-[#F5F5F7] shrink-0">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-white/[0.06] flex items-center justify-center text-[#F5F5F7] shrink-0">
                   {simpleIcon ? (
                     <svg
                       role="img"
                       aria-label={simpleIcon.title}
                       viewBox="0 0 24 24"
-                      className="w-5 h-5 fill-current"
+                      className="w-4 h-4 sm:w-5 sm:h-5 fill-current"
                     >
                       <path d={simpleIcon.path} />
                     </svg>
                   ) : LucideIcon ? (
-                    <LucideIcon className="w-5 h-5" />
+                    <LucideIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                   ) : null}
                 </div>
 
                 <div className="min-w-0">
-                  <h3 className="font-display text-[15px] sm:text-lg font-semibold text-[#F5F5F7] tracking-[-0.015em] leading-snug">
+                  <h3 className="font-display text-[13px] sm:text-lg font-semibold text-[#F5F5F7] tracking-[-0.015em] leading-snug">
                     {item.name}
                   </h3>
-                  <p className="text-xs text-[#8E8E93] mt-1 leading-snug">{item.category}</p>
+                  <p className="text-[10.5px] sm:text-xs text-[#8E8E93] mt-0.5 sm:mt-1 leading-snug">{item.category}</p>
                 </div>
               </motion.div>
             );
