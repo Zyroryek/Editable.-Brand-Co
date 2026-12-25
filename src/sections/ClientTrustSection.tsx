@@ -84,7 +84,7 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
   return (
     <section
       id="customers"
-      className="relative bg-[var(--bg-subtle)] py-11 sm:py-24 lg:py-28"
+      className="relative bg-[var(--bg-subtle)] py-14 sm:py-24 lg:py-28"
     >
       <div className="site-container">
         <motion.div
@@ -92,7 +92,7 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 sm:gap-4 mb-6 sm:mb-12"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-2 sm:gap-4 mb-7 sm:mb-12"
         >
           <div>
             <p className="apple-eyebrow text-[var(--accent-warm)] mb-1.5 sm:mb-2">Trusted Studio</p>
@@ -100,7 +100,7 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
               Built for ambitious brands.
             </h2>
           </div>
-          <p className="text-xs sm:text-base text-[var(--text-muted)]">
+          <p className="text-[13.5px] sm:text-base text-[var(--text-muted)]">
             Independent creative technology from Kanchipuram to global teams.
           </p>
         </motion.div>
@@ -114,7 +114,7 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
             whileHover={reducedMotion ? undefined : { y: -4 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 apple-pro-tile p-4 sm:p-10 lg:p-11 flex flex-col justify-between gap-5 sm:gap-10 relative overflow-hidden"
+            className="lg:col-span-6 apple-pro-tile p-5 sm:p-10 lg:p-11 flex flex-col justify-between gap-6 sm:gap-10 relative overflow-hidden"
           >
             {/* Subtle ambient studio crown glow */}
             <div
@@ -127,34 +127,34 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
             />
 
             <div className="relative z-10 flex items-center justify-between gap-3">
-              <span className="text-[11px] sm:text-xs font-semibold text-[#F37021]">Client Milestone</span>
-              <span className="font-mono text-[10.5px] sm:text-xs text-white/55">Est. {BRAND.founded}</span>
+              <span className="text-xs font-semibold text-[#F37021]">Client Milestone</span>
+              <span className="font-mono text-[11px] sm:text-xs text-white/55">Est. {BRAND.founded}</span>
             </div>
 
             <div className="relative z-10">
               <div
                 className="font-display font-semibold leading-none tracking-[-0.055em] apple-titanium-text"
-                style={{ fontSize: 'clamp(3rem, 9.5vw, 7.25rem)' }}
+                style={{ fontSize: 'clamp(3.25rem, 11vw, 7.25rem)' }}
               >
                 <AnimatedCounter target={10} suffix="+" />
               </div>
-              <h3 className="mt-1.5 sm:mt-3 font-display text-lg sm:text-3xl font-semibold tracking-[-0.028em] text-white">
+              <h3 className="mt-2 sm:mt-3 font-display text-xl sm:text-3xl font-semibold tracking-[-0.028em] text-white">
                 Happy Customers
               </h3>
-              <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-[#A1A1A6]">
+              <p className="mt-1.5 sm:mt-2 text-[13px] sm:text-sm text-[#A1A1A6] leading-relaxed">
                 Retail · Apparel · Arts &amp; Education · SaaS · Growing Startups
               </p>
             </div>
 
-            <div className="relative z-10 pt-3 sm:pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10.5px] sm:text-xs text-[#8E8E93]">Custom quotes tailored to every brief</span>
+            <div className="relative z-10 pt-3.5 sm:pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11.5px] sm:text-xs text-[#8E8E93]">Custom quotes tailored to every brief</span>
               <button
                 type="button"
                 onClick={onEnquire}
-                className="inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-[#2997FF] hover:underline underline-offset-4 py-1 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[13px] sm:text-sm font-medium text-[#2997FF] hover:underline underline-offset-4 py-1.5 cursor-pointer"
               >
                 <span>Enquire Now</span>
-                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <ArrowUpRight className="w-4 h-4" />
               </button>
             </div>
           </motion.div>
@@ -167,12 +167,12 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
               whileHover={reducedMotion ? undefined : { y: -3 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="col-span-2 apple-tile-elevated p-4 sm:p-9 flex flex-col justify-between gap-2.5 sm:gap-5"
+              className="col-span-2 apple-tile-elevated p-5 sm:p-9 flex flex-col justify-between gap-3 sm:gap-5"
             >
-              <p className="text-[11px] sm:text-xs font-semibold text-[var(--text-muted)]">Studio Manifesto</p>
+              <p className="text-xs font-semibold text-[var(--text-muted)]">Studio Manifesto</p>
               <p
                 ref={manifestoRef}
-                className="font-display text-[17px] sm:text-[28px] font-semibold tracking-[-0.025em] leading-[1.28] sm:leading-[1.2] text-[var(--text)]"
+                className="font-display text-[19px] sm:text-[28px] font-semibold tracking-[-0.025em] leading-[1.28] sm:leading-[1.2] text-[var(--text)]"
               >
                 {words.map((word, idx) => (
                   <span
@@ -193,19 +193,19 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
               whileHover={reducedMotion ? undefined : { y: -4 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="apple-tile-elevated p-3.5 sm:p-7 flex flex-col justify-between gap-3.5 sm:gap-6"
+              className="apple-tile-elevated p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6"
             >
-              <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#0071E3]/10 dark:bg-[#2997FF]/15 text-[var(--accent)] flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#0071E3]/10 dark:bg-[#2997FF]/15 text-[var(--accent)] flex items-center justify-center">
+                <ShieldCheck className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
               </span>
               <div>
-                <div className="font-display text-xl sm:text-4xl font-semibold tracking-[-0.04em] apple-dark-ink-gradient tabular-nums">
+                <div className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.04em] apple-dark-ink-gradient tabular-nums">
                   100%
                 </div>
-                <h3 className="mt-0.5 sm:mt-1 font-display text-[13px] sm:text-base font-semibold text-[var(--text)]">
+                <h3 className="mt-1 font-display text-[14px] sm:text-base font-semibold text-[var(--text)] leading-snug">
                   IP Handover
                 </h3>
-                <p className="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-[var(--text-muted)] leading-snug">
+                <p className="mt-1 text-[11.5px] sm:text-xs text-[var(--text-muted)] leading-snug">
                   Full commercial ownership per scope
                 </p>
               </div>
@@ -217,19 +217,19 @@ export function ClientTrustSection({ reducedMotion, onEnquire }: ClientTrustSect
               whileHover={reducedMotion ? undefined : { y: -4 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="apple-tile-elevated p-3.5 sm:p-7 flex flex-col justify-between gap-3.5 sm:gap-6"
+              className="apple-tile-elevated p-4 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6"
             >
-              <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#F37021]/10 dark:bg-[#FF7A2F]/15 text-[var(--accent-warm)] flex items-center justify-center">
-                <Globe2 className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#F37021]/10 dark:bg-[#FF7A2F]/15 text-[var(--accent-warm)] flex items-center justify-center">
+                <Globe2 className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
               </span>
               <div>
-                <div className="font-display text-xl sm:text-4xl font-semibold tracking-[-0.04em] apple-dark-ink-gradient">
+                <div className="font-display text-2xl sm:text-4xl font-semibold tracking-[-0.04em] apple-dark-ink-gradient">
                   Global
                 </div>
-                <h3 className="mt-0.5 sm:mt-1 font-display text-[13px] sm:text-base font-semibold text-[var(--text)]">
+                <h3 className="mt-1 font-display text-[14px] sm:text-base font-semibold text-[var(--text)] leading-snug">
                   India &amp; Worldwide
                 </h3>
-                <p className="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs text-[var(--text-muted)] leading-snug">
+                <p className="mt-1 text-[11.5px] sm:text-xs text-[var(--text-muted)] leading-snug">
                   Kanchipuram · Remote-ready
                 </p>
               </div>

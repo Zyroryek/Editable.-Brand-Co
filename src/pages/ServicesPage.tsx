@@ -119,12 +119,12 @@ function ServiceDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close service details"
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/45 hover:bg-black/70 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <X className="w-4 h-4" />
           </button>
           <div className="absolute bottom-0 inset-x-0 p-4 sm:p-8 text-white">
-            <p className="text-[10.5px] sm:text-xs text-white/75 mb-1 sm:mb-1.5">
+            <p className="text-[11.5px] sm:text-xs text-white/80 mb-1 sm:mb-1.5">
               <span className="font-mono tabular-nums mr-1.5">{service.number}</span>
               {service.eyebrow}
             </p>
@@ -208,12 +208,12 @@ function ServiceScrollTile({
   onInspect: () => void;
 }) {
   return (
-    <div className="w-[216px] sm:w-[380px] lg:w-[440px] shrink-0">
+    <div className="w-[248px] min-[400px]:w-[272px] sm:w-[380px] lg:w-[440px] shrink-0">
       <InteractiveTiltCard
         disabled={reducedMotion || isMobile}
         maxTilt={2.8}
         glareOpacity={0.14}
-        className="h-full rounded-[18px] sm:rounded-[28px]"
+        className="h-full rounded-[20px] sm:rounded-[28px]"
       >
         <article
           data-scroll-card
@@ -226,7 +226,7 @@ function ServiceScrollTile({
               onInspect();
             }
           }}
-          className="group relative isolate h-[228px] sm:h-[375px] rounded-[18px] sm:rounded-[28px] overflow-hidden border border-black/10 dark:border-white/12 bg-[#08080A] p-4 sm:p-7 flex flex-col justify-between text-left cursor-pointer shadow-[0_14px_38px_rgba(0,0,0,0.16)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.55)]"
+          className="group relative isolate h-[256px] sm:h-[375px] rounded-[20px] sm:rounded-[28px] overflow-hidden border border-black/10 dark:border-white/12 bg-[#08080A] p-4 sm:p-7 flex flex-col justify-between text-left cursor-pointer shadow-[0_14px_38px_rgba(0,0,0,0.16)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.55)]"
         >
           <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden bg-[#08080A]">
             <ResilientImage
@@ -245,11 +245,11 @@ function ServiceScrollTile({
           />
 
           <div className="flex items-center justify-between gap-2 sm:gap-3">
-            <div className="flex items-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-xs text-white/80 min-w-0">
-              <span className="font-mono text-white/60 tabular-nums shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-xs text-white/85 min-w-0">
+              <span className="font-mono text-white/65 tabular-nums shrink-0">
                 {service.number}
               </span>
-              <span aria-hidden="true" className="text-white/30">
+              <span aria-hidden="true" className="text-white/35">
                 ·
               </span>
               <span className="font-medium truncate">{service.eyebrow}</span>
@@ -257,20 +257,20 @@ function ServiceScrollTile({
 
             <span
               aria-hidden="true"
-              className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-white/20 bg-black/25 backdrop-blur-md text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-white group-hover:border-white group-hover:text-[#0A0A0C]"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/20 bg-black/30 backdrop-blur-md text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-white group-hover:border-white group-hover:text-[#0A0A0C]"
             >
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </span>
           </div>
 
           <div className="space-y-1.5 sm:space-y-2.5">
-            <h3 className="font-display text-[18px] sm:text-[28px] font-semibold tracking-[-0.028em] text-white leading-[1.1]">
+            <h3 className="font-display text-[20px] sm:text-[28px] font-semibold tracking-[-0.028em] text-white leading-[1.1]">
               {service.title}
             </h3>
-            <p className="text-[11px] sm:text-sm text-white/75 leading-snug sm:leading-relaxed line-clamp-2">
+            <p className="text-[12.5px] sm:text-sm text-white/80 leading-snug sm:leading-relaxed line-clamp-2">
               {service.subline}
             </p>
-            <div className="pt-2 sm:pt-3 border-t border-white/15 flex items-center justify-between gap-2 sm:gap-3 text-[10px] sm:text-xs text-white/65">
+            <div className="pt-2.5 sm:pt-3 border-t border-white/15 flex items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs text-white/70">
               <span className="truncate">{service.deliverables.join(' · ')}</span>
               <span className="text-white/95 font-medium whitespace-nowrap shrink-0">
                 Explore
@@ -317,38 +317,38 @@ export function ServicesPage({
   const deliverableItems = buildDeliverableItems(filteredServices);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-18 sm:pt-28 pb-12 sm:pb-20">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-[74px] sm:pt-28 pb-14 sm:pb-20">
       {/* Editorial Header */}
-      <section className="site-container pb-6 sm:pb-14">
+      <section className="site-container pb-7 sm:pb-14">
         <motion.button
           type="button"
           initial={reducedMotion ? false : { opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           onClick={onBackHome}
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mb-3.5 sm:mb-7 cursor-pointer group min-h-[32px] sm:min-h-[40px]"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mb-4 sm:mb-7 cursor-pointer group min-h-[40px]"
         >
-          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           <span>Back to Home</span>
         </motion.button>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-7">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-7">
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl"
           >
-            <p className="apple-eyebrow text-[var(--accent)] mb-1.5 sm:mb-2.5">
+            <p className="apple-eyebrow text-[var(--accent)] mb-2 sm:mb-2.5">
               Editable Creative Studio · Services
             </p>
             <h1
               className="apple-hero-title text-[var(--text)]"
-              style={{ fontSize: 'clamp(1.65rem, 5.2vw, 4.1rem)' }}
+              style={{ fontSize: 'clamp(1.8rem, 6.2vw, 4.1rem)' }}
             >
               Four crafts, tailored to you.
             </h1>
-            <p className="mt-2.5 sm:mt-4 text-[13px] sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
+            <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
               Custom UI/UX, responsive websites, commercial video editing, and bespoke software
               presented in continuous automated motion. Hover any card to pause, or click a tile
               to inspect deliverables.
@@ -360,12 +360,12 @@ export function ServicesPage({
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0"
+            className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0"
           >
             <div
               role="tablist"
               aria-label="Filter studio services"
-              className="flex w-full sm:w-auto items-center p-0.5 sm:p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] border border-[var(--border)] overflow-x-auto no-scrollbar"
+              className="flex w-full sm:w-auto items-center p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] border border-[var(--border)] overflow-x-auto no-scrollbar"
             >
               {SERVICE_FILTERS.map((tab) => {
                 const active = filter === tab.id;
@@ -376,7 +376,7 @@ export function ServicesPage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(tab.id)}
-                    className={`relative flex-1 sm:flex-initial text-center px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer min-h-[34px] sm:min-h-[38px] ${
+                    className={`relative flex-1 sm:flex-initial text-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer min-h-[38px] ${
                       active
                         ? 'text-[var(--text)]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -400,9 +400,9 @@ export function ServicesPage({
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? 'Resume automated tile scroll' : 'Pause automated tile scroll'}
-              className="self-start sm:self-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full border border-[var(--border-strong)] text-[11px] sm:text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface)] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[34px] sm:min-h-[42px]"
+              className="self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2 sm:py-2.5 rounded-full border border-[var(--border-strong)] text-xs sm:text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface)] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] sm:min-h-[42px]"
             >
-              {isPaused ? <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               <span>{isPaused ? 'Play Scroll' : 'Pause Scroll'}</span>
             </button>
           </motion.div>
@@ -473,19 +473,19 @@ export function ServicesPage({
                 type="button"
                 data-scroll-card
                 onClick={() => setActiveService(item.parent)}
-                className="group text-left w-[172px] sm:w-[270px] shrink-0 apple-tile-elevated p-3.5 sm:p-5 flex flex-col justify-between gap-4 sm:gap-7 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="group text-left w-[198px] sm:w-[270px] shrink-0 apple-tile-elevated p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-7 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 <div className="flex items-center justify-between gap-2 sm:gap-3">
-                  <span className="font-mono text-[10.5px] sm:text-xs text-[var(--text-muted)] tabular-nums">
+                  <span className="font-mono text-[11px] sm:text-xs text-[var(--text-muted)] tabular-nums">
                     {item.index}
                   </span>
-                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
                 <div>
-                  <h3 className="font-display text-[14.5px] sm:text-xl font-semibold text-[var(--text)] tracking-[-0.02em]">
+                  <h3 className="font-display text-[15.5px] sm:text-xl font-semibold text-[var(--text)] tracking-[-0.02em] leading-snug">
                     {item.label}
                   </h3>
-                  <p className="text-[10.5px] sm:text-xs text-[var(--text-muted)] mt-0.5 sm:mt-1 truncate">
+                  <p className="text-[11.5px] sm:text-xs text-[var(--text-muted)] mt-1 truncate">
                     {item.parent.title}
                   </p>
                 </div>
@@ -496,17 +496,17 @@ export function ServicesPage({
       </section>
 
       {/* Clean Scan-Friendly Services Index */}
-      <section className="site-container mt-10 sm:mt-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <section className="site-container mt-12 sm:mt-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="apple-eyebrow text-[var(--text-muted)] mb-2.5 sm:mb-4">
+            <p className="apple-eyebrow text-[var(--text-muted)] mb-3 sm:mb-4">
               Service Scope Index
             </p>
             <div className="border-t border-[var(--border)]">
               {filteredServices.map((service) => (
                 <div
                   key={service.id}
-                  className="group py-3.5 sm:py-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-[var(--bg-subtle)] px-2 -mx-2 rounded-xl transition-colors"
+                  className="group py-4 sm:py-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-[var(--bg-subtle)] px-2 -mx-2 rounded-xl transition-colors"
                 >
                   <a
                     href={service.path}
@@ -514,16 +514,16 @@ export function ServicesPage({
                       e.preventDefault();
                       onOpenServiceDetail(service.slug);
                     }}
-                    className="text-left min-w-0 flex items-baseline gap-2.5 sm:gap-4 flex-1"
+                    className="text-left min-w-0 flex items-baseline gap-3 sm:gap-4 flex-1"
                   >
-                    <span className="font-mono text-[10.5px] sm:text-xs text-[var(--text-muted)] tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] sm:text-xs text-[var(--text-muted)] tabular-nums shrink-0">
                       {service.number}
                     </span>
                     <div className="min-w-0">
-                      <p className="font-display text-[15px] sm:text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
+                      <p className="font-display text-[16px] sm:text-lg font-semibold text-[var(--text)] group-hover:text-[var(--accent)] transition-colors">
                         {service.title}
                       </p>
-                      <p className="text-[11px] sm:text-sm text-[var(--text-muted)] mt-0.5 sm:mt-1">
+                      <p className="text-[12px] sm:text-sm text-[var(--text-muted)] mt-0.5 sm:mt-1 leading-relaxed">
                         {service.deliverables.join(' · ')}
                       </p>
                     </div>
@@ -532,10 +532,10 @@ export function ServicesPage({
                   <button
                     type="button"
                     onClick={() => onSelectService(service.title)}
-                    className="self-start sm:self-center ml-7 sm:ml-0 inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-[var(--accent)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="self-start sm:self-center ml-7 sm:ml-0 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 py-1.5 cursor-pointer"
                   >
                     <span>Get quote</span>
-                    <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ))}
@@ -543,24 +543,24 @@ export function ServicesPage({
           </div>
 
           <div className="lg:col-span-5">
-            <p className="apple-eyebrow text-[var(--text-muted)] mb-2.5 sm:mb-4">
+            <p className="apple-eyebrow text-[var(--text-muted)] mb-3 sm:mb-4">
               How We Deliver
             </p>
             <div className="border-t border-[var(--border)]">
               {PROCESS_STEPS.map((step) => (
                 <div
                   key={step.number}
-                  className="py-3 sm:py-4 border-b border-[var(--border)] flex items-baseline justify-between gap-3 sm:gap-4"
+                  className="py-3.5 sm:py-4 border-b border-[var(--border)] flex flex-col min-[380px]:flex-row min-[380px]:items-baseline justify-between gap-1 min-[380px]:gap-4"
                 >
                   <div className="flex items-baseline gap-2.5 sm:gap-3.5">
-                    <span className="font-mono text-[10.5px] sm:text-xs text-[var(--text-muted)] tabular-nums">
+                    <span className="font-mono text-[11px] sm:text-xs text-[var(--text-muted)] tabular-nums">
                       {step.number}
                     </span>
-                    <span className="font-display text-[13.5px] sm:text-base font-semibold text-[var(--text)]">
+                    <span className="font-display text-[14.5px] sm:text-base font-semibold text-[var(--text)]">
                       {step.title}
                     </span>
                   </div>
-                  <span className="text-[11px] sm:text-xs text-[var(--text-muted)] text-right">
+                  <span className="text-[12px] sm:text-xs text-[var(--text-muted)] min-[380px]:text-right pl-6 min-[380px]:pl-0">
                     {step.deliverable}
                   </span>
                 </div>
@@ -571,23 +571,23 @@ export function ServicesPage({
       </section>
 
       {/* Quiet Closing CTA Tile */}
-      <section className="site-container mt-10 sm:mt-24">
-        <div className="apple-pro-tile p-4 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
+      <section className="site-container mt-12 sm:mt-24">
+        <div className="apple-pro-tile p-5 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
           <div className="max-w-xl">
             <p className="apple-eyebrow text-[#2997FF] mb-1.5 sm:mb-2">Custom Scope</p>
             <h2 className="apple-section-title apple-titanium-text">
               Combine crafts around your goals.
             </h2>
-            <p className="mt-2 sm:mt-3 text-[12.5px] sm:text-base text-[#A1A1A6]">
+            <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-[#A1A1A6] leading-relaxed">
               No rigid tiers. Tell us what you need and receive a tailored scope and quote within 1 business day.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
             <button
               type="button"
               onClick={onOpenWorks}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[13px] sm:text-sm font-medium px-4 sm:px-6 min-h-[40px] sm:min-h-[46px] transition-colors cursor-pointer w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[14px] sm:text-sm font-medium px-5 sm:px-6 min-h-[44px] sm:min-h-[46px] transition-colors cursor-pointer w-full sm:w-auto"
             >
               <span>Explore Works</span>
             </button>
@@ -597,7 +597,7 @@ export function ServicesPage({
               className="apple-btn-primary cursor-pointer w-full sm:w-auto"
             >
               <span>Start a Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
         </div>

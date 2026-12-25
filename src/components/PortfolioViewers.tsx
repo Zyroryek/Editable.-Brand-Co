@@ -87,11 +87,11 @@ export function CaseStudyModal({
 
         <div className="p-3.5 sm:p-8 bg-[var(--bg-subtle)] border-b border-[var(--border)]">
           <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-3 sm:mb-4">
-            <div className="inline-flex items-center p-0.5 sm:p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
+            <div className="inline-flex items-center p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setPreviewMode('shot')}
-                className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                   previewMode === 'shot'
                     ? 'bg-[var(--bg)] text-[var(--text)] shadow-sm'
                     : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -144,9 +144,9 @@ export function CaseStudyModal({
 
           <div className="flex justify-center">
             <div
-              className={`rounded-[18px] overflow-hidden border border-[var(--border-strong)] bg-[#141416] shadow-xl transition-all duration-300 ${
+              className={`rounded-[16px] sm:rounded-[18px] overflow-hidden border border-[var(--border-strong)] bg-[#141416] shadow-xl transition-all duration-300 ${
                 previewMode === 'live' && viewport === 'mobile'
-                  ? 'w-[300px] sm:w-[340px] h-[540px]'
+                  ? 'w-full max-w-[300px] sm:max-w-[340px] h-[480px] sm:h-[540px]'
                   : 'w-full aspect-[16/10]'
               }`}
             >
@@ -325,25 +325,25 @@ export function UiUxLightbox({
                 onChangeIndex((activeIndex - 1 + items.length) % items.length)
               }
               aria-label="Previous UI/UX showcase"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center transition-colors cursor-pointer"
             >
-              <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
               aria-label="Next UI/UX showcase"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center transition-colors cursor-pointer"
             >
-              <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ChevronRight className="w-4 h-4" />
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close lightbox"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/[0.12] hover:bg-white/[0.22] flex items-center justify-center transition-colors cursor-pointer ml-0.5 sm:ml-1"
+              className="w-9 h-9 rounded-full bg-white/[0.12] hover:bg-white/[0.22] flex items-center justify-center transition-colors cursor-pointer ml-0.5 sm:ml-1"
             >
-              <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>

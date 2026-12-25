@@ -25,7 +25,7 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-[85] flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[85] flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="credits-modal-title"
@@ -45,16 +45,16 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25, ease: [0.28, 0.11, 0.32, 1] }}
-            className="relative z-10 w-full max-w-2xl max-h-[82dvh] flex flex-col rounded-[28px] border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--text)] shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-2xl max-h-[85dvh] flex flex-col rounded-[20px] sm:rounded-[28px] border border-[var(--border)] bg-[var(--bg-elev)] text-[var(--text)] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center justify-between px-6 sm:px-7 py-5 border-b border-[var(--border)]">
-              <div>
+            <div className="flex items-center justify-between gap-3 px-4 sm:px-7 py-4 sm:py-5 border-b border-[var(--border)]">
+              <div className="min-w-0">
                 <p className="text-xs font-medium text-[var(--text-muted)]">
                   Open Licenses &amp; Attribution
                 </p>
                 <h2
                   id="credits-modal-title"
-                  className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.025em] mt-0.5"
+                  className="font-display text-lg sm:text-2xl font-semibold tracking-[-0.025em] mt-0.5 truncate"
                 >
                   Asset &amp; Library Credits
                 </h2>
@@ -63,14 +63,14 @@ export function CreditsModal({ open, onClose }: CreditsModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close credits modal"
-                className="w-9 h-9 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:bg-black/[0.12] dark:hover:bg-white/[0.16] flex items-center justify-center text-[var(--text)] transition-colors"
+                className="w-9 h-9 rounded-full bg-black/[0.06] dark:bg-white/[0.1] hover:bg-black/[0.12] dark:hover:bg-white/[0.16] flex items-center justify-center shrink-0 text-[var(--text)] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="overflow-y-auto px-6 sm:px-7 py-5 space-y-3">
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-4">
+            <div className="overflow-y-auto px-4 sm:px-7 py-4 sm:py-5 space-y-3">
+              <p className="text-[13px] sm:text-sm text-[var(--text-muted)] leading-relaxed mb-3 sm:mb-4">
                 Every studio photograph, typeface, and icon library referenced in{' '}
                 <code className="font-mono text-xs text-[var(--text)]">src/data/assets.ts</code> is
                 licensed for commercial use and paired with a reliable fallback.

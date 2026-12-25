@@ -100,9 +100,9 @@ export function useScrollProgress(reducedMotion: boolean): ScrollProgressState {
     }
 
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: 0.095,
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      syncTouch: false,
     });
     scrollStore.lenis = lenis;
 

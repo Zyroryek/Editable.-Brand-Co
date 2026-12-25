@@ -14,6 +14,7 @@ import { ScrollIndicators } from './components/ScrollIndicators';
 import { CreditsModal } from './components/CreditsModal';
 import { HeroSection } from './sections/HeroSection';
 import { ClientTrustSection } from './sections/ClientTrustSection';
+import { MotionReelSection } from './sections/MotionReelSection';
 import { ServicesSection } from './sections/ServicesSection';
 import { WorksAutoScrollStrip } from './sections/WorksAutoScrollStrip';
 import { WhyEditableSection } from './sections/WhyEditableSection';
@@ -102,6 +103,42 @@ export default function App() {
 
   const device = useDeviceTier();
   const scroll = useScrollProgress(device.reducedMotion);
+  const [isOverHero, setIsOverHero] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return parseRouteFromLocation().page === 'home' && window.scrollY < Math.max(window.innerHeight - 64, 240);
+  });
+
+  // Track whether the viewport is currently over the homepage full-screen video hero.
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      setIsOverHero(false);
+      return;
+    }
+
+    let rafId = 0;
+    const updateOverlayState = () => {
+      rafId = 0;
+      const heroEl = document.getElementById('hero');
+      const heroBottom = heroEl
+        ? heroEl.getBoundingClientRect().bottom
+        : window.innerHeight - window.scrollY;
+      const next = heroBottom > 60;
+      setIsOverHero((prev) => (prev === next ? prev : next));
+    };
+
+    const scheduleCheck = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateOverlayState);
+    };
+
+    updateOverlayState();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+    };
+  }, [currentPage]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -261,9 +298,13 @@ export default function App() {
           currentPage={navCurrentPage}
           onNavigatePage={navigateToPage}
           onStartProject={() => jumpToEnquiry('Website Development')}
+          isOverHero={currentPage === 'home' && isOverHero}
         />
 
-        <ScrollIndicators progress={scroll.progress} />
+        <ScrollIndicators
+          progress={scroll.progress}
+          hideOverHero={currentPage === 'home' && isOverHero}
+        />
 
         <main id="main-content" className="relative">
           <AnimatePresence mode="wait">
@@ -343,11 +384,7 @@ export default function App() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               >
-                <HeroSection
-                  reducedMotion={device.reducedMotion}
-                  onStartProject={() => jumpToEnquiry('Website Development')}
-                  onOpenWorks={openWorksPage}
-                />
+                <HeroSection reducedMotion={device.reducedMotion} />
                 <ClientTrustSection
                   reducedMotion={device.reducedMotion}
                   onEnquire={() => jumpToEnquiry('Website Development')}
@@ -357,6 +394,7 @@ export default function App() {
                   onOpenServicesPage={() => navigateToPage('services')}
                   onOpenServiceDetail={navigateToServiceDetail}
                 />
+                <MotionReelSection reducedMotion={device.reducedMotion} />
                 <WorksAutoScrollStrip
                   reducedMotion={device.reducedMotion}
                   onOpenWorks={openWorksPage}

@@ -27,11 +27,11 @@ export function ServiceDetailPage({
   const otherServices = SERVICES.filter((item) => item.id !== service.id);
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-18 sm:pt-28 pb-12 sm:pb-20">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-[74px] sm:pt-28 pb-14 sm:pb-20">
       {/* Breadcrumb & Hero Intro */}
-      <section className="site-container pb-7 sm:pb-14">
+      <section className="site-container pb-8 sm:pb-14">
         <nav aria-label="Breadcrumb" className="mb-4 sm:mb-7">
-          <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-[var(--text-muted)]">
+          <ol className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[var(--text-muted)]">
             <li>
               <a
                 href="/services"
@@ -39,7 +39,7 @@ export function ServiceDetailPage({
                   e.preventDefault();
                   onBackServices();
                 }}
-                className="inline-flex items-center gap-1.5 font-medium hover:text-[var(--text)] transition-colors min-h-[30px]"
+                className="inline-flex items-center gap-1.5 font-medium hover:text-[var(--text)] transition-colors min-h-[38px]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Services</span>
@@ -59,20 +59,20 @@ export function ServiceDetailPage({
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <p className="apple-eyebrow text-[var(--accent)] mb-1.5 sm:mb-2.5">
+            <p className="apple-eyebrow text-[var(--accent)] mb-2 sm:mb-2.5">
               {service.number} · {service.eyebrow}
             </p>
             <h1
               className="apple-hero-title text-[var(--text)]"
-              style={{ fontSize: 'clamp(1.7rem, 5.2vw, 4.1rem)' }}
+              style={{ fontSize: 'clamp(1.85rem, 6.2vw, 4.1rem)' }}
             >
               {service.title}
             </h1>
-            <p className="mt-3 sm:mt-5 text-[13.5px] sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
+            <p className="mt-3 sm:mt-5 text-[14.5px] sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl">
               {service.overview}
             </p>
 
-            <div className="mt-5 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onRequestQuote(service.title)}
@@ -131,7 +131,7 @@ export function ServiceDetailPage({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 items-stretch">
           {service.deliverables.map((item, idx) => (
             <motion.div
               key={item}
@@ -215,15 +215,15 @@ export function ServiceDetailPage({
                 {PROCESS_STEPS.map((step) => (
                   <li
                     key={step.number}
-                    className="flex items-baseline justify-between gap-3 text-[12px] sm:text-[13px] pb-2 border-b border-[var(--border)] last:border-b-0 last:pb-0"
+                    className="flex flex-col min-[380px]:flex-row min-[380px]:items-baseline justify-between gap-0.5 min-[380px]:gap-3 text-[12.5px] sm:text-[13px] pb-2.5 border-b border-[var(--border)] last:border-b-0 last:pb-0"
                   >
                     <span className="font-medium text-[var(--text)]">
-                      <span className="font-mono text-[10.5px] text-[var(--text-muted)] mr-2 tabular-nums">
+                      <span className="font-mono text-[11px] text-[var(--text-muted)] mr-2 tabular-nums">
                         {step.number}
                       </span>
                       {step.title}
                     </span>
-                    <span className="text-[var(--text-muted)] text-right">{step.deliverable}</span>
+                    <span className="text-[var(--text-muted)] min-[380px]:text-right pl-6 min-[380px]:pl-0">{step.deliverable}</span>
                   </li>
                 ))}
               </ol>
@@ -285,26 +285,26 @@ export function ServiceDetailPage({
       </section>
 
       {/* Closing Quote CTA */}
-      <section className="site-container mt-4 sm:mt-8">
-        <div className="apple-pro-tile p-4 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
+      <section className="site-container mt-6 sm:mt-8">
+        <div className="apple-pro-tile p-5 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
           <div className="max-w-xl">
             <p className="apple-eyebrow text-[#2997FF] mb-1.5 sm:mb-2">Enquire Now</p>
             <h2 className="apple-section-title apple-titanium-text">
               Start your {service.title.toLowerCase()} project.
             </h2>
-            <p className="mt-2 sm:mt-3 text-[12.5px] sm:text-base text-[#A1A1A6]">
+            <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-[#A1A1A6] leading-relaxed">
               {BRAND.responseNote} Share your brief and receive a tailored scope built around your goals.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
             <a
               href="/services"
               onClick={(e) => {
                 e.preventDefault();
                 onBackServices();
               }}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[13px] sm:text-sm font-medium px-4 sm:px-6 min-h-[40px] sm:min-h-[46px] transition-colors w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[14px] sm:text-sm font-medium px-5 sm:px-6 min-h-[44px] sm:min-h-[46px] transition-colors w-full sm:w-auto"
             >
               <span>All Services</span>
             </a>
@@ -314,7 +314,7 @@ export function ServiceDetailPage({
               className="apple-btn-primary cursor-pointer w-full sm:w-auto"
             >
               <span>Get Custom Quote</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
         </div>

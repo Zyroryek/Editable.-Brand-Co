@@ -73,7 +73,7 @@ export function WorksAutoScrollStrip({
   return (
     <section
       id="work-preview"
-      className="relative bg-[var(--bg-subtle)] border-y border-[var(--border)] py-10 sm:py-20 overflow-hidden"
+      className="relative bg-[var(--bg-subtle)] border-y border-[var(--border)] py-12 sm:py-20 overflow-hidden"
     >
       <div className="site-container">
         <motion.div
@@ -81,11 +81,11 @@ export function WorksAutoScrollStrip({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-5 sm:mb-10"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-10"
         >
           <div>
             <p className="apple-eyebrow text-[var(--accent)] mb-1">Selected Work</p>
-            <h2 className="font-display text-xl sm:text-3xl lg:text-[2.2rem] font-semibold tracking-[-0.03em] text-[var(--text)] leading-[1.12]">
+            <h2 className="font-display text-[22px] sm:text-3xl lg:text-[2.2rem] font-semibold tracking-[-0.03em] text-[var(--text)] leading-[1.12]">
               Recent launches &amp; UI craft.
             </h2>
           </div>
@@ -93,7 +93,7 @@ export function WorksAutoScrollStrip({
           <button
             type="button"
             onClick={() => onOpenWorks()}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 py-0.5 cursor-pointer group"
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 py-1 cursor-pointer group"
           >
             <span>Explore all works</span>
             <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -105,7 +105,7 @@ export function WorksAutoScrollStrip({
       <AutoScrollRail
         direction="left"
         speed={40}
-        gapPx={10}
+        gapPx={12}
         className="auto-scroll-mask py-1.5"
       >
         {STRIP_TILES.map((tile) => (
@@ -114,7 +114,7 @@ export function WorksAutoScrollStrip({
             type="button"
             data-scroll-card
             onClick={() => onOpenWorks({ kind: tile.kind, id: tile.id })}
-            className="group text-left w-[184px] sm:w-[296px] lg:w-[324px] shrink-0 apple-tile-elevated p-1.5 sm:p-3 flex flex-col gap-2 sm:gap-3 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="group text-left w-[220px] min-[400px]:w-[240px] sm:w-[296px] lg:w-[324px] shrink-0 apple-tile-elevated p-2 sm:p-3 flex flex-col gap-2.5 sm:gap-3 cursor-pointer hover:-translate-y-1 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
           >
             <div className="relative aspect-[4/3] w-full rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#F5F4F0] dark:bg-[#1B1B1F] border border-[var(--border)]">
               <ResilientImage
@@ -131,12 +131,12 @@ export function WorksAutoScrollStrip({
               />
             </div>
 
-            <div className="px-1 sm:px-1.5 pb-0.5 sm:pb-1 flex items-center justify-between gap-2">
+            <div className="px-1 sm:px-1.5 pb-1 flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <p className="font-display text-[11.5px] sm:text-[15px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
+                <p className="font-display text-[13px] sm:text-[15px] font-semibold text-[var(--text)] tracking-[-0.015em] truncate">
                   {tile.title}
                 </p>
-                <p className="text-[9.5px] sm:text-xs text-[var(--text-muted)] truncate mt-0.5">
+                <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate mt-0.5">
                   {tile.meta}
                 </p>
               </div>
@@ -147,8 +147,9 @@ export function WorksAutoScrollStrip({
       </AutoScrollRail>
 
       {/* Quiet Helper Caption */}
-      <div className="site-container mt-4 sm:mt-6 flex flex-wrap items-center justify-between gap-1.5 text-[10.5px] sm:text-xs text-[var(--text-muted)]">
-        <p>Hover any card to pause · Click any tile to inspect on the Works page</p>
+      <div className="site-container mt-4 sm:mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11.5px] sm:text-xs text-[var(--text-muted)]">
+        <p className="sm:hidden">Tap any tile to inspect on the Works page</p>
+        <p className="hidden sm:block">Hover any card to pause · Click any tile to inspect on the Works page</p>
         <p className="tabular-nums">
           {PORTFOLIO.length} shipped releases · {UIUX_SHOWCASE.length} UI/UX concept studies
         </p>

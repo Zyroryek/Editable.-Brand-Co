@@ -64,6 +64,7 @@ export function KineticHeadline({
   }, []);
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLHeadingElement>) => {
+    if (e.pointerType === 'touch') return;
     const vx =
       lastPointerXRef.current !== null
         ? Math.max(-20, Math.min(20, (e.clientX - lastPointerXRef.current) * 0.7))
@@ -123,8 +124,9 @@ export function KineticHeadline({
         aria-label={text}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
+        onPointerCancel={handlePointerLeave}
         className={`select-none cursor-default ${className}`}
-        style={{ fontSize: 'clamp(1.8rem, 6.2vw, 4.35rem)' }}
+        style={{ fontSize: 'clamp(1.875rem, 8.2vw, 4.35rem)' }}
       >
       <span aria-hidden="true" className="inline">
         {words.map((wordGroup, wIdx) => (

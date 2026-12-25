@@ -11,6 +11,7 @@ interface NavbarProps {
   currentPage: 'home' | 'works' | 'about' | 'services';
   onNavigatePage: (page: 'home' | 'works' | 'about' | 'services', sectionHref?: string) => void;
   onStartProject: () => void;
+  isOverHero?: boolean;
 }
 
 export function Navbar({
@@ -20,8 +21,10 @@ export function Navbar({
   currentPage,
   onNavigatePage,
   onStartProject,
+  isOverHero = false,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const transparentOverHero = isOverHero && !menuOpen;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -48,8 +51,12 @@ export function Navbar({
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 apple-nav-bar text-[var(--text)]">
-        <div className="site-container h-12 flex items-center justify-between gap-3 lg:gap-8">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] apple-nav-bar text-[var(--text)] ${
+          transparentOverHero ? 'nav-over-hero' : ''
+        }`}
+      >
+        <div className="site-container h-[52px] sm:h-12 flex items-center justify-between gap-3 lg:gap-8">
           {/* Zone 1: Official Company Wordmark */}
           <a
             href="#hero"
@@ -58,10 +65,12 @@ export function Navbar({
               setMenuOpen(false);
               onNavigatePage('home', '#hero');
             }}
-            className="inline-flex items-center hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 min-h-[40px] sm:min-h-0"
+            className={`inline-flex items-center hover:opacity-80 transition-opacity duration-200 whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0 ${
+              transparentOverHero ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
             aria-label={`${BRAND.name} — Back to top`}
           >
-            <BrandLogo className="h-[18px] sm:h-[22px] w-auto" />
+            <BrandLogo className="h-[19px] sm:h-[22px] w-auto" />
           </a>
 
           {/* Zone 2: Clean Single-Line Navigation Links */}
@@ -90,7 +99,11 @@ export function Navbar({
                     handleNavClick(link.page, link.href);
                   }}
                   className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 ${
-                    isActive
+                    transparentOverHero
+                      ? isActive
+                        ? 'text-[#1D1D1F] font-medium'
+                        : 'text-[#1D1D1F]/65 hover:text-[#1D1D1F]'
+                      : isActive
                       ? 'text-[var(--text)] font-medium'
                       : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
@@ -109,7 +122,7 @@ export function Navbar({
           </nav>
 
           {/* Zone 3: Theme Toggle + Primary Action + Mobile Drawer Trigger */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             <motion.button
               type="button"
               whileHover={{ scale: 1.06 }}
@@ -117,12 +130,16 @@ export function Navbar({
               onClick={onToggleTheme}
               aria-label={isDark ? 'Switch to light appearance' : 'Switch to dark appearance'}
               title={isDark ? 'Light appearance' : 'Dark appearance'}
-              className="w-9 h-9 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-colors shrink-0 cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+              className={`w-10 h-10 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 shrink-0 cursor-pointer ${
+                transparentOverHero
+                  ? 'max-sm:opacity-0 max-sm:pointer-events-none text-[#1D1D1F]/70 hover:text-[#1D1D1F] hover:bg-black/[0.06]'
+                  : 'opacity-100 text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+              }`}
             >
               {isDark ? (
-                <Sun className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <Sun className="w-[18px] h-[18px] sm:w-3.5 sm:h-3.5" />
               ) : (
-                <Moon className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                <Moon className="w-[18px] h-[18px] sm:w-3.5 sm:h-3.5" />
               )}
             </motion.button>
 
@@ -144,9 +161,13 @@ export function Navbar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center transition-colors shrink-0 text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+              className={`lg:hidden w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200 shrink-0 cursor-pointer ${
+                transparentOverHero
+                  ? 'text-[#1D1D1F]/75 hover:text-[#1D1D1F] hover:bg-black/[0.06]'
+                  : 'text-[var(--text)] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]'
+              }`}
             >
-              {menuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
+              {menuOpen ? <X className="w-[20px] h-[20px]" /> : <Menu className="w-[20px] h-[20px]" />}
             </button>
           </div>
         </div>
@@ -161,7 +182,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 lg:hidden bg-[var(--bg)] pt-16 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto flex flex-col justify-between"
+            className="fixed inset-0 z-40 lg:hidden bg-[var(--bg)] pt-[72px] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto flex flex-col justify-between"
           >
             <nav aria-label="Mobile navigation" className="site-container flex flex-col">
               {NAV_LINKS.map((link) => {
@@ -184,7 +205,7 @@ export function Navbar({
                       e.preventDefault();
                       handleNavClick(link.page, link.href);
                     }}
-                    className={`py-3 sm:py-4 border-b border-[var(--border)] font-display text-[18px] sm:text-[28px] font-semibold tracking-[-0.02em] transition-colors flex items-center justify-between min-h-[46px] ${
+                    className={`py-4 border-b border-[var(--border)] font-display text-[22px] sm:text-[28px] font-semibold tracking-[-0.025em] transition-colors flex items-center justify-between min-h-[56px] ${
                       isActive
                         ? 'text-[var(--accent)]'
                         : 'text-[var(--text)] hover:text-[var(--accent)]'
@@ -212,7 +233,7 @@ export function Navbar({
               >
                 Enquire Now
               </button>
-              <div className="flex flex-wrap items-start justify-between gap-3 text-xs text-[var(--text-muted)]">
+              <div className="flex flex-col min-[380px]:flex-row min-[380px]:items-start justify-between gap-3 text-xs text-[var(--text-muted)]">
                 <div className="space-y-1">
                   <span className="block">{BRAND.locationShort}</span>
                   <a
@@ -221,21 +242,21 @@ export function Navbar({
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block text-[var(--accent)] font-medium hover:underline underline-offset-2"
+                    className="inline-flex items-center min-h-[36px] text-[var(--accent)] font-medium hover:underline underline-offset-2"
                   >
                     WhatsApp ({BRAND.phoneDisplay})
                   </a>
                 </div>
-                <div className="flex flex-col items-end gap-1">
+                <div className="flex flex-col min-[380px]:items-end gap-1">
                   <a
                     href={BRAND.phoneHref}
-                    className="text-[var(--text)] font-medium tabular-nums"
+                    className="inline-flex items-center min-h-[30px] text-[var(--text)] font-medium tabular-nums"
                   >
                     {BRAND.phoneDisplay}
                   </a>
                   <a
                     href={BRAND.secondaryPhoneHref}
-                    className="text-[var(--text-muted)] hover:text-[var(--text)] tabular-nums"
+                    className="inline-flex items-center min-h-[30px] text-[var(--text-muted)] hover:text-[var(--text)] tabular-nums"
                   >
                     {BRAND.secondaryPhoneDisplay}
                   </a>

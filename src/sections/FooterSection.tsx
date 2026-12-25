@@ -18,18 +18,18 @@ export function FooterSection({
 }: FooterSectionProps) {
   return (
     <footer className="relative bg-[var(--bg-subtle)] border-t border-[var(--border)] text-[var(--text-muted)]">
-      <div className="site-container pt-7 pb-7 sm:pt-10 sm:pb-10">
+      <div className="site-container pt-9 pb-8 sm:pt-10 sm:pb-10">
         {/* Clean Brand Header */}
-        <div className="pb-4 sm:pb-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
-          <BrandLogo className="h-[17px] sm:h-[20px] w-auto" />
-          <p className="text-[11px] sm:text-xs text-[var(--text-muted)]">{BRAND.tagline}</p>
+        <div className="pb-5 sm:pb-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+          <BrandLogo className="h-[18px] sm:h-[20px] w-auto" />
+          <p className="text-xs text-[var(--text-muted)]">{BRAND.tagline}</p>
         </div>
 
         {/* 4-Column Directory */}
-        <div className="py-6 sm:py-8 grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-6 sm:gap-8 text-[11px] sm:text-xs">
+        <div className="py-7 sm:py-8 grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-7 sm:gap-8 text-xs">
           <div className="min-w-0">
-            <h3 className="font-semibold text-[var(--text)] mb-2 sm:mb-3">Studio</h3>
-            <ul className="space-y-1.5 sm:space-y-2">
+            <h3 className="font-semibold text-[var(--text)] mb-2.5 sm:mb-3">Studio</h3>
+            <ul className="space-y-1 sm:space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
@@ -38,7 +38,7 @@ export function FooterSection({
                       e.preventDefault();
                       onNavigatePage(link.page, link.href);
                     }}
-                    className="inline-block py-0.5 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                    className="inline-flex items-center min-h-[34px] sm:min-h-0 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -48,8 +48,8 @@ export function FooterSection({
           </div>
 
           <div className="min-w-0">
-            <h3 className="font-semibold text-[var(--text)] mb-2 sm:mb-3">Services</h3>
-            <ul className="space-y-1.5 sm:space-y-2">
+            <h3 className="font-semibold text-[var(--text)] mb-2.5 sm:mb-3">Services</h3>
+            <ul className="space-y-1 sm:space-y-2">
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <a
@@ -58,7 +58,7 @@ export function FooterSection({
                       e.preventDefault();
                       onOpenServiceDetail(srv.slug);
                     }}
-                    className="inline-block py-0.5 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                    className="inline-flex items-center min-h-[34px] sm:min-h-0 sm:py-1 leading-snug hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >
                     {srv.title}
                   </a>
@@ -133,7 +133,7 @@ export function FooterSection({
               <li>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="inline-block py-1 break-words hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
+                  className="inline-block py-1.5 break-all sm:break-words hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                 >
                   {BRAND.email}
                 </a>

@@ -130,12 +130,12 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
   };
 
   const inputBase =
-    'w-full rounded-lg sm:rounded-xl border border-white/15 bg-white/[0.04] px-3 sm:px-4 py-2 sm:py-3 text-[13px] sm:text-[15px] text-white placeholder:text-white/35 transition-all duration-200 focus:border-[#2997FF] focus:bg-white/[0.07] focus:ring-3 focus:ring-[#2997FF]/25 focus:outline-none min-h-[40px] sm:min-h-[48px]';
+    'w-full rounded-xl border border-white/15 bg-white/[0.04] px-3.5 sm:px-4 py-2.5 sm:py-3 text-[16px] sm:text-[15px] text-white placeholder:text-white/35 transition-all duration-200 focus:border-[#2997FF] focus:bg-white/[0.07] focus:ring-3 focus:ring-[#2997FF]/25 focus:outline-none min-h-[44px] sm:min-h-[48px]';
 
   return (
     <section
       id="contact"
-      className="relative bg-[#000000] text-[#F5F5F7] py-11 sm:py-28 lg:py-36 overflow-hidden border-t border-white/10"
+      className="relative bg-[#000000] text-[#F5F5F7] py-14 sm:py-28 lg:py-36 overflow-hidden border-t border-white/10"
     >
       {/* Subtle Apple Keynote Crown Ambient Glow */}
       <div
@@ -149,23 +149,23 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
 
       <div className="site-container relative z-10">
         {/* Prominent Centered Enquiry Header */}
-        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <p className="apple-eyebrow text-[#F37021] mb-2 sm:mb-3">Project Enquiry &amp; Custom Pricing</p>
           <h2 className="apple-hero-title apple-titanium-text">
             Ask for a custom quote.
           </h2>
-          <p className="mt-2.5 sm:mt-4 text-[13px] sm:text-xl text-[#A1A1A6] tracking-[-0.012em]">
+          <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-xl text-[#A1A1A6] tracking-[-0.012em] leading-relaxed">
             Select your service, share your goals, and get tailored pricing within 1 business day.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
           {/* Left Flagship Direct Studio Consultation Tile */}
-          <div className="lg:col-span-5 apple-pro-tile p-4 sm:p-9 flex flex-col justify-between gap-5 sm:gap-8">
+          <div className="lg:col-span-5 apple-pro-tile p-5 sm:p-9 flex flex-col justify-between gap-6 sm:gap-8">
             <div className="space-y-4 sm:space-y-6">
               <div>
-                <p className="text-[11px] sm:text-xs font-semibold text-[#2997FF]">Direct Studio Line</p>
-                <h3 className="font-display text-xl sm:text-[28px] font-semibold tracking-[-0.028em] text-white mt-1 sm:mt-1.5 leading-tight">
+                <p className="text-xs font-semibold text-[#2997FF]">Direct Studio Line</p>
+                <h3 className="font-display text-[22px] sm:text-[28px] font-semibold tracking-[-0.028em] text-white mt-1 sm:mt-1.5 leading-tight">
                   Talk directly with our team.
                 </h3>
               </div>
@@ -264,14 +264,14 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
               </div>
             </div>
 
-            <div className="pt-3.5 sm:pt-5 border-t border-white/10 flex items-center justify-between text-[11px] sm:text-xs text-[#8E8E93]">
+            <div className="pt-4 sm:pt-5 border-t border-white/10 flex items-center justify-between text-xs text-[#8E8E93]">
               <span>10+ Happy Customers</span>
               <span>India &amp; Global</span>
             </div>
           </div>
 
           {/* Right Flagship Interactive Enquiry Form Tile */}
-          <div className="lg:col-span-7 apple-pro-tile p-4 sm:p-9 lg:p-10">
+          <div className="lg:col-span-7 apple-pro-tile p-5 sm:p-9 lg:p-10">
             {submittedLinks ? (
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -308,7 +308,7 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
 
                   <a
                     href={submittedLinks.mailtoUrl}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 text-white hover:bg-white/10 text-[15px] font-medium px-6 min-h-[46px] transition-colors whitespace-nowrap w-full sm:w-auto"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 text-white hover:bg-white/10 text-[14px] sm:text-[15px] font-medium px-6 min-h-[44px] sm:min-h-[46px] transition-colors whitespace-nowrap w-full sm:w-auto"
                   >
                     <Mail className="w-4 h-4 shrink-0" />
                     <span>Send via Email</span>
@@ -318,19 +318,19 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                 <button
                   type="button"
                   onClick={() => setSubmittedLinks(null)}
-                  className="self-start text-xs text-[#8E8E93] hover:text-white underline underline-offset-4 py-1"
+                  className="self-start text-xs text-[#8E8E93] hover:text-white underline underline-offset-4 py-1.5"
                 >
                   Edit enquiry
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
                 {/* Interactive 4-Service Quick Selector Tiles */}
                 <div>
-                  <span className="block text-[11px] sm:text-xs font-medium text-[#A1A1A6] mb-2 sm:mb-2.5">
+                  <span className="block text-xs font-medium text-[#A1A1A6] mb-2.5">
                     Select Service for Pricing *
                   </span>
-                  <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+                  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2 sm:gap-2.5">
                     {SERVICES.map((srv) => {
                       const active = form.service === srv.title;
                       return (
@@ -341,28 +341,28 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                             setForm({ ...form, service: srv.title });
                             if (errors.service) setErrors({ ...errors, service: undefined });
                           }}
-                          className={`px-2.5 sm:px-4 py-2 sm:py-3 rounded-lg sm:rounded-xl border text-left transition-all flex items-center justify-between gap-1.5 sm:gap-2 min-h-[38px] sm:min-h-[46px] ${
+                          className={`px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border text-left transition-all flex items-center justify-between gap-2 min-h-[44px] sm:min-h-[46px] cursor-pointer ${
                             active
                               ? 'bg-white text-[#111113] border-white font-semibold'
                               : 'bg-white/[0.03] text-white/85 border-white/12 hover:bg-white/[0.08] hover:border-white/25'
                           }`}
                         >
-                          <span className="text-[11.5px] sm:text-sm leading-tight sm:leading-snug">{srv.title}</span>
-                          {active && <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0071E3] shrink-0" />}
+                          <span className="text-[13px] sm:text-sm leading-snug">{srv.title}</span>
+                          {active && <Check className="w-4 h-4 text-[#0071E3] shrink-0" />}
                         </button>
                       );
                     })}
                   </div>
 
                   {/* Secondary Topic Selector (Internship / Multiple Services) */}
-                  <div className="mt-2 sm:mt-2.5">
+                  <div className="mt-2.5">
                     <select
                       id="contact-service"
                       name="service"
                       aria-label="Other enquiry topic"
                       value={form.service}
                       onChange={(e) => setForm({ ...form, service: e.target.value })}
-                      className={`${inputBase} text-[12.5px] sm:text-sm`}
+                      className={`${inputBase}`}
                     >
                       {CONTACT_SERVICES_OPTIONS.map((opt) => (
                         <option key={opt} value={opt} className="bg-[#141416] text-white">
@@ -485,12 +485,12 @@ export function ContactSection({ prefilledService }: ContactSectionProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="apple-btn-primary w-full sm:w-auto disabled:opacity-60"
+                    className="apple-btn-primary w-full sm:w-auto disabled:opacity-60 cursor-pointer"
                   >
                     <span>{submitting ? 'Preparing quote...' : 'Request Pricing via WhatsApp'}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </button>
-                  <p className="text-[11px] sm:text-xs text-[#8E8E93] text-center sm:text-left">
+                  <p className="text-xs text-[#8E8E93] text-center sm:text-left">
                     Includes instant Email fallback
                   </p>
                 </div>

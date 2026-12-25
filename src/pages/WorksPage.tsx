@@ -48,12 +48,12 @@ function ShippedTile({
   onSelect: () => void;
 }) {
   return (
-    <div className="w-[210px] sm:w-[376px] lg:w-[440px] shrink-0">
+    <div className="w-[244px] min-[400px]:w-[268px] sm:w-[376px] lg:w-[440px] shrink-0">
       <InteractiveTiltCard
         disabled={reducedMotion || isMobile}
         maxTilt={2.8}
         glareOpacity={0.12}
-        className="h-full rounded-[18px] sm:rounded-[26px]"
+        className="h-full rounded-[20px] sm:rounded-[26px]"
       >
         <article
           data-scroll-card
@@ -66,9 +66,9 @@ function ShippedTile({
               onSelect();
             }
           }}
-          className="group h-full apple-tile-elevated p-2 sm:p-4 flex flex-col justify-between gap-2.5 sm:gap-4 cursor-pointer overflow-hidden"
+          className="group h-full apple-tile-elevated p-2.5 sm:p-4 flex flex-col justify-between gap-2.5 sm:gap-4 cursor-pointer overflow-hidden"
         >
-          <div className="relative aspect-[4/3] w-full rounded-[12px] sm:rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#F5F4F0] dark:bg-[#1B1B1F]">
+          <div className="relative aspect-[4/3] w-full rounded-[13px] sm:rounded-[18px] overflow-hidden border border-[var(--border)] bg-[#F5F4F0] dark:bg-[#1B1B1F]">
             <ResilientImage
               src={project.shot.url}
               alt={project.shot.alt}
@@ -80,7 +80,7 @@ function ShippedTile({
                   <p className="font-display text-sm sm:text-lg font-semibold text-[var(--text)]">
                     {project.name}
                   </p>
-                  <p className="font-mono text-[10px] sm:text-[11px] text-[var(--text-muted)] mt-1">
+                  <p className="font-mono text-[10.5px] sm:text-[11px] text-[var(--text-muted)] mt-1">
                     {project.displayUrl}
                   </p>
                 </div>
@@ -100,11 +100,11 @@ function ShippedTile({
 
           <div className="px-1 pb-0.5 sm:px-1.5 sm:pb-1 flex items-end justify-between gap-2.5 sm:gap-4">
             <div className="min-w-0 space-y-0.5 sm:space-y-1">
-              <p className="text-[10px] sm:text-xs text-[var(--text-muted)] truncate">
-                <span className="font-mono tabular-nums mr-1 sm:mr-1.5">{project.index}</span>
+              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
+                <span className="font-mono tabular-nums mr-1.5">{project.index}</span>
                 {project.industry} · {project.type}
               </p>
-              <h3 className="font-display text-[13.5px] sm:text-xl font-semibold text-[var(--text)] tracking-[-0.022em] truncate">
+              <h3 className="font-display text-[15px] sm:text-xl font-semibold text-[var(--text)] tracking-[-0.022em] truncate">
                 {project.name}
               </h3>
             </div>
@@ -115,9 +115,9 @@ function ShippedTile({
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
               aria-label={`Visit ${project.name}`}
-              className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-[var(--border-strong)] text-[var(--text)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-250"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[var(--border-strong)] text-[var(--text)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-250"
             >
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </article>
@@ -138,12 +138,12 @@ function UiUxTile({
   onSelect: () => void;
 }) {
   return (
-    <div className="w-[202px] sm:w-[360px] lg:w-[410px] shrink-0">
+    <div className="w-[234px] min-[400px]:w-[258px] sm:w-[360px] lg:w-[410px] shrink-0">
       <InteractiveTiltCard
         disabled={reducedMotion || isMobile}
         maxTilt={2.8}
         glareOpacity={0.14}
-        className="h-full rounded-[18px] sm:rounded-[26px]"
+        className="h-full rounded-[20px] sm:rounded-[26px]"
       >
         <article
           data-scroll-card
@@ -156,9 +156,9 @@ function UiUxTile({
               onSelect();
             }
           }}
-          className="group h-full apple-tile-elevated p-2 sm:p-3.5 flex flex-col justify-between gap-2.5 sm:gap-4 cursor-pointer overflow-hidden"
+          className="group h-full apple-tile-elevated p-2.5 sm:p-3.5 flex flex-col justify-between gap-2.5 sm:gap-4 cursor-pointer overflow-hidden"
         >
-          <div className="relative aspect-[4/3] w-full rounded-[12px] sm:rounded-[18px] overflow-hidden bg-[#F5F4F0] dark:bg-[#1B1B1F] border border-[var(--border)]">
+          <div className="relative aspect-[4/3] w-full rounded-[13px] sm:rounded-[18px] overflow-hidden bg-[#F5F4F0] dark:bg-[#1B1B1F] border border-[var(--border)]">
             <ResilientImage
               src={item.image.url}
               alt={item.image.alt}
@@ -182,19 +182,19 @@ function UiUxTile({
 
           <div className="px-1 pb-0.5 sm:px-1.5 sm:pb-1 flex items-end justify-between gap-2 sm:gap-3">
             <div className="min-w-0 space-y-0.5 sm:space-y-1">
-              <p className="text-[10px] sm:text-xs text-[var(--text-muted)] truncate">
-                <span className="font-mono tabular-nums mr-1 sm:mr-1.5">{item.index}</span>
+              <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
+                <span className="font-mono tabular-nums mr-1.5">{item.index}</span>
                 {item.category} · {item.studyType}
               </p>
-              <h3 className="font-display text-[13px] sm:text-lg font-semibold text-[var(--text)] tracking-[-0.02em] truncate">
+              <h3 className="font-display text-[14.5px] sm:text-lg font-semibold text-[var(--text)] tracking-[-0.02em] truncate">
                 {item.title}
               </h3>
             </div>
             <span
               aria-hidden="true"
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[var(--border-strong)] text-[var(--text)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-250"
+              className="w-8 h-8 rounded-full border border-[var(--border-strong)] text-[var(--text)] group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-250"
             >
-              <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
           </div>
         </article>
@@ -240,35 +240,35 @@ export function WorksPage({
   const uiuxReverse = [...UIUX_SHOWCASE].reverse();
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-18 sm:pt-28 pb-12 sm:pb-20">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] pt-[74px] sm:pt-28 pb-14 sm:pb-20">
       {/* Page Editorial Header */}
-      <section className="site-container pb-6 sm:pb-14">
+      <section className="site-container pb-7 sm:pb-14">
         <motion.button
           type="button"
           initial={reducedMotion ? false : { opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           onClick={onBackHome}
-          className="inline-flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mb-3.5 sm:mb-7 cursor-pointer group min-h-[32px] sm:min-h-[40px]"
+          className="inline-flex items-center gap-1.5 sm:gap-2 text-[13px] sm:text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors mb-4 sm:mb-7 cursor-pointer group min-h-[40px]"
         >
-          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+          <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
           <span>Back to Home</span>
         </motion.button>
 
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-7">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-7">
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl"
           >
-            <p className="apple-eyebrow text-[var(--accent)] mb-1.5 sm:mb-2.5">
+            <p className="apple-eyebrow text-[var(--accent)] mb-2 sm:mb-2.5">
               Editable Creative Studio · Archive
             </p>
-            <h1 className="apple-hero-title text-[var(--text)]" style={{ fontSize: 'clamp(1.65rem, 5.2vw, 4.1rem)' }}>
+            <h1 className="apple-hero-title text-[var(--text)]" style={{ fontSize: 'clamp(1.8rem, 6.2vw, 4.1rem)' }}>
               Works &amp; digital craft.
             </h1>
-            <p className="mt-2.5 sm:mt-4 text-[13px] sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
+            <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-base text-[var(--text-muted)] leading-relaxed max-w-xl">
               Live websites, billing software, and curated UI/UX concept studies presented in
               continuous automated motion. Hover any card to pause, or click any tile to inspect.
             </p>
@@ -279,12 +279,12 @@ export function WorksPage({
             initial={reducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0"
+            className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0"
           >
             <div
               role="tablist"
               aria-label="Filter works showcase"
-              className="flex w-full sm:w-auto items-center p-0.5 sm:p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] border border-[var(--border)] overflow-x-auto no-scrollbar"
+              className="flex w-full sm:w-auto items-center p-1 rounded-full bg-black/[0.06] dark:bg-white/[0.08] border border-[var(--border)] overflow-x-auto no-scrollbar"
             >
               {WORKS_FILTERS.map((tab) => {
                 const active = filter === tab.id;
@@ -295,7 +295,7 @@ export function WorksPage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(tab.id)}
-                    className={`relative flex-1 sm:flex-initial text-center px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer min-h-[34px] sm:min-h-[38px] ${
+                    className={`relative flex-1 sm:flex-initial text-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors cursor-pointer min-h-[38px] ${
                       active
                         ? 'text-[var(--text)]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -319,9 +319,9 @@ export function WorksPage({
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? 'Resume automated tile scroll' : 'Pause automated tile scroll'}
-              className="self-start sm:self-auto inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full border border-[var(--border-strong)] text-[11px] sm:text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface)] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[34px] sm:min-h-[42px]"
+              className="self-start sm:self-auto inline-flex items-center justify-center gap-2 px-4 py-2 sm:py-2.5 rounded-full border border-[var(--border-strong)] text-xs sm:text-[13px] font-medium text-[var(--text)] hover:bg-[var(--surface)] transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[40px] sm:min-h-[42px]"
             >
-              {isPaused ? <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> : <Pause className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               <span>{isPaused ? 'Play Scroll' : 'Pause Scroll'}</span>
             </button>
           </motion.div>
@@ -527,23 +527,23 @@ export function WorksPage({
       </section>
 
       {/* Quiet Closing CTA Tile */}
-      <section className="site-container mt-10 sm:mt-24">
-        <div className="apple-pro-tile p-4 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
+      <section className="site-container mt-12 sm:mt-24">
+        <div className="apple-pro-tile p-5 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
           <div className="max-w-xl">
             <p className="apple-eyebrow text-[#2997FF] mb-1.5 sm:mb-2">Ready to build?</p>
             <h2 className="apple-section-title apple-titanium-text">
               Let&apos;s craft your next release.
             </h2>
-            <p className="mt-2 sm:mt-3 text-[12.5px] sm:text-base text-[#A1A1A6]">
+            <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-base text-[#A1A1A6] leading-relaxed">
               Share your website, app, or UI/UX brief and receive a custom quote within 1 business day.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 w-full lg:w-auto shrink-0">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[13px] sm:text-sm font-medium px-4 sm:px-6 min-h-[40px] sm:min-h-[46px] transition-colors cursor-pointer w-full sm:w-auto"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 text-white hover:bg-white/10 text-[14px] sm:text-sm font-medium px-5 sm:px-6 min-h-[44px] sm:min-h-[46px] transition-colors cursor-pointer w-full sm:w-auto"
             >
               <span>Back to Home</span>
             </button>
@@ -553,7 +553,7 @@ export function WorksPage({
               className="apple-btn-primary cursor-pointer w-full sm:w-auto"
             >
               <span>Start a Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
         </div>
