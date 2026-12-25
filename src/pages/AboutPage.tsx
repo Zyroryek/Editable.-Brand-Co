@@ -13,6 +13,7 @@ import {
   SERVICES,
   TARGET_AUDIENCE,
   TEAM_MEMBERS,
+  type ServiceSlug,
 } from '../data/content';
 import { ResilientImage } from '../components/ResilientImage';
 import { InteractiveTiltCard } from '../components/InteractiveTiltCard';
@@ -22,6 +23,7 @@ interface AboutPageProps {
   isMobile: boolean;
   onBackHome: () => void;
   onOpenWorks: () => void;
+  onOpenService: (slug: ServiceSlug) => void;
   onStartProject: (serviceLabel: string) => void;
 }
 
@@ -43,6 +45,7 @@ export function AboutPage({
   isMobile,
   onBackHome,
   onOpenWorks,
+  onOpenService,
   onStartProject,
 }: AboutPageProps) {
   const whatsappUrl = `https://wa.me/${BRAND.phoneRaw}?text=${encodeURIComponent(
@@ -253,6 +256,22 @@ export function AboutPage({
             <div className="pt-2 sm:pt-3 text-[11px] sm:text-xs text-[var(--text-muted)]">
               <span className="font-semibold text-[var(--text)]">Built for: </span>
               {TARGET_AUDIENCE.join(' · ')}
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] sm:text-xs">
+              {SERVICES.map((srv) => (
+                <a
+                  key={srv.id}
+                  href={srv.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenService(srv.slug);
+                  }}
+                  className="font-medium text-[var(--accent)] hover:underline underline-offset-4"
+                >
+                  {srv.title}
+                </a>
+              ))}
             </div>
           </motion.div>
 

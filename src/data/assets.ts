@@ -30,10 +30,6 @@ export interface AssetEntry {
   note?: string;
 }
 
-export function getPortfolioShotUrl(siteUrl: string): string {
-  return `https://s.wordpress.com/mshots/v1/${encodeURIComponent(siteUrl)}?w=1200&h=800`;
-}
-
 export const ASSETS = {
   services: {
     uiux: {

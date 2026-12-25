@@ -1,0 +1,17 @@
+# Permanent 301 redirects for discontinued legacy pages and obsolete packages
+/brand-starter /services/website-development 301
+/brand-starter-sprint /services/website-development 301
+/brand-to-website /services/website-development 301
+/digital-web-sprint /services/website-development 301
+/startup-launch-kit /services/website-development 301
+/48-hour-ux-audit /services/ui-ux-design 301
+/ux-audit /services/ui-ux-design 301
+/motion-branding /services/video-editing 301
+/editable-labs /services/custom-software-development 301
+/canva-design /services/ui-ux-design 301
+/canva-services /services/ui-ux-design 301
+/packages /services 301
+/pricing /#contact 301
+
+# Single-page application routing fallback
+/* /index.html 200

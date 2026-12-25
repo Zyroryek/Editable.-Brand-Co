@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-import { SERVICES } from '../data/content';
+import { SERVICES, type ServiceSlug } from '../data/content';
 import { ResilientImage } from '../components/ResilientImage';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
   onOpenServicesPage?: () => void;
+  onOpenServiceDetail?: (slug: ServiceSlug) => void;
 }
 
 const BENTO_SPAN: Record<string, string> = {
@@ -29,6 +30,7 @@ const OBJECT_POSITION: Record<string, string> = {
 export function ServicesSection({
   onSelectService,
   onOpenServicesPage,
+  onOpenServiceDetail,
 }: ServicesSectionProps) {
   return (
     <section id="services" className="relative bg-[var(--bg)] py-11 sm:py-24 lg:py-28">
@@ -42,14 +44,14 @@ export function ServicesSection({
           className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-12"
         >
           <div>
-            <p className="apple-eyebrow text-[var(--text-muted)] mb-1.5 sm:mb-2">Services &amp; Packages</p>
+            <p className="apple-eyebrow text-[var(--text-muted)] mb-1.5 sm:mb-2">Core Services</p>
             <h2 className="apple-section-title text-[var(--text)]">
               Four focused crafts.
             </h2>
           </div>
           <div className="flex flex-col items-start md:items-end gap-1.5 sm:gap-2">
             <p className="text-xs sm:text-[15px] text-[var(--text-muted)] md:text-right max-w-xs">
-              Tailored packages built around your scope. No fixed tiers.
+              Tailored scope built around your goals. No fixed tiers.
             </p>
             {onOpenServicesPage && (
               <button
@@ -80,14 +82,24 @@ export function ServicesSection({
                   delay: idx * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                onClick={() => onSelectService(service.title)}
-                role="button"
+                onClick={() => {
+                  if (onOpenServiceDetail) {
+                    onOpenServiceDetail(service.slug);
+                  } else {
+                    onSelectService(service.title);
+                  }
+                }}
+                role="link"
                 tabIndex={0}
-                aria-label={`${service.title} — Request a custom quote`}
+                aria-label={`${service.title} — Explore service details`}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    onSelectService(service.title);
+                    if (onOpenServiceDetail) {
+                      onOpenServiceDetail(service.slug);
+                    } else {
+                      onSelectService(service.title);
+                    }
                   }
                 }}
                 className={`${BENTO_SPAN[service.id] ?? 'lg:col-span-6'} group relative isolate overflow-hidden rounded-[18px] sm:rounded-[30px] border border-black/10 dark:border-white/10 bg-[#08080A] min-h-[192px] sm:min-h-[390px] lg:min-h-[430px] p-4 sm:p-8 flex flex-col justify-between text-left cursor-pointer shadow-[0_10px_28px_rgba(0,0,0,0.14)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.55)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-black/20 dark:hover:border-white/25 hover:shadow-[0_24px_60px_rgba(0,0,0,0.26)] dark:hover:shadow-[0_28px_72px_rgba(0,0,0,0.72)] focus-visible:outline-2 focus-visible:outline-[#0071E3] focus-visible:outline-offset-3`}
@@ -161,10 +173,17 @@ export function ServicesSection({
                     <p className="text-[10px] sm:text-xs text-white/60 leading-snug truncate">
                       {service.deliverables.join(' · ')}
                     </p>
-                    <span className="text-[10.5px] sm:text-[13px] font-medium text-white/90 group-hover:text-white whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 sm:gap-1 transition-colors">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectService(service.title);
+                      }}
+                      className="text-[10.5px] sm:text-[13px] font-medium text-white/90 hover:text-white whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 sm:gap-1 transition-colors cursor-pointer"
+                    >
                       <span>Get quote</span>
                       <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-75 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                    </button>
                   </div>
                 </div>
               </motion.article>

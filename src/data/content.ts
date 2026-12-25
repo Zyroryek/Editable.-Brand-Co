@@ -6,7 +6,8 @@ export const BRAND = {
   tagline: 'Bringing Purpose to Pixels.',
   manifesto:
     'We design digital artifacts that endure. Zero clutter. Zero boilerplate. Just pure intention.',
-  heroSubline: 'UI/UX Design · Website Development · Video Editing · Custom Software',
+  heroSubline:
+    'UI/UX Design · Website Development · Video Editing · Custom Software Development',
   locationShort: 'Kanchipuram, Tamil Nadu, India',
   phoneDisplay: '+91 79044 99815',
   phoneRaw: '917904499815',
@@ -16,6 +17,8 @@ export const BRAND = {
   secondaryPhoneHref: 'tel:+917604969891',
   email: 'editablecreativestudio@gmail.com',
   website: 'https://editablecompany.co.in/',
+  logoUrl: 'https://editablecompany.co.in/assets/brand/editable-logo-light.png',
+  ogImageUrl: 'https://editablecompany.co.in/assets/aistudio/IMG_20260911_212636_ebdb1d79.png',
   linkedin: 'https://www.linkedin.com/company/editable-creative-studio',
   founded: '2025',
   copyright: '© 2025 Editable Creative Studio. All rights reserved.',
@@ -23,11 +26,11 @@ export const BRAND = {
 } as const;
 
 export const NAV_LINKS = [
-  { id: 'services', label: 'Services', href: '#/services', page: 'services' as const },
-  { id: 'works', label: 'Works', href: '#/works', page: 'works' as const },
-  { id: 'about', label: 'About', href: '#/about', page: 'about' as const },
-  { id: 'team', label: 'Team', href: '#internship', page: 'home' as const },
-  { id: 'contact', label: 'Enquiry', href: '#contact', page: 'home' as const },
+  { id: 'services', label: 'Services', href: '/services', page: 'services' as const },
+  { id: 'works', label: 'Works', href: '/works', page: 'works' as const },
+  { id: 'about', label: 'About', href: '/about', page: 'about' as const },
+  { id: 'team', label: 'Team', href: '/#internship', page: 'home' as const },
+  { id: 'contact', label: 'Enquiry', href: '/#contact', page: 'home' as const },
 ] as const;
 
 export const SECTION_DOTS = [
@@ -41,6 +44,25 @@ export const SECTION_DOTS = [
   { id: 'internship', label: 'Team & Internship' },
   { id: 'contact', label: 'Enquiry' },
 ] as const;
+
+/**
+ * Permanent redirects for discontinued legacy pages and obsolete service packages.
+ */
+export const LEGACY_ROUTE_REDIRECTS: Record<string, string> = {
+  '/brand-starter': '/services/website-development',
+  '/brand-starter-sprint': '/services/website-development',
+  '/brand-to-website': '/services/website-development',
+  '/digital-web-sprint': '/services/website-development',
+  '/startup-launch-kit': '/services/website-development',
+  '/48-hour-ux-audit': '/services/ui-ux-design',
+  '/ux-audit': '/services/ui-ux-design',
+  '/motion-branding': '/services/video-editing',
+  '/editable-labs': '/services/custom-software-development',
+  '/canva-design': '/services/ui-ux-design',
+  '/canva-services': '/services/ui-ux-design',
+  '/pricing': '/#contact',
+  '/packages': '/services',
+};
 
 export const CLIENT_HIGHLIGHTS = [
   {
@@ -70,54 +92,247 @@ export const CLIENT_HIGHLIGHTS = [
   },
 ] as const;
 
+export type ServiceId = 'ui-ux' | 'website-dev' | 'video-editing' | 'custom-software';
+export type ServiceSlug =
+  | 'ui-ux-design'
+  | 'website-development'
+  | 'video-editing'
+  | 'custom-software-development';
+
+export interface ServiceCapability {
+  title: string;
+  description: string;
+}
+
 export interface ServicePackage {
-  id: 'ui-ux' | 'website-dev' | 'video-editing' | 'custom-software';
+  id: ServiceId;
+  slug: ServiceSlug;
+  path: `/services/${ServiceSlug}`;
   number: string;
   title: string;
   eyebrow: string;
   subline: string;
+  overview: string;
   deliverables: string[];
+  capabilities: ServiceCapability[];
+  benefits: string[];
+  idealFor: string;
+  seoTitle: string;
+  seoDescription: string;
   image: (typeof ASSETS.services)[keyof typeof ASSETS.services];
 }
 
 export const SERVICES: ServicePackage[] = [
   {
     id: 'ui-ux',
+    slug: 'ui-ux-design',
+    path: '/services/ui-ux-design',
     number: '01',
     eyebrow: 'Product Interfaces',
     title: 'UI/UX Design',
-    subline: 'Intuitive interfaces, interactive prototypes & scalable design systems.',
-    deliverables: ['UX Flows', 'High-Fidelity UI', 'Prototypes', 'Design Systems'],
+    subline:
+      'Intuitive UX flows, high-fidelity UI, interactive prototypes & scalable design systems.',
+    overview:
+      'Editable Creative Studio designs clear, user-centred interfaces for web platforms, mobile apps, and business tools. Every screen is structured around intuitive navigation, optical contrast, and practical developer handoff.',
+    deliverables: [
+      'UX Flows',
+      'High-Fidelity UI',
+      'Interactive Prototypes',
+      'Scalable Design Systems',
+    ],
+    capabilities: [
+      {
+        title: 'User Flows & Wireframing',
+        description:
+          'Information architecture, journey mapping, and low-fidelity wireframes that simplify complex tasks before visual styling begins.',
+      },
+      {
+        title: 'High-Fidelity Interface Design',
+        description:
+          'Clean, responsive screens crafted across desktop and mobile viewports with balanced typography, spacing, and light/dark parity.',
+      },
+      {
+        title: 'Interactive Prototypes',
+        description:
+          'Clickable Figma prototypes that let stakeholders test real interactions, navigation paths, and states before development.',
+      },
+      {
+        title: 'Scalable Design Systems',
+        description:
+          'Reusable components, colour and spacing tokens, and clear documentation built to keep future product updates consistent.',
+      },
+    ],
+    benefits: [
+      'Fewer usability bottlenecks and clearer customer journeys.',
+      'Faster development handoff with reusable component specs.',
+      'Consistent visual quality across web and mobile screens.',
+      'Full commercial ownership of final Figma source files per agreed scope.',
+    ],
+    idealFor: 'Startups, SaaS teams, retail businesses, and growing digital products.',
+    seoTitle: 'UI/UX Design Services | Editable Creative Studio',
+    seoDescription:
+      'Intuitive UX flows, high-fidelity UI, interactive prototypes and scalable design systems crafted by Editable Creative Studio. Bringing Purpose to Pixels.',
     image: ASSETS.services.uiux,
   },
   {
     id: 'website-dev',
+    slug: 'website-development',
+    path: '/services/website-development',
     number: '02',
     eyebrow: 'Modern Web',
     title: 'Website Development',
-    subline: 'Fast, responsive business, portfolio, and e-commerce websites.',
-    deliverables: ['Business Sites', 'E-Commerce', 'Landing Pages', 'SEO & Launch'],
+    subline:
+      'Responsive business websites, e-commerce websites, landing pages & SEO-ready launches.',
+    overview:
+      'We engineer fast, responsive websites built with clean semantic code, mobile-first layouts, and thoughtful motion. From company websites to e-commerce storefronts and conversion-focused landing pages, every build is prepared for search visibility and smooth performance.',
+    deliverables: [
+      'Business Websites',
+      'E-Commerce Websites',
+      'Landing Pages',
+      'SEO & Launch',
+    ],
+    capabilities: [
+      {
+        title: 'Business Websites',
+        description:
+          'Credible, structured company sites that present your offering clearly and guide visitors directly to enquiries or calls.',
+      },
+      {
+        title: 'E-Commerce Websites',
+        description:
+          'Responsive storefront experiences designed around effortless product discovery, clear collection pages, and mobile usability.',
+      },
+      {
+        title: 'Landing Pages',
+        description:
+          'Focused campaign and launch pages structured with sharp visual hierarchy, fast load speeds, and clear calls to action.',
+      },
+      {
+        title: 'SEO & Launch Readiness',
+        description:
+          'Semantic HTML headings, descriptive metadata, Open Graph cards, sitemaps, accessibility checks, and deployment support.',
+      },
+    ],
+    benefits: [
+      'Mobile-first responsiveness across phones, tablets, and desktops.',
+      'Search-friendly structure with clean URLs and verified metadata.',
+      'Fast loading performance using modern frontend engineering.',
+      'Direct collaboration from wireframe to live launch and handover.',
+    ],
+    idealFor: 'Local businesses, retail brands, founders, educators, and service companies.',
+    seoTitle: 'Website Development Services | Editable Creative Studio',
+    seoDescription:
+      'Business websites, e-commerce websites, landing pages and SEO-ready launches engineered by Editable Creative Studio. Bringing Purpose to Pixels.',
     image: ASSETS.services.website,
   },
   {
     id: 'video-editing',
+    slug: 'video-editing',
+    path: '/services/video-editing',
     number: '03',
     eyebrow: 'Visual Storytelling',
     title: 'Video Editing',
-    subline: 'Cinema-grade commercial edits, reels, motion graphics & colour.',
-    deliverables: ['Brand Films', 'Reels & Shorts', 'Colour Grading', 'Motion Graphics'],
+    subline:
+      'Commercial video editing, brand films, reels & shorts, colour grading & motion graphics.',
+    overview:
+      'Editable Creative Studio produces crisp, story-driven video edits tailored for commercial campaigns, social channels, and product showcases. We combine intentional pacing, balanced colour grading, and clean motion graphics so every frame holds attention.',
+    deliverables: [
+      'Commercial Video Editing',
+      'Brand Films',
+      'Reels & Shorts',
+      'Colour Grading',
+      'Motion Graphics',
+    ],
+    capabilities: [
+      {
+        title: 'Commercial Video Editing',
+        description:
+          'Tight, narrative-first edits for promotional spots, product launches, and business showcase videos.',
+      },
+      {
+        title: 'Brand Films',
+        description:
+          'Long-form visual storytelling structured to introduce your company, values, and craft with calm pacing and polish.',
+      },
+      {
+        title: 'Reels & Shorts',
+        description:
+          'Vertical, platform-ready edits tailored for Instagram Reels, YouTube Shorts, and social campaigns without visual clutter.',
+      },
+      {
+        title: 'Colour Grading & Motion Graphics',
+        description:
+          'Consistent tonal grading, crisp title cards, lower thirds, and subtle animated overlays that reinforce clarity.',
+      },
+    ],
+    benefits: [
+      'Cohesive pacing and sound-timed cuts tailored to your audience.',
+      'Multi-aspect exports formatted cleanly for web and social platforms.',
+      'Balanced colour grading and minimal motion graphics that elevate footage.',
+      'Direct revision rounds with clear turnaround per agreed project scope.',
+    ],
+    idealFor: 'Consumer brands, founders, retail stores, creators, and marketing teams.',
+    seoTitle: 'Video Editing Services | Editable Creative Studio',
+    seoDescription:
+      'Commercial video editing, brand films, reels & shorts, colour grading and motion graphics by Editable Creative Studio. Bringing Purpose to Pixels.',
     image: ASSETS.services.video,
   },
   {
     id: 'custom-software',
+    slug: 'custom-software-development',
+    path: '/services/custom-software-development',
     number: '04',
     eyebrow: 'Bespoke Engineering',
     title: 'Custom Software Development',
-    subline: 'Tailored web apps, SaaS platforms, dashboards & business workflows.',
-    deliverables: ['Web Apps', 'SaaS Platforms', 'Dashboards', 'Workflow Tools'],
+    subline:
+      'Custom web applications, SaaS platforms, dashboards & business workflow tools.',
+    overview:
+      'We build tailored software that fits the way your team actually works. From browser-based web applications and SaaS platforms to analytics dashboards and internal workflow tools, every system combines clean UI/UX with maintainable architecture.',
+    deliverables: [
+      'Custom Web Applications',
+      'SaaS Platforms',
+      'Dashboards',
+      'Business Workflow Tools',
+    ],
+    capabilities: [
+      {
+        title: 'Custom Web Applications',
+        description:
+          'Purpose-built React and TypeScript applications designed around your exact operational requirements and user roles.',
+      },
+      {
+        title: 'SaaS Platforms',
+        description:
+          'Multi-screen software products engineered with scalable UI architecture, clean state management, and responsive layouts.',
+      },
+      {
+        title: 'Dashboards & Reporting Views',
+        description:
+          'Scannable tables, structured KPI views, and clear visual hierarchy that help teams make faster operational decisions.',
+      },
+      {
+        title: 'Business Workflow Tools',
+        description:
+          'Streamlined invoicing, billing, tracking, and internal tools built to replace slow spreadsheets and cluttered legacy screens.',
+      },
+    ],
+    benefits: [
+      'Software tailored to your exact workflow instead of rigid templates.',
+      'Clean, easy-to-learn interfaces that shorten team onboarding time.',
+      'Maintainable modern TypeScript and React codebase.',
+      'Complete project handover and IP ownership per agreed scope.',
+    ],
+    idealFor: 'Growing businesses, retail operations, startups, and SaaS founders.',
+    seoTitle: 'Custom Software Development | Editable Creative Studio',
+    seoDescription:
+      'Custom web applications, SaaS platforms, dashboards and business workflow tools built by Editable Creative Studio. Bringing Purpose to Pixels.',
     image: ASSETS.services.software,
   },
 ];
+
+export function getServiceBySlug(slug: string): ServicePackage | undefined {
+  return SERVICES.find((service) => service.slug === slug);
+}
 
 export interface DifferentiatorItem {
   number: string;
@@ -258,7 +473,7 @@ export const PORTFOLIO: PortfolioProject[] = [
       'Capture the spirit of an arts academy without overwhelming parents and prospective students.',
     solution:
       'Paired calm editorial pacing and clear programme guides with responsive visual storytelling and straightforward enquiry actions.',
-    deliverables: ['Brand Layout', 'Programme Guide', 'Responsive Website', 'Admissions CTA'],
+    deliverables: ['Visual Layout', 'Programme Guide', 'Responsive Website', 'Admissions CTA'],
     url: 'https://thurikaschoolofarts.netlify.app/',
     displayUrl: 'thurikaschoolofarts.netlify.app',
     shot: ASSETS.portfolioShots.thurika,
@@ -272,12 +487,12 @@ export const PORTFOLIO: PortfolioProject[] = [
     group: 'website',
     year: '2025',
     summary:
-      'Our flagship studio website uniting UI/UX craft, custom software engineering, and motion under a crisp, responsive design system.',
+      'Our flagship studio website uniting UI/UX design, website development, video editing, and custom software under a crisp, responsive design system.',
     challenge:
       'Communicate multidisciplinary capability clearly while letting the work and visual precision speak for themselves.',
     solution:
       'Engineered an interactive showcase with light/dark appearance, smooth choreography, and direct WhatsApp and email enquiry routing.',
-    deliverables: ['Brand Identity', 'Design System', 'Interactive Motion', 'Full Development'],
+    deliverables: ['UI/UX Design', 'Design System', 'Interactive Motion', 'Website Development'],
     url: 'https://editablecompany.co.in/',
     displayUrl: 'editablecompany.co.in',
     shot: ASSETS.portfolioShots.editableOfficial,
@@ -427,7 +642,7 @@ export const FOUNDER = {
     'Bharani Dharan T, founder of Editable Creative Studio, standing in a gallery between two framed acrylic paintings.',
   bio: [
     'Bharani Dharan T founded Editable Creative Studio in 2025 with a clear conviction: digital products deserve the same care, composition, and honesty as fine art hung on a gallery wall.',
-    'Bridging visual expression with modern software craft, he leads the studio across UI/UX design, web engineering, motion, and brand direction—working directly with founders and businesses from initial sketch to full commercial handover.',
+    'Bridging visual expression with modern software craft, he leads the studio across UI/UX design, website development, video editing, and custom software development—working directly with founders and businesses from initial sketch to full commercial handover.',
   ],
   quote:
     'We design digital artifacts that endure. Zero clutter. Zero boilerplate. Just pure intention.',

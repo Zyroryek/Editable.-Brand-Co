@@ -3,6 +3,12 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useDeviceTier } from './hooks/useDeviceTier';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { scrollStore, smoothScrollTo } from './lib/scrollStore';
+import { applyRouteSeo, buildServiceJsonLd, ROUTE_SEO } from './lib/seo';
+import {
+  getServiceBySlug,
+  LEGACY_ROUTE_REDIRECTS,
+  type ServiceSlug,
+} from './data/content';
 import { Navbar } from './components/Navbar';
 import { ScrollIndicators } from './components/ScrollIndicators';
 import { CreditsModal } from './components/CreditsModal';
@@ -19,15 +25,63 @@ import { FooterSection } from './sections/FooterSection';
 import { WorksPage } from './pages/WorksPage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 
-type AppPage = 'home' | 'works' | 'about' | 'services';
+type AppPage = 'home' | 'works' | 'about' | 'services' | 'service-detail';
 
-function readInitialPage(): AppPage {
-  if (typeof window === 'undefined') return 'home';
-  if (window.location.hash === '#/works') return 'works';
-  if (window.location.hash === '#/about') return 'about';
-  if (window.location.hash === '#/services') return 'services';
-  return 'home';
+interface ParsedRoute {
+  page: AppPage;
+  serviceSlug?: ServiceSlug;
+}
+
+function normalizePathname(raw: string): string {
+  const cleaned = raw.replace(/\/+$/, '');
+  return cleaned === '' ? '/' : cleaned;
+}
+
+function parseRouteFromLocation(): ParsedRoute {
+  if (typeof window === 'undefined') return { page: 'home' };
+
+  // Gracefully redirect legacy hash-based SPA routes to clean canonical URLs
+  const hash = window.location.hash;
+  if (hash === '#/works') {
+    window.history.replaceState(null, '', '/works');
+    return { page: 'works' };
+  }
+  if (hash === '#/about') {
+    window.history.replaceState(null, '', '/about');
+    return { page: 'about' };
+  }
+  if (hash === '#/services') {
+    window.history.replaceState(null, '', '/services');
+    return { page: 'services' };
+  }
+
+  let pathname = normalizePathname(window.location.pathname);
+
+  // Redirect obsolete or discontinued package URLs to their canonical destinations
+  const redirectTarget = LEGACY_ROUTE_REDIRECTS[pathname];
+  if (redirectTarget) {
+    window.history.replaceState(null, '', redirectTarget);
+    const [targetPath] = redirectTarget.split('#');
+    pathname = normalizePathname(targetPath || '/');
+  }
+
+  if (pathname === '/works') return { page: 'works' };
+  if (pathname === '/about') return { page: 'about' };
+  if (pathname === '/services') return { page: 'services' };
+
+  if (pathname.startsWith('/services/')) {
+    const slug = pathname.slice('/services/'.length);
+    const matched = getServiceBySlug(slug);
+    if (matched) {
+      return { page: 'service-detail', serviceSlug: matched.slug };
+    }
+    window.history.replaceState(null, '', '/services');
+    return { page: 'services' };
+  }
+
+  return { page: 'home' };
 }
 
 export default function App() {
@@ -35,11 +89,16 @@ export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [prefilledService, setPrefilledService] = useState('');
-  const [currentPage, setCurrentPage] = useState<AppPage>(readInitialPage);
+  const [route, setRoute] = useState<ParsedRoute>(parseRouteFromLocation);
   const [worksFocus, setWorksFocus] = useState<{
     kind: 'project' | 'uiux';
     id: string;
   } | null>(null);
+
+  const currentPage = route.page;
+  const activeService = route.serviceSlug ? getServiceBySlug(route.serviceSlug) : undefined;
+  const navCurrentPage: 'home' | 'works' | 'about' | 'services' =
+    currentPage === 'service-detail' ? 'services' : currentPage;
 
   const device = useDeviceTier();
   const scroll = useScrollProgress(device.reducedMotion);
@@ -59,13 +118,45 @@ export default function App() {
     }
   }, [isDark]);
 
-  // Keep browser Back/Forward synced with the dedicated Works and About page routes
+  // Sync per-route title, meta description, canonical URL, Open Graph, Twitter Card & JSON-LD
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentPage(readInitialPage());
+    if (currentPage === 'service-detail' && activeService) {
+      applyRouteSeo({
+        title: activeService.seoTitle,
+        description: activeService.seoDescription,
+        canonicalPath: activeService.path,
+        ogType: 'website',
+        jsonLd: buildServiceJsonLd(activeService),
+      });
+      return;
+    }
+
+    if (currentPage === 'services') {
+      applyRouteSeo(ROUTE_SEO.services);
+      return;
+    }
+    if (currentPage === 'works') {
+      applyRouteSeo(ROUTE_SEO.works);
+      return;
+    }
+    if (currentPage === 'about') {
+      applyRouteSeo(ROUTE_SEO.about);
+      return;
+    }
+    applyRouteSeo(ROUTE_SEO.home);
+  }, [currentPage, activeService]);
+
+  // Keep browser Back/Forward synced with clean canonical URLs
+  useEffect(() => {
+    const syncRoute = () => {
+      setRoute(parseRouteFromLocation());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
 
   const scrollToTopImmediate = useCallback(() => {
@@ -76,35 +167,47 @@ export default function App() {
     }
   }, []);
 
+  const navigateToServiceDetail = useCallback(
+    (slug: ServiceSlug) => {
+      const targetPath = `/services/${slug}`;
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
+      }
+      setRoute({ page: 'service-detail', serviceSlug: slug });
+      window.requestAnimationFrame(() => scrollToTopImmediate());
+    },
+    [scrollToTopImmediate]
+  );
+
   const navigateToPage = useCallback(
-    (page: AppPage, sectionHref?: string) => {
+    (page: 'home' | 'works' | 'about' | 'services', sectionHref?: string) => {
       if (page === 'works' || page === 'about' || page === 'services') {
-        const targetHash =
-          page === 'works'
-            ? '#/works'
-            : page === 'about'
-            ? '#/about'
-            : '#/services';
-        if (window.location.hash !== targetHash) {
-          window.history.pushState(null, '', targetHash);
+        const targetPath = `/${page}`;
+        if (window.location.pathname !== targetPath || window.location.hash) {
+          window.history.pushState(null, '', targetPath);
         }
-        setCurrentPage(page);
+        setRoute({ page });
         window.requestAnimationFrame(() => scrollToTopImmediate());
         return;
       }
 
       // Navigating back to Home
       const switchingFromSubpage = currentPage !== 'home';
-      if (
-        window.location.hash === '#/works' ||
-        window.location.hash === '#/about' ||
-        window.location.hash === '#/services'
-      ) {
-        window.history.pushState(null, '', window.location.pathname + window.location.search);
-      }
-      setCurrentPage('home');
+      const anchor =
+        sectionHref && sectionHref.includes('#')
+          ? sectionHref.slice(sectionHref.indexOf('#'))
+          : '';
+      const nextUrl = anchor && anchor !== '#hero' && anchor !== '#' ? `/${anchor}` : '/';
 
-      if (!sectionHref || sectionHref === '#hero' || sectionHref === '#') {
+      if (
+        normalizePathname(window.location.pathname) !== '/' ||
+        window.location.hash !== (anchor && anchor !== '#hero' && anchor !== '#' ? anchor : '')
+      ) {
+        window.history.pushState(null, '', nextUrl);
+      }
+      setRoute({ page: 'home' });
+
+      if (!anchor || anchor === '#hero' || anchor === '#') {
         if (switchingFromSubpage) {
           window.requestAnimationFrame(() => scrollToTopImmediate());
         } else {
@@ -115,10 +218,10 @@ export default function App() {
 
       if (switchingFromSubpage) {
         window.setTimeout(() => {
-          smoothScrollTo(sectionHref);
+          smoothScrollTo(anchor);
         }, 120);
       } else {
-        smoothScrollTo(sectionHref);
+        smoothScrollTo(anchor);
       }
     },
     [currentPage, scrollToTopImmediate]
@@ -155,7 +258,7 @@ export default function App() {
           isDark={isDark}
           onToggleTheme={() => setIsDark((prev) => !prev)}
           activeSection={scroll.activeSection}
-          currentPage={currentPage}
+          currentPage={navCurrentPage}
           onNavigatePage={navigateToPage}
           onStartProject={() => jumpToEnquiry('Website Development')}
         />
@@ -194,7 +297,25 @@ export default function App() {
                   isMobile={device.isMobile}
                   onBackHome={() => navigateToPage('home')}
                   onOpenWorks={() => openWorksPage()}
+                  onOpenService={navigateToServiceDetail}
                   onStartProject={jumpToEnquiry}
+                />
+              </motion.div>
+            ) : currentPage === 'service-detail' && activeService ? (
+              <motion.div
+                key={`page-service-${activeService.slug}`}
+                initial={device.reducedMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <ServiceDetailPage
+                  service={activeService}
+                  reducedMotion={device.reducedMotion}
+                  onBackServices={() => navigateToPage('services')}
+                  onOpenService={navigateToServiceDetail}
+                  onOpenWorks={() => openWorksPage()}
+                  onRequestQuote={jumpToEnquiry}
                 />
               </motion.div>
             ) : currentPage === 'services' ? (
@@ -210,6 +331,7 @@ export default function App() {
                   isMobile={device.isMobile}
                   onBackHome={() => navigateToPage('home')}
                   onOpenWorks={() => openWorksPage()}
+                  onOpenServiceDetail={navigateToServiceDetail}
                   onSelectService={jumpToEnquiry}
                 />
               </motion.div>
@@ -233,6 +355,7 @@ export default function App() {
                 <ServicesSection
                   onSelectService={jumpToEnquiry}
                   onOpenServicesPage={() => navigateToPage('services')}
+                  onOpenServiceDetail={navigateToServiceDetail}
                 />
                 <WorksAutoScrollStrip
                   reducedMotion={device.reducedMotion}
@@ -257,6 +380,7 @@ export default function App() {
           <FooterSection
             onOpenCredits={() => setCreditsOpen(true)}
             onNavigatePage={navigateToPage}
+            onOpenServiceDetail={navigateToServiceDetail}
           />
         </main>
 

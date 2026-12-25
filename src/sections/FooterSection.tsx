@@ -1,16 +1,21 @@
-import { BRAND, NAV_LINKS, PORTFOLIO, SERVICES } from '../data/content';
+import { BRAND, NAV_LINKS, PORTFOLIO, SERVICES, type ServiceSlug } from '../data/content';
 import { smoothScrollTo } from '../lib/scrollStore';
 import { BrandIcon, BrandLogo } from '../components/BrandLogo';
 
 interface FooterSectionProps {
   onOpenCredits: () => void;
   onNavigatePage: (page: 'home' | 'works' | 'about' | 'services', sectionHref?: string) => void;
+  onOpenServiceDetail: (slug: ServiceSlug) => void;
 }
 
 /**
  * Quiet minimal multi-column directory footer with official Editable logo & icon.
  */
-export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionProps) {
+export function FooterSection({
+  onOpenCredits,
+  onNavigatePage,
+  onOpenServiceDetail,
+}: FooterSectionProps) {
   return (
     <footer className="relative bg-[var(--bg-subtle)] border-t border-[var(--border)] text-[var(--text-muted)]">
       <div className="site-container pt-7 pb-7 sm:pt-10 sm:pb-10">
@@ -48,10 +53,10 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
               {SERVICES.map((srv) => (
                 <li key={srv.id}>
                   <a
-                    href="#/services"
+                    href={srv.path}
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigatePage('services');
+                      onOpenServiceDetail(srv.slug);
                     }}
                     className="inline-block py-0.5 sm:py-1 hover:text-[var(--text)] hover:underline underline-offset-2 transition-colors"
                   >
@@ -67,7 +72,7 @@ export function FooterSection({ onOpenCredits, onNavigatePage }: FooterSectionPr
             <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-5 gap-y-1.5 sm:gap-y-2">
               <li>
                 <a
-                  href="#/works"
+                  href="/works"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigatePage('works');

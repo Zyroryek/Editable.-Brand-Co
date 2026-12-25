@@ -219,7 +219,7 @@ export function HeroSection({
                 </button>
 
                 <a
-                  href="#/works"
+                  href="/works"
                   onClick={(e) => {
                     e.preventDefault();
                     onOpenWorks();

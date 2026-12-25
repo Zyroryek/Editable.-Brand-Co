@@ -3,11 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Editable Creative Studio — Bringing Purpose to Pixels.</title>
+    <title>
+      Editable Creative Studio | UI/UX Design, Website Development, Video Editing &amp; Custom Software
+    </title>
     <meta
       name="description"
-      content="Editable Creative Studio is a design-led studio in Kanchipuram, Tamil Nadu, India specializing in UI/UX Design, Website Development, Video Editing, and Custom Software Development. Bringing Purpose to Pixels."
+      content="Editable Creative Studio delivers intuitive UI/UX design, responsive website development, professional video editing and custom software solutions for businesses. Bringing Purpose to Pixels."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="canonical" href="https://editablecompany.co.in/" />
 
@@ -18,29 +21,38 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://editablecompany.co.in/" />
     <meta property="og:site_name" content="Editable Creative Studio" />
     <meta
       property="og:title"
-      content="Editable Creative Studio — Bringing Purpose to Pixels."
+      content="Editable Creative Studio | UI/UX Design, Website Development, Video Editing &amp; Custom Software"
     />
     <meta
       property="og:description"
-      content="We unite branding, design and engineering to build digital artifacts that endure. Bringing Purpose to Pixels."
+      content="Editable Creative Studio delivers intuitive UI/UX design, responsive website development, professional video editing and custom software solutions for businesses. Bringing Purpose to Pixels."
     />
-    <meta property="og:image" content="/assets/aistudio/IMG_20260911_212636_ebdb1d79.png" />
+    <meta
+      property="og:image"
+      content="https://editablecompany.co.in/assets/aistudio/IMG_20260911_212636_ebdb1d79.png"
+    />
+    <meta property="og:image:alt" content="Editable Creative Studio logo — Bringing Purpose to Pixels." />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Editable Creative Studio — Bringing Purpose to Pixels."
+      content="Editable Creative Studio | UI/UX Design, Website Development, Video Editing &amp; Custom Software"
     />
     <meta
       name="twitter:description"
-      content="Independent design-led studio in Kanchipuram, Tamil Nadu, India — UI/UX Design, Website Development, Video Editing, and Custom Software Development."
+      content="Editable Creative Studio delivers intuitive UI/UX design, responsive website development, professional video editing and custom software solutions for businesses. Bringing Purpose to Pixels."
     />
-    <meta name="twitter:image" content="/assets/aistudio/IMG_20260911_212636_ebdb1d79.png" />
+    <meta
+      name="twitter:image"
+      content="https://editablecompany.co.in/assets/aistudio/IMG_20260911_212636_ebdb1d79.png"
+    />
+    <meta name="twitter:image:alt" content="Editable Creative Studio logo — Bringing Purpose to Pixels." />
 
     <!-- Google Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Specs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,33 +62,42 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org Structured Data: Organization + ProfessionalService -->
+    <!-- Schema.org Structured Data: WebSite + Organization + ProfessionalService -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://editablecompany.co.in/#website",
+            "url": "https://editablecompany.co.in/",
+            "name": "Editable Creative Studio",
+            "description": "UI/UX Design, Website Development, Video Editing and Custom Software Development. Bringing Purpose to Pixels.",
+            "publisher": {
+              "@id": "https://editablecompany.co.in/#organization"
+            }
+          },
+          {
             "@type": "Organization",
             "@id": "https://editablecompany.co.in/#organization",
             "name": "Editable Creative Studio",
             "url": "https://editablecompany.co.in/",
-            "logo": "https://editablecompany.co.in/assets/aistudio/IMG_20260911_212636_ebdb1d79.png",
+            "logo": "https://editablecompany.co.in/assets/brand/editable-logo-light.png",
             "foundingDate": "2025",
             "slogan": "Bringing Purpose to Pixels.",
-            "description": "An independent, design-led creative technology studio uniting branding, web engineering, software, UI/UX design, and motion.",
+            "description": "Editable Creative Studio delivers intuitive UI/UX design, responsive website development, professional video editing and custom software solutions for businesses.",
+            "email": "editablecreativestudio@gmail.com",
             "telephone": "+91-7904499815",
             "contactPoint": [
               {
                 "@type": "ContactPoint",
                 "telephone": "+91-7904499815",
-                "contactType": "customer service",
-                "description": "Primary & WhatsApp"
+                "contactType": "customer service"
               },
               {
                 "@type": "ContactPoint",
                 "telephone": "+91-7604969891",
-                "contactType": "customer service",
-                "description": "Secondary"
+                "contactType": "customer service"
               }
             ],
             "sameAs": [
@@ -91,23 +112,61 @@
           },
           {
             "@type": "ProfessionalService",
-            "@id": "https://editablecompany.co.in/#service",
+            "@id": "https://editablecompany.co.in/#professional-service",
             "name": "Editable Creative Studio",
             "url": "https://editablecompany.co.in/",
+            "logo": "https://editablecompany.co.in/assets/brand/editable-logo-light.png",
+            "description": "Editable Creative Studio provides UI/UX Design, Website Development, Video Editing and Custom Software Development.",
+            "email": "editablecreativestudio@gmail.com",
             "telephone": "+91-7904499815",
-            "areaServed": ["India", "Worldwide"],
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Kanchipuram",
-              "addressRegion": "Tamil Nadu",
-              "addressCountry": "IN"
-            },
             "serviceType": [
               "UI/UX Design",
               "Website Development",
               "Video Editing",
               "Custom Software Development"
-            ]
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Core Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "UI/UX Design",
+                    "url": "https://editablecompany.co.in/services/ui-ux-design",
+                    "description": "UX Flows, High-Fidelity UI, Interactive Prototypes and Scalable Design Systems."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Website Development",
+                    "url": "https://editablecompany.co.in/services/website-development",
+                    "description": "Business Websites, E-Commerce Websites, Landing Pages and SEO & Launch."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Video Editing",
+                    "url": "https://editablecompany.co.in/services/video-editing",
+                    "description": "Commercial Video Editing, Brand Films, Reels & Shorts, Colour Grading and Motion Graphics."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Custom Software Development",
+                    "url": "https://editablecompany.co.in/services/custom-software-development",
+                    "description": "Custom Web Applications, SaaS Platforms, Dashboards and Business Workflow Tools."
+                  }
+                }
+              ]
+            }
           }
         ]
       }

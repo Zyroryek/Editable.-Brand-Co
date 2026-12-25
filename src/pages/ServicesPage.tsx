@@ -13,6 +13,7 @@ import {
   PROCESS_STEPS,
   SERVICES,
   type ServicePackage,
+  type ServiceSlug,
 } from '../data/content';
 import { ResilientImage } from '../components/ResilientImage';
 import { InteractiveTiltCard } from '../components/InteractiveTiltCard';
@@ -23,6 +24,7 @@ interface ServicesPageProps {
   isMobile: boolean;
   onBackHome: () => void;
   onOpenWorks: () => void;
+  onOpenServiceDetail: (slug: ServiceSlug) => void;
   onSelectService: (serviceTitle: string) => void;
 }
 
@@ -59,10 +61,12 @@ function buildDeliverableItems(services: ServicePackage[]): DeliverableChipItem[
 function ServiceDetailModal({
   service,
   onClose,
+  onOpenFullPage,
   onRequestQuote,
 }: {
   service: ServicePackage;
   onClose: () => void;
+  onOpenFullPage: (slug: ServiceSlug) => void;
   onRequestQuote: (serviceTitle: string) => void;
 }) {
   useEffect(() => {
@@ -161,17 +165,30 @@ function ServiceDetailModal({
             <p className="text-[11px] sm:text-xs text-[var(--text-muted)]">
               {BRAND.responseNote} Full IP handover per agreed scope.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onRequestQuote(service.title);
-              }}
-              className="apple-btn-primary shrink-0 cursor-pointer w-full sm:w-auto"
-            >
-              <span>Get Custom Quote</span>
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </button>
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 shrink-0 w-full sm:w-auto">
+              <a
+                href={service.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  onOpenFullPage(service.slug);
+                }}
+                className="apple-btn-secondary w-full sm:w-auto"
+              >
+                <span>View Service Page</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onRequestQuote(service.title);
+                }}
+                className="apple-btn-primary shrink-0 cursor-pointer w-full sm:w-auto"
+              >
+                <span>Get Custom Quote</span>
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+            </div>
           </div>
         </div>
       </motion.div>
@@ -276,6 +293,7 @@ export function ServicesPage({
   isMobile,
   onBackHome,
   onOpenWorks,
+  onOpenServiceDetail,
   onSelectService,
 }: ServicesPageProps) {
   const [filter, setFilter] = useState<ServicesFilter>('all');
@@ -397,7 +415,7 @@ export function ServicesPage({
         <div className="space-y-2.5 sm:space-y-4">
           <div className="site-container flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-[11px] sm:text-[13px]">
-              <span className="font-semibold text-[var(--text)]">Core Service Packages</span>
+              <span className="font-semibold text-[var(--text)]">Core Services</span>
               <span className="text-[var(--text-muted)]">·</span>
               <span className="text-[var(--text-muted)] tabular-nums">
                 {filteredServices.length} focused disciplines
@@ -490,10 +508,13 @@ export function ServicesPage({
                   key={service.id}
                   className="group py-3.5 sm:py-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 hover:bg-[var(--bg-subtle)] px-2 -mx-2 rounded-xl transition-colors"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setActiveService(service)}
-                    className="text-left min-w-0 flex items-baseline gap-2.5 sm:gap-4 flex-1 cursor-pointer"
+                  <a
+                    href={service.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenServiceDetail(service.slug);
+                    }}
+                    className="text-left min-w-0 flex items-baseline gap-2.5 sm:gap-4 flex-1"
                   >
                     <span className="font-mono text-[10.5px] sm:text-xs text-[var(--text-muted)] tabular-nums shrink-0">
                       {service.number}
@@ -506,7 +527,7 @@ export function ServicesPage({
                         {service.deliverables.join(' · ')}
                       </p>
                     </div>
-                  </button>
+                  </a>
 
                   <button
                     type="button"
@@ -553,7 +574,7 @@ export function ServicesPage({
       <section className="site-container mt-10 sm:mt-24">
         <div className="apple-pro-tile p-4 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8 text-white">
           <div className="max-w-xl">
-            <p className="apple-eyebrow text-[#2997FF] mb-1.5 sm:mb-2">Custom Packages</p>
+            <p className="apple-eyebrow text-[#2997FF] mb-1.5 sm:mb-2">Custom Scope</p>
             <h2 className="apple-section-title apple-titanium-text">
               Combine crafts around your goals.
             </h2>
@@ -588,6 +609,7 @@ export function ServicesPage({
           <ServiceDetailModal
             service={activeService}
             onClose={() => setActiveService(null)}
+            onOpenFullPage={onOpenServiceDetail}
             onRequestQuote={onSelectService}
           />
         )}
