@@ -102,11 +102,11 @@ export function ServicesSection({
                     }
                   }
                 }}
-                className={`${BENTO_SPAN[service.id] ?? 'lg:col-span-6'} group relative isolate overflow-hidden rounded-[20px] sm:rounded-[30px] border border-black/10 dark:border-white/10 bg-[#08080A] min-h-[228px] sm:min-h-[390px] lg:min-h-[430px] p-5 sm:p-8 flex flex-col justify-between text-left cursor-pointer shadow-[0_10px_28px_rgba(0,0,0,0.14)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.55)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-black/20 dark:hover:border-white/25 hover:shadow-[0_24px_60px_rgba(0,0,0,0.26)] dark:hover:shadow-[0_28px_72px_rgba(0,0,0,0.72)] focus-visible:outline-2 focus-visible:outline-[#0071E3] focus-visible:outline-offset-3`}
+                className={`${BENTO_SPAN[service.id] ?? 'lg:col-span-6'} group relative isolate overflow-hidden rounded-[20px] sm:rounded-[30px] border border-white/15 dark:border-white/15 bg-[#08080A]/90 min-h-[228px] sm:min-h-[390px] lg:min-h-[430px] p-5 sm:p-8 flex flex-col justify-between text-left cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_32px_rgba(0,0,0,0.16)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_18px_48px_rgba(0,0,0,0.55)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-white/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_24px_60px_rgba(0,0,0,0.28)] dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_28px_72px_rgba(0,0,0,0.72)] focus-visible:outline-2 focus-visible:outline-[#0071E3] focus-visible:outline-offset-3`}
               >
-                {/* Full-Bleed Studio Photograph with Smooth Hover Scale */}
+                {/* Full-Bleed Frosted & Blurred Studio Photograph (overscaled to prevent blur edge bleed) */}
                 <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden bg-[#08080A]">
-                  <div className="w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]">
+                  <div className="w-full h-full scale-[1.14] blur-[14px] sm:blur-[18px] saturate-[1.2] transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.18] group-hover:blur-[10px]">
                     <ResilientImage
                       src={service.image.url}
                       fallbackSrc={service.image.fallback}
@@ -118,19 +118,19 @@ export function ServicesSection({
                   </div>
                 </div>
 
-                {/* Measured Contrast Scrims for Effortless Legibility */}
+                {/* Frosted Smoked-Glass Scrim & Soft Specular Highlights */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-black/55 via-black/15 to-black/92"
+                  className="pointer-events-none absolute inset-0 -z-10 backdrop-blur-md bg-gradient-to-b from-black/40 via-black/28 to-black/76"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_50%_0%,rgba(255,255,255,0.08)_0%,transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(95%_65%_at_18%_0%,rgba(255,255,255,0.16)_0%,transparent_55%)]"
                 />
                 {/* Crisp Top Specular Hairline */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent"
                 />
 
                 {/* Top Minimal Metadata Row */}
